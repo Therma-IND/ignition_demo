@@ -490,6 +490,19 @@
         "type": "tag"
       }
     },
+    "custom.SimPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Set_SimPV"
+        },
+        "type": "tag"
+      }
+    },
     "custom.SrcQ": {
       "binding": {
         "config": {
@@ -3418,9 +3431,6 @@
             },
             "props": {
               "style": {
-                "backgroundColor": "#FFFFFF",
-                "border": "1px solid #404040",
-                "boxSizing": "border-box",
                 "color": "#0033CC",
                 "fontSize": "15px",
                 "fontWeight": "bold",
@@ -3480,9 +3490,6 @@
             },
             "props": {
               "style": {
-                "backgroundColor": "#FFFFFF",
-                "border": "1px solid #404040",
-                "boxSizing": "border-box",
                 "color": "#0033CC",
                 "fontSize": "15px",
                 "fontWeight": "bold",
@@ -3539,6 +3546,16 @@
               "x": 20,
               "y": 186
             },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Subst}, \"Simulation PV:\", \"Scaled PV from input:\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
             "props": {
               "style": {
                 "color": "#000000",
@@ -3546,7 +3563,6 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "Simulation PV (Set_SimPV):",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -3555,7 +3571,7 @@
           },
           {
             "meta": {
-              "name": "nde_Set_SimPV"
+              "name": "ndd_PVSource"
             },
             "position": {
               "height": 30,
@@ -3564,28 +3580,62 @@
               "y": 184
             },
             "propConfig": {
-              "props.value": {
+              "props.text": {
                 "binding": {
                   "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Set_SimPV"
+                    "expression": "{view.custom.PV}"
                   },
-                  "type": "tag"
+                  "type": "expr"
                 }
               }
             },
             "props": {
-              "decimalFormat": "0.###",
               "style": {
-                "fontSize": "12px"
+                "color": "#0033CC",
+                "fontSize": "15px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "paddingRight": "4px",
+                "whiteSpace": "nowrap"
+              },
+              "textStyle": {
+                "textAlign": "right"
               }
             },
-            "type": "ia.input.numeric-entry-field"
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "EU_d3"
+            },
+            "position": {
+              "height": 30,
+              "width": 60,
+              "x": 328,
+              "y": 184
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.EU}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
           },
           {
             "meta": {
@@ -3594,7 +3644,7 @@
             "position": {
               "height": 30,
               "width": 200,
-              "x": 330,
+              "x": 392,
               "y": 184
             },
             "propConfig": {
