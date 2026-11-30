@@ -4,13 +4,14 @@
   "restricted": false,
   "overridable": true,
   "files": [
-    "view.json"
+    "view.json",
+    "thumbnail.png"
   ],
   "attributes": {
+    "lastModificationSignature": "9f7030c03ac400e51c279441503cda0ac8c5f71ff3bb27131b10d2ff4e9ea90a",
     "lastModification": {
-      "actor": "generator",
-      "timestamp": "2026-11-30T00:00:00Z"
-    },
-    "lastModificationSignature": ""
+      "actor": "admin",
+      "timestamp": "2026-11-30T20:34:21Z"
+    }
   }
 }

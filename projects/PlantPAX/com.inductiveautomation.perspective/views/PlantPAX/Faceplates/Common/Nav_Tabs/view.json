@@ -1,65 +1,109 @@
 {
-  "custom": {
-    "navId": ""
-  },
+  "custom": {},
   "params": {
+    "selectedTab": "Home",
     "tabs": [
       {
-        "tab": "Home",
         "icon": "Operator",
+        "tab": "Home",
         "tooltip": "Home - Operator"
       },
       {
-        "tab": "Maintenance",
         "icon": "Maintenance",
+        "tab": "Maintenance",
         "tooltip": "Maintenance"
       },
       {
-        "tab": "Diagnostics",
         "icon": "Diagnostics",
+        "tab": "Diagnostics",
         "tooltip": "Diagnostics"
       },
       {
-        "tab": "Alarms",
         "icon": "Alarms",
+        "tab": "Alarms",
         "tooltip": "Alarms"
       }
-    ],
-    "selectedTab": "Home"
+    ]
   },
   "propConfig": {
-    "params.tabs": {
-      "paramDirection": "input",
-      "persistent": true
-    },
-    "params.selectedTab": {
-      "paramDirection": "inout",
-      "persistent": true
-    },
     "custom.navId": {
       "binding": {
-        "type": "expr",
         "config": {
           "expression": "1"
         },
         "transforms": [
           {
-            "type": "script",
-            "code": "\timport uuid\n\treturn str(uuid.uuid4())"
+            "code": "\timport uuid\n\treturn str(uuid.uuid4())",
+            "type": "script"
           }
-        ]
+        ],
+        "type": "expr"
       }
+    },
+    "params.selectedTab": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.tabs": {
+      "paramDirection": "input",
+      "persistent": true
     }
   },
   "props": {
     "defaultSize": {
-      "width": 92,
-      "height": 458
+      "height": 458,
+      "width": 92
     }
   },
   "root": {
-    "type": "ia.container.flex",
-    "version": 0,
+    "children": [
+      {
+        "meta": {
+          "name": "Tabs"
+        },
+        "position": {
+          "basis": "0px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "id": "{view.custom.navId}",
+                  "sel": "{view.params.selectedTab}",
+                  "tabs": "{view.params.tabs}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tinst \u003d []\n\tfor t in (value[\u0027tabs\u0027] or []):\n\t\tinst.append({\n\t\t\t\u0027tab\u0027: t[\u0027tab\u0027],\n\t\t\t\u0027icon\u0027: t[\u0027icon\u0027],\n\t\t\t\u0027tooltip\u0027: t[\u0027tooltip\u0027] if \u0027tooltip\u0027 in t else t[\u0027tab\u0027],\n\t\t\t\u0027selected\u0027: t[\u0027tab\u0027] \u003d\u003d value[\u0027sel\u0027],\n\t\t\t\u0027navId\u0027: value[\u0027id\u0027]\n\t\t})\n\treturn inst",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column",
+          "elementPosition": {
+            "basis": "68px",
+            "grow": 0,
+            "shrink": 0
+          },
+          "elementStyle": {
+            "marginBottom": "6px"
+          },
+          "path": "PlantPAX/Faceplates/Common/Nav_TabButton",
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      }
+    ],
     "meta": {
       "name": "root"
     },
@@ -67,9 +111,9 @@
       "direction": "column",
       "style": {
         "backgroundColor": "#B9B9B9",
-        "paddingTop": "8px",
+        "overflow": "hidden",
         "paddingLeft": "2px",
-        "overflow": "hidden"
+        "paddingTop": "8px"
       }
     },
     "scripts": {
@@ -79,65 +123,12 @@
         {
           "messageType": "PlantPAX_NavTabSelect",
           "pageScope": true,
+          "script": "\t# Only react to clicks from this nav instance (several faceplates may share a page)\n\tif payload.get(\u0027navId\u0027) \u003d\u003d self.view.custom.navId:\n\t\tself.view.params.selectedTab \u003d payload.get(\u0027tab\u0027)",
           "sessionScope": false,
-          "viewScope": false,
-          "script": "\t# Only react to clicks from this nav instance (several faceplates may share a page)\n\tif payload.get('navId') == self.view.custom.navId:\n\t\tself.view.params.selectedTab = payload.get('tab')"
+          "viewScope": false
         }
       ]
     },
-    "children": [
-      {
-        "type": "ia.display.flex-repeater",
-        "version": 0,
-        "meta": {
-          "name": "Tabs"
-        },
-        "position": {
-          "basis": "0px",
-          "grow": 1,
-          "shrink": 1
-        },
-        "props": {
-          "path": "PlantPAX/Faceplates/Common/Nav_TabButton",
-          "direction": "column",
-          "alignItems": "stretch",
-          "justify": "flex-start",
-          "alignContent": "flex-start",
-          "wrap": "nowrap",
-          "useDefaultViewWidth": false,
-          "useDefaultViewHeight": false,
-          "elementPosition": {
-            "basis": "68px",
-            "grow": 0,
-            "shrink": 0
-          },
-          "elementStyle": {
-            "marginBottom": "6px"
-          },
-          "instances": []
-        },
-        "propConfig": {
-          "props.instances": {
-            "binding": {
-              "type": "expr-struct",
-              "config": {
-                "waitOnAll": true,
-                "struct": {
-                  "tabs": "{view.params.tabs}",
-                  "sel": "{view.params.selectedTab}",
-                  "id": "{view.custom.navId}"
-                }
-              },
-              "transforms": [
-                {
-                  "type": "script",
-                  "code": "\tinst = []\n\tfor t in (value['tabs'] or []):\n\t\tinst.append({\n\t\t\t'tab': t['tab'],\n\t\t\t'icon': t['icon'],\n\t\t\t'tooltip': t['tooltip'] if 'tooltip' in t else t['tab'],\n\t\t\t'selected': t['tab'] == value['sel'],\n\t\t\t'navId': value['id']\n\t\t})\n\treturn inst"
-                }
-              ]
-            }
-          }
-        }
-      }
-    ]
+    "type": "ia.container.flex"
   }
 }
