@@ -1,0 +1,50 @@
+[
+  {
+    "dataType": "Int4",
+    "name": "ACC",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLo.Wrk_AutoAckT.ACC",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Control",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLo.Wrk_AutoAckT.Control",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "DN",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLo.Wrk_AutoAckT.DN",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "EN",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLo.Wrk_AutoAckT.EN",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "PRE",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLo.Wrk_AutoAckT.PRE",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "TT",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLo.Wrk_AutoAckT.TT",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  }
+]

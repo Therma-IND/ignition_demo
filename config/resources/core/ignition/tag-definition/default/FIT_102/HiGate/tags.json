@@ -1,0 +1,154 @@
+[
+  {
+    "dataType": "String",
+    "name": "Cfg_GateCond",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Cfg_GateCond",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Float4",
+    "name": "Cfg_GateDly",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Cfg_GateDly",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "String",
+    "name": "Cfg_InpCond",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Cfg_InpCond",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Float4",
+    "name": "Cfg_OffDly",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Cfg_OffDly",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Float4",
+    "name": "Cfg_OnDly",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Cfg_OnDly",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "EnableIn",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.EnableIn",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "EnableOut",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.EnableOut",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Err_Timer",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Err_Timer",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "String",
+    "name": "HMI_Lib",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.HMI_Lib",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int1",
+    "name": "HMI_Tab",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.HMI_Tab",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "String",
+    "name": "HMI_Type",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.HMI_Type",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Inp",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Inp",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Inp_Gate",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Inp_Gate",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Out",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Out",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "P_Gate",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.P_Gate",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Sts_Err",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Sts_Err",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Sts_Gate",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Sts_Gate",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Wrk_Gate",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Wrk_Gate",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Wrk_Out",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.HiGate.Wrk_Out",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  }
+]

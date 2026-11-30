@@ -1,32 +1,6 @@
 [
   {
     "name": "FIT_102",
-    "parameters": {
-      "Desc": {
-        "dataType": "String",
-        "value": "Feed Pump P-102 Discharge Flow"
-      },
-      "EU": {
-        "dataType": "String",
-        "value": "GPM"
-      },
-      "Label": {
-        "dataType": "String",
-        "value": "Feed Flow"
-      },
-      "SimAmp": {
-        "dataType": "String",
-        "value": "0.36"
-      },
-      "SimPeriodSec": {
-        "dataType": "String",
-        "value": "90"
-      },
-      "SimPhase": {
-        "dataType": "String",
-        "value": "1.5"
-      }
-    },
     "tagType": "UdtInstance",
     "typeId": "PlantPAX/P_AIn",
     "tags": [
@@ -37,72 +11,124 @@
           {
             "dataType": "Float4",
             "name": "Cfg_FailDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 5.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 510.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": -10.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 5.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 5.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 450.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 400.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 5.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 100.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 5.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 50.0
           },
           {
             "dataType": "Int4",
             "name": "Cfg_PVDecPlcs",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMax",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 500.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMin",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "name": "Hi",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "Lo",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "Val",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Val_PVMaxCapt",
+            "tagType": "AtomicTag",
+            "value": 429.99994
+          },
+          {
+            "name": "Val_PVMinCapt",
+            "tagType": "AtomicTag",
+            "value": 70.00001
           }
         ]
       }
@@ -110,32 +136,6 @@
   },
   {
     "name": "LIT_101",
-    "parameters": {
-      "Desc": {
-        "dataType": "String",
-        "value": "Tank T-101 Level"
-      },
-      "EU": {
-        "dataType": "String",
-        "value": "%"
-      },
-      "Label": {
-        "dataType": "String",
-        "value": "T-101 Level"
-      },
-      "SimAmp": {
-        "dataType": "String",
-        "value": "0.48"
-      },
-      "SimPeriodSec": {
-        "dataType": "String",
-        "value": "120"
-      },
-      "SimPhase": {
-        "dataType": "String",
-        "value": "0"
-      }
-    },
     "tagType": "UdtInstance",
     "typeId": "PlantPAX/P_AIn",
     "tags": [
@@ -146,72 +146,151 @@
           {
             "dataType": "Float4",
             "name": "Cfg_FailDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 102.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": -2.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 90.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 80.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 20.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 10.0
           },
           {
             "dataType": "Int4",
             "name": "Cfg_PVDecPlcs",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMax",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 100.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMin",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "name": "Hi",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "HiHi",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          },
+          {
+            "name": "OCmd_Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "Lo",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "LoLo",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "Val",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Val_PVMaxCapt",
+            "tagType": "AtomicTag",
+            "value": 97.99999
+          },
+          {
+            "name": "Val_PVMinCapt",
+            "tagType": "AtomicTag",
+            "value": 2.0000072
           }
         ]
       }
@@ -219,32 +298,6 @@
   },
   {
     "name": "PIT_103",
-    "parameters": {
-      "Desc": {
-        "dataType": "String",
-        "value": "Header Discharge Pressure"
-      },
-      "EU": {
-        "dataType": "String",
-        "value": "PSI"
-      },
-      "Label": {
-        "dataType": "String",
-        "value": "Disch Press"
-      },
-      "SimAmp": {
-        "dataType": "String",
-        "value": "0.2"
-      },
-      "SimPeriodSec": {
-        "dataType": "String",
-        "value": "60"
-      },
-      "SimPhase": {
-        "dataType": "String",
-        "value": "3.0"
-      }
-    },
     "tagType": "UdtInstance",
     "typeId": "PlantPAX/P_AIn",
     "tags": [
@@ -255,72 +308,102 @@
           {
             "dataType": "Float4",
             "name": "Cfg_FailDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.5
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 153.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": -3.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.5
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.5
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 135.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 120.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.5
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 30.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.5
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 15.0
           },
           {
             "dataType": "Int4",
             "name": "Cfg_PVDecPlcs",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMax",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 150.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMin",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "name": "Val",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Val_PVMaxCapt",
+            "tagType": "AtomicTag",
+            "value": 105.0
+          },
+          {
+            "name": "Val_PVMinCapt",
+            "tagType": "AtomicTag",
+            "value": 45.0
           }
         ]
       }
@@ -328,32 +411,6 @@
   },
   {
     "name": "TIT_104",
-    "parameters": {
-      "Desc": {
-        "dataType": "String",
-        "value": "HW Supply Temperature"
-      },
-      "EU": {
-        "dataType": "String",
-        "value": "degF"
-      },
-      "Label": {
-        "dataType": "String",
-        "value": "Supply Temp"
-      },
-      "SimAmp": {
-        "dataType": "String",
-        "value": "0.47"
-      },
-      "SimPeriodSec": {
-        "dataType": "String",
-        "value": "150"
-      },
-      "SimPhase": {
-        "dataType": "String",
-        "value": "4.5"
-      }
-    },
     "tagType": "UdtInstance",
     "typeId": "PlantPAX/P_AIn",
     "tags": [
@@ -364,72 +421,146 @@
           {
             "dataType": "Float4",
             "name": "Cfg_FailDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.8
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 215.6
           },
           {
             "dataType": "Float4",
             "name": "Cfg_FailLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 28.4
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.8
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.8
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiHiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 195.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_HiLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 185.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.8
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 50.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoDB",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1.8
           },
           {
             "dataType": "Float4",
             "name": "Cfg_LoLoLim",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 40.0
           },
           {
             "dataType": "Int4",
             "name": "Cfg_PVDecPlcs",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 1
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMax",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 212.0
           },
           {
             "dataType": "Float4",
             "name": "Cfg_PVEUMin",
-            "tagType": "AtomicTag"
+            "tagType": "AtomicTag",
+            "value": 32.0
+          }
+        ]
+      },
+      {
+        "name": "Hi",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "HiHi",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "Lo",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "LoLo",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Ack",
+            "tagType": "AtomicTag",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "Val",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Val_PVMaxCapt",
+            "tagType": "AtomicTag",
+            "value": 206.59999
+          },
+          {
+            "name": "Val_PVMinCapt",
+            "tagType": "AtomicTag",
+            "value": 37.4
           }
         ]
       }

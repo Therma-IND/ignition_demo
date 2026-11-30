@@ -52,7 +52,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_Label",
+          "tagPath": "{1}/Cfg_Label",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -65,7 +65,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_EU",
+          "tagPath": "{1}/Cfg_EU",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -78,7 +78,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_PVDecPlcs",
+          "tagPath": "{1}/Cfg_PVDecPlcs",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -91,7 +91,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val",
+          "tagPath": "{1}/Val",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -104,7 +104,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/SrcQ",
+          "tagPath": "{1}/SrcQ",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -117,7 +117,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_Fault",
+          "tagPath": "{1}/Val_Fault",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -130,7 +130,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_Err",
+          "tagPath": "{1}/Sts_Err",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -143,7 +143,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_MaintByp",
+          "tagPath": "{1}/Sts_MaintByp",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -156,7 +156,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_AlmInh",
+          "tagPath": "{1}/Sts_AlmInh",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -169,7 +169,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_SubstPV",
+          "tagPath": "{1}/Sts_SubstPV",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -182,7 +182,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_PVEUMin",
+          "tagPath": "{1}/Val_PVEUMin",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -195,7 +195,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_PVEUMax",
+          "tagPath": "{1}/Val_PVEUMax",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -208,7 +208,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_HiHiLim",
+          "tagPath": "{1}/Cfg_HiHiLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -221,7 +221,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_HiLim",
+          "tagPath": "{1}/Cfg_HiLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -234,7 +234,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_LoLim",
+          "tagPath": "{1}/Cfg_LoLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -247,7 +247,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_LoLoLim",
+          "tagPath": "{1}/Cfg_LoLoLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -260,7 +260,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_HiHi",
+          "tagPath": "{1}/Alm_HiHi",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -273,7 +273,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_Hi",
+          "tagPath": "{1}/Alm_Hi",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -286,7 +286,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_Lo",
+          "tagPath": "{1}/Alm_Lo",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -299,7 +299,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_LoLo",
+          "tagPath": "{1}/Alm_LoLo",
           "references": {
             "1": "{view.params.tagPath}"
           },

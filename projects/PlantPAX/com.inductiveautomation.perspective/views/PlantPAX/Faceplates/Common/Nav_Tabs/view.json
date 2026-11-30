@@ -1,0 +1,143 @@
+{
+  "custom": {
+    "navId": ""
+  },
+  "params": {
+    "tabs": [
+      {
+        "tab": "Home",
+        "icon": "Operator",
+        "tooltip": "Home - Operator"
+      },
+      {
+        "tab": "Maintenance",
+        "icon": "Maintenance",
+        "tooltip": "Maintenance"
+      },
+      {
+        "tab": "Diagnostics",
+        "icon": "Diagnostics",
+        "tooltip": "Diagnostics"
+      },
+      {
+        "tab": "Alarms",
+        "icon": "Alarms",
+        "tooltip": "Alarms"
+      }
+    ],
+    "selectedTab": "Home"
+  },
+  "propConfig": {
+    "params.tabs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.selectedTab": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "custom.navId": {
+      "binding": {
+        "type": "expr",
+        "config": {
+          "expression": "1"
+        },
+        "transforms": [
+          {
+            "type": "script",
+            "code": "\timport uuid\n\treturn str(uuid.uuid4())"
+          }
+        ]
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 92,
+      "height": 458
+    }
+  },
+  "root": {
+    "type": "ia.container.flex",
+    "version": 0,
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#B9B9B9",
+        "paddingTop": "8px",
+        "paddingLeft": "2px",
+        "overflow": "hidden"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "PlantPAX_NavTabSelect",
+          "pageScope": true,
+          "sessionScope": false,
+          "viewScope": false,
+          "script": "\t# Only react to clicks from this nav instance (several faceplates may share a page)\n\tif payload.get('navId') == self.view.custom.navId:\n\t\tself.view.params.selectedTab = payload.get('tab')"
+        }
+      ]
+    },
+    "children": [
+      {
+        "type": "ia.display.flex-repeater",
+        "version": 0,
+        "meta": {
+          "name": "Tabs"
+        },
+        "position": {
+          "basis": "0px",
+          "grow": 1,
+          "shrink": 1
+        },
+        "props": {
+          "path": "PlantPAX/Faceplates/Common/Nav_TabButton",
+          "direction": "column",
+          "alignItems": "stretch",
+          "justify": "flex-start",
+          "alignContent": "flex-start",
+          "wrap": "nowrap",
+          "useDefaultViewWidth": false,
+          "useDefaultViewHeight": false,
+          "elementPosition": {
+            "basis": "68px",
+            "grow": 0,
+            "shrink": 0
+          },
+          "elementStyle": {
+            "marginBottom": "6px"
+          },
+          "instances": []
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "type": "expr-struct",
+              "config": {
+                "waitOnAll": true,
+                "struct": {
+                  "tabs": "{view.params.tabs}",
+                  "sel": "{view.params.selectedTab}",
+                  "id": "{view.custom.navId}"
+                }
+              },
+              "transforms": [
+                {
+                  "type": "script",
+                  "code": "\tinst = []\n\tfor t in (value['tabs'] or []):\n\t\tinst.append({\n\t\t\t'tab': t['tab'],\n\t\t\t'icon': t['icon'],\n\t\t\t'tooltip': t['tooltip'] if 'tooltip' in t else t['tab'],\n\t\t\t'selected': t['tab'] == value['sel'],\n\t\t\t'navId': value['id']\n\t\t})\n\treturn inst"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

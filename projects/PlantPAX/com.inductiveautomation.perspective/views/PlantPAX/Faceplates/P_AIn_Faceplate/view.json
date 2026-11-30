@@ -58,7 +58,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_Tag",
+          "tagPath": "{1}/Cfg_Tag",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -71,7 +71,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_Desc",
+          "tagPath": "{1}/Cfg_Desc",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -84,7 +84,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_EU",
+          "tagPath": "{1}/Cfg_EU",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -97,7 +97,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_PVDecPlcs",
+          "tagPath": "{1}/Cfg_PVDecPlcs",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -110,7 +110,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val",
+          "tagPath": "{1}/Val",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -123,7 +123,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/SrcQ",
+          "tagPath": "{1}/SrcQ",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -136,7 +136,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_PVEUMin",
+          "tagPath": "{1}/Val_PVEUMin",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -149,7 +149,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_PVEUMax",
+          "tagPath": "{1}/Val_PVEUMax",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -162,7 +162,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_InpPV",
+          "tagPath": "{1}/Val_InpPV",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -175,7 +175,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Inp_PV",
+          "tagPath": "{1}/Inp_PV",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -188,7 +188,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Inp_Sim",
+          "tagPath": "{1}/Inp_Sim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -201,7 +201,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_PVMinCapt",
+          "tagPath": "{1}/Val_PVMinCapt",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -214,7 +214,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_PVMaxCapt",
+          "tagPath": "{1}/Val_PVMaxCapt",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -227,7 +227,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_HasChanObj",
+          "tagPath": "{1}/Cfg_HasChanObj",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -240,7 +240,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_Err",
+          "tagPath": "{1}/Sts_Err",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -253,7 +253,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Err_Raw",
+          "tagPath": "{1}/Err_Raw",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -266,7 +266,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Err_EU",
+          "tagPath": "{1}/Err_EU",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -279,7 +279,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Err_Filt",
+          "tagPath": "{1}/Err_Filt",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -292,7 +292,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Err_Timer",
+          "tagPath": "{1}/Err_Timer",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -305,7 +305,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Err_Alarm",
+          "tagPath": "{1}/Err_Alarm",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -318,7 +318,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_AlmInh",
+          "tagPath": "{1}/Sts_AlmInh",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -331,7 +331,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_MaintByp",
+          "tagPath": "{1}/Sts_MaintByp",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -344,7 +344,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_SubstPV",
+          "tagPath": "{1}/Sts_SubstPV",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -357,7 +357,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_NotifyAll",
+          "tagPath": "{1}/Val_NotifyAll",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -370,7 +370,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cmd/ORdy_ResetAckAll",
+          "tagPath": "{1}/ORdy_ResetAckAll",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -383,7 +383,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cmd/MRdy_InpPV",
+          "tagPath": "{1}/MRdy_InpPV",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -396,7 +396,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cmd/MRdy_SubstPV",
+          "tagPath": "{1}/MRdy_SubstPV",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -409,7 +409,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_HiHiLim",
+          "tagPath": "{1}/Cfg_HiHiLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -422,7 +422,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_HiHi",
+          "tagPath": "{1}/Sts_HiHi",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -435,7 +435,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_HiHi",
+          "tagPath": "{1}/Alm_HiHi",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -448,7 +448,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_HiLim",
+          "tagPath": "{1}/Cfg_HiLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -461,7 +461,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_Hi",
+          "tagPath": "{1}/Sts_Hi",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -474,7 +474,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_Hi",
+          "tagPath": "{1}/Alm_Hi",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -487,7 +487,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_LoLim",
+          "tagPath": "{1}/Cfg_LoLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -500,7 +500,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_Lo",
+          "tagPath": "{1}/Sts_Lo",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -513,7 +513,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_Lo",
+          "tagPath": "{1}/Alm_Lo",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -526,7 +526,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_LoLoLim",
+          "tagPath": "{1}/Cfg_LoLoLim",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -539,7 +539,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_LoLo",
+          "tagPath": "{1}/Sts_LoLo",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -552,7 +552,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_LoLo",
+          "tagPath": "{1}/Alm_LoLo",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -565,7 +565,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Alm/Alm_Fail",
+          "tagPath": "{1}/Alm_Fail",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -914,10 +914,10 @@
         }
       },
       {
-        "type": "ia.display.label",
+        "type": "ia.display.view",
         "version": 0,
         "meta": {
-          "name": "TabColumn"
+          "name": "Nav_Tabs"
         },
         "position": {
           "x": 0,
@@ -926,251 +926,44 @@
           "height": 458
         },
         "props": {
-          "text": "",
-          "style": {
-            "fontSize": "12px",
-            "color": "#000000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "backgroundColor": "#B9B9B9"
+          "path": "PlantPAX/Faceplates/Common/Nav_Tabs",
+          "params": {
+            "tabs": [
+              {
+                "tab": "Home",
+                "icon": "Operator",
+                "tooltip": "Home - Operator"
+              },
+              {
+                "tab": "Maintenance",
+                "icon": "Maintenance",
+                "tooltip": "Maintenance"
+              },
+              {
+                "tab": "Diagnostics",
+                "icon": "Diagnostics",
+                "tooltip": "Diagnostics"
+              },
+              {
+                "tab": "Alarms",
+                "icon": "Alarms",
+                "tooltip": "Alarms"
+              }
+            ],
+            "selectedTab": "Home"
           },
-          "textStyle": {
-            "textAlign": "center"
-          }
-        }
-      },
-      {
-        "type": "ia.input.button",
-        "version": 0,
-        "meta": {
-          "name": "TabButton_Home"
-        },
-        "position": {
-          "x": 2,
-          "y": 70,
-          "width": 90,
-          "height": 68
-        },
-        "props": {
-          "text": "Home - Operator",
           "style": {
-            "fontSize": "12px",
-            "borderRadius": "6px 0 0 6px",
-            "whiteSpace": "normal",
-            "border": "1px solid #404040"
+            "overflow": "hidden"
           }
         },
         "propConfig": {
-          "props.style.backgroundColor": {
+          "props.params.selectedTab": {
             "binding": {
+              "type": "property",
               "config": {
-                "expression": "if({view.custom.tab}=\"Home\",\"#E4E4E4\",\"#B9B9B9\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.fontWeight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Home\",\"bold\",\"normal\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.borderRight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Home\",\"none\",\"1px solid #404040\")"
-              },
-              "type": "expr"
-            }
-          }
-        },
-        "events": {
-          "component": {
-            "onActionPerformed": {
-              "config": {
-                "script": "\tself.view.custom.tab = 'Home'"
-              },
-              "scope": "G",
-              "type": "script"
-            }
-          }
-        }
-      },
-      {
-        "type": "ia.input.button",
-        "version": 0,
-        "meta": {
-          "name": "TabButton_Maintenance"
-        },
-        "position": {
-          "x": 2,
-          "y": 144,
-          "width": 90,
-          "height": 68
-        },
-        "props": {
-          "text": "Maintenance",
-          "style": {
-            "fontSize": "12px",
-            "borderRadius": "6px 0 0 6px",
-            "whiteSpace": "normal",
-            "border": "1px solid #404040"
-          }
-        },
-        "propConfig": {
-          "props.style.backgroundColor": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Maintenance\",\"#E4E4E4\",\"#B9B9B9\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.fontWeight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Maintenance\",\"bold\",\"normal\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.borderRight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Maintenance\",\"none\",\"1px solid #404040\")"
-              },
-              "type": "expr"
-            }
-          }
-        },
-        "events": {
-          "component": {
-            "onActionPerformed": {
-              "config": {
-                "script": "\tself.view.custom.tab = 'Maintenance'"
-              },
-              "scope": "G",
-              "type": "script"
-            }
-          }
-        }
-      },
-      {
-        "type": "ia.input.button",
-        "version": 0,
-        "meta": {
-          "name": "TabButton_Diagnostics"
-        },
-        "position": {
-          "x": 2,
-          "y": 218,
-          "width": 90,
-          "height": 68
-        },
-        "props": {
-          "text": "Diagnostics",
-          "style": {
-            "fontSize": "12px",
-            "borderRadius": "6px 0 0 6px",
-            "whiteSpace": "normal",
-            "border": "1px solid #404040"
-          }
-        },
-        "propConfig": {
-          "props.style.backgroundColor": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Diagnostics\",\"#E4E4E4\",\"#B9B9B9\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.fontWeight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Diagnostics\",\"bold\",\"normal\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.borderRight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Diagnostics\",\"none\",\"1px solid #404040\")"
-              },
-              "type": "expr"
-            }
-          }
-        },
-        "events": {
-          "component": {
-            "onActionPerformed": {
-              "config": {
-                "script": "\tself.view.custom.tab = 'Diagnostics'"
-              },
-              "scope": "G",
-              "type": "script"
-            }
-          }
-        }
-      },
-      {
-        "type": "ia.input.button",
-        "version": 0,
-        "meta": {
-          "name": "TabButton_Alarms"
-        },
-        "position": {
-          "x": 2,
-          "y": 292,
-          "width": 90,
-          "height": 68
-        },
-        "props": {
-          "text": "Alarms",
-          "style": {
-            "fontSize": "12px",
-            "borderRadius": "6px 0 0 6px",
-            "whiteSpace": "normal",
-            "border": "1px solid #404040"
-          }
-        },
-        "propConfig": {
-          "props.style.backgroundColor": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Alarms\",\"#E4E4E4\",\"#B9B9B9\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.fontWeight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Alarms\",\"bold\",\"normal\")"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.borderRight": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.tab}=\"Alarms\",\"none\",\"1px solid #404040\")"
-              },
-              "type": "expr"
-            }
-          }
-        },
-        "events": {
-          "component": {
-            "onActionPerformed": {
-              "config": {
-                "script": "\tself.view.custom.tab = 'Alarms'"
-              },
-              "scope": "G",
-              "type": "script"
+                "path": "view.custom.tab",
+                "bidirectional": true
+              }
             }
           }
         }
@@ -2025,7 +1818,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cmd/OCmd_ClearCapt'],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ClearCapt'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -2320,7 +2113,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cmd/OCmd_ResetAckAll'],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ResetAckAll'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -2739,7 +2532,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cmd/MCmd_InpPV'],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/MCmd_InpPV'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -2803,7 +2596,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cmd/MCmd_SubstPV'],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/MCmd_SubstPV'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -2870,7 +2663,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cmd/MSet_SubstPV",
+                    "tagPath": "{1}/MSet_SubstPV",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3139,7 +2932,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiHiLim",
+                    "tagPath": "{1}/Cfg_HiHiLim",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3182,7 +2975,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiHiDB",
+                    "tagPath": "{1}/Cfg_HiHiDB",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3303,7 +3096,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiLim",
+                    "tagPath": "{1}/Cfg_HiLim",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3346,7 +3139,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiDB",
+                    "tagPath": "{1}/Cfg_HiDB",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3467,7 +3260,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoLim",
+                    "tagPath": "{1}/Cfg_LoLim",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3510,7 +3303,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoDB",
+                    "tagPath": "{1}/Cfg_LoDB",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3631,7 +3424,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoLoLim",
+                    "tagPath": "{1}/Cfg_LoLoLim",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3674,7 +3467,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoLoDB",
+                    "tagPath": "{1}/Cfg_LoLoDB",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3831,7 +3624,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FailHiLim",
+                    "tagPath": "{1}/Cfg_FailHiLim",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3909,7 +3702,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FailLoLim",
+                    "tagPath": "{1}/Cfg_FailLoLim",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -3987,7 +3780,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FailDB",
+                    "tagPath": "{1}/Cfg_FailDB",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4101,7 +3894,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_InpRawMin",
+                    "tagPath": "{1}/Cfg_InpRawMin",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4179,7 +3972,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_InpRawMax",
+                    "tagPath": "{1}/Cfg_InpRawMax",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4257,7 +4050,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_PVEUMin",
+                    "tagPath": "{1}/Cfg_PVEUMin",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4335,7 +4128,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_PVEUMax",
+                    "tagPath": "{1}/Cfg_PVEUMax",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4413,7 +4206,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FiltTC",
+                    "tagPath": "{1}/Cfg_FiltTC",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4491,7 +4284,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_PVDecPlcs",
+                    "tagPath": "{1}/Cfg_PVDecPlcs",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4713,7 +4506,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiHiOnDly",
+                    "tagPath": "{1}/Cfg_HiHiOnDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4756,7 +4549,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiHiOffDly",
+                    "tagPath": "{1}/Cfg_HiHiOffDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4799,7 +4592,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiHiGateDly",
+                    "tagPath": "{1}/Cfg_HiHiGateDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4842,7 +4635,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiHiSeverity",
+                    "tagPath": "{1}/Cfg_HiHiSeverity",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4920,7 +4713,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiOnDly",
+                    "tagPath": "{1}/Cfg_HiOnDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -4963,7 +4756,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiOffDly",
+                    "tagPath": "{1}/Cfg_HiOffDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5006,7 +4799,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiGateDly",
+                    "tagPath": "{1}/Cfg_HiGateDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5049,7 +4842,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_HiSeverity",
+                    "tagPath": "{1}/Cfg_HiSeverity",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5127,7 +4920,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoOnDly",
+                    "tagPath": "{1}/Cfg_LoOnDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5170,7 +4963,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoOffDly",
+                    "tagPath": "{1}/Cfg_LoOffDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5213,7 +5006,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoGateDly",
+                    "tagPath": "{1}/Cfg_LoGateDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5256,7 +5049,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoSeverity",
+                    "tagPath": "{1}/Cfg_LoSeverity",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5334,7 +5127,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoLoOnDly",
+                    "tagPath": "{1}/Cfg_LoLoOnDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5377,7 +5170,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoLoOffDly",
+                    "tagPath": "{1}/Cfg_LoLoOffDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5420,7 +5213,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoLoGateDly",
+                    "tagPath": "{1}/Cfg_LoLoGateDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5463,7 +5256,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_LoLoSeverity",
+                    "tagPath": "{1}/Cfg_LoLoSeverity",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5541,7 +5334,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FailOnDly",
+                    "tagPath": "{1}/Cfg_FailOnDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5584,7 +5377,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FailOffDly",
+                    "tagPath": "{1}/Cfg_FailOffDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5627,7 +5420,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FailGateDly",
+                    "tagPath": "{1}/Cfg_FailGateDly",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -5670,7 +5463,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cfg/Cfg_FailSeverity",
+                    "tagPath": "{1}/Cfg_FailSeverity",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -6271,7 +6064,7 @@
                   "type": "tag",
                   "config": {
                     "mode": "indirect",
-                    "tagPath": "{1}/Cmd/Set_SimPV",
+                    "tagPath": "{1}/Set_SimPV",
                     "references": {
                       "1": "{view.params.tagPath}"
                     },
@@ -6893,7 +6686,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cmd/OCmd_ResetAckAll'],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ResetAckAll'],[True])"
                   },
                   "scope": "G",
                   "type": "script"

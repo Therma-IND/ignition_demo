@@ -25,7 +25,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_Label",
+          "tagPath": "{1}/Cfg_Label",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -38,7 +38,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_EU",
+          "tagPath": "{1}/Cfg_EU",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -51,7 +51,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Cfg/Cfg_PVDecPlcs",
+          "tagPath": "{1}/Cfg_PVDecPlcs",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -64,7 +64,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val",
+          "tagPath": "{1}/Val",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -77,7 +77,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/SrcQ",
+          "tagPath": "{1}/SrcQ",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -90,7 +90,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_NotifyAll",
+          "tagPath": "{1}/Val_NotifyAll",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -103,7 +103,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Val/Val_Fault",
+          "tagPath": "{1}/Val_Fault",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -116,7 +116,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_Err",
+          "tagPath": "{1}/Sts_Err",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -129,7 +129,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_MaintByp",
+          "tagPath": "{1}/Sts_MaintByp",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -142,7 +142,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_AlmInh",
+          "tagPath": "{1}/Sts_AlmInh",
           "references": {
             "1": "{view.params.tagPath}"
           },
@@ -155,7 +155,7 @@
         "type": "tag",
         "config": {
           "mode": "indirect",
-          "tagPath": "{1}/Sts/Sts_SubstPV",
+          "tagPath": "{1}/Sts_SubstPV",
           "references": {
             "1": "{view.params.tagPath}"
           },

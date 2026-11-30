@@ -1,0 +1,458 @@
+[
+  {
+    "dataType": "Boolean",
+    "name": "Ack",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Ack",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Alm",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Alm",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Cfg_AckReqd",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_AckReqd",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Cfg_AllowDisable",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_AllowDisable",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Cfg_AllowShelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_AllowShelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Cfg_AlmMinOnT",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_AlmMinOnT",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "String",
+    "name": "Cfg_Cond",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_Cond",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Cfg_Exists",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_Exists",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Cfg_MaxShelfT",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_MaxShelfT",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Cfg_ResetReqd",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_ResetReqd",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Cfg_Severity",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_Severity",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "String",
+    "name": "Cfg_Tag",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Cfg_Tag",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int2",
+    "name": "Com_AE",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Com_AE",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Disabled",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Disabled",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "EnableIn",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.EnableIn",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "EnableOut",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.EnableOut",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Err_Severity",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Err_Severity",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Err_Timer",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Err_Timer",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "String",
+    "name": "HMI_Lib",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.HMI_Lib",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int1",
+    "name": "HMI_Tab",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.HMI_Tab",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "String",
+    "name": "HMI_Type",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.HMI_Type",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Inp",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Inp",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Inp_OoS",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Inp_OoS",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Inp_Reset",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Inp_Reset",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "MCmd_Disable",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.MCmd_Disable",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "MCmd_Enable",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.MCmd_Enable",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "MCmd_Test",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.MCmd_Test",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "MRdy_Disable",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.MRdy_Disable",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "MRdy_Enable",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.MRdy_Enable",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "MRdy_Test",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.MRdy_Test",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "OCmd_Ack",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.OCmd_Ack",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "OCmd_Reset",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.OCmd_Reset",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "OCmd_Shelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.OCmd_Shelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "OCmd_Unshelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.OCmd_Unshelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "ORdy_Ack",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.ORdy_Ack",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "ORdy_Reset",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.ORdy_Reset",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "ORdy_Shelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.ORdy_Shelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "ORdy_Unshelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.ORdy_Unshelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "P_Alarm",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.P_Alarm",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "PCfg_AllowExist",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.PCfg_AllowExist",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "PCmd_Ack",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.PCmd_Ack",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "PCmd_Reset",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.PCmd_Reset",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "PCmd_Suppress",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.PCmd_Suppress",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "PCmd_Unshelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.PCmd_Unshelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "PCmd_Unsuppress",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.PCmd_Unsuppress",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Shelved",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Shelved",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Sts_AlmInh",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Sts_AlmInh",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Sts_Err",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Sts_Err",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Sts_RdyAck",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Sts_RdyAck",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Sts_RdyReset",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Sts_RdyReset",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Suppressed",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Suppressed",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Val_MinToUnshelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Val_MinToUnshelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Val_Notify",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Val_Notify",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Val_SecToUnshelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Val_SecToUnshelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Wrk_Alm",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Wrk_Alm",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Wrk_SecToUnshelve",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Wrk_SecToUnshelve",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "Wrk_Suppressed",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.Lo.Wrk_Suppressed",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "dataType": "Int4",
+    "name": "ACC",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLoGate.Wrk_OnDlyT.ACC",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "Control",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLoGate.Wrk_OnDlyT.Control",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "DN",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLoGate.Wrk_OnDlyT.DN",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "EN",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLoGate.Wrk_OnDlyT.EN",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Int4",
+    "name": "PRE",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLoGate.Wrk_OnDlyT.PRE",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  },
+  {
+    "dataType": "Boolean",
+    "name": "TT",
+    "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]TIT_104.LoLoGate.Wrk_OnDlyT.TT",
+    "opcServer": "Ignition OPC UA Server",
+    "tagType": "AtomicTag",
+    "valueSource": "opc"
+  }
+]
