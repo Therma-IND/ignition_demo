@@ -1,7 +1,7 @@
 {
   "custom": {
-    "mpage": 2,
-    "tab": "Maintenance"
+    "mpage": 1,
+    "tab": "Home"
   },
   "params": {
     "tagPath": "[default]LIT_101"
@@ -2101,491 +2101,19 @@
         "children": [
           {
             "meta": {
-              "name": "lblSub"
-            },
-            "position": {
-              "height": 22,
-              "width": 480,
-              "x": 20,
-              "y": 16
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "14px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Substitute Process Variable (PV)",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "lblInp"
-            },
-            "position": {
-              "height": 24,
-              "width": 160,
-              "x": 20,
-              "y": 69
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Input PV:",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "ndd_Val_InpPV"
-            },
-            "position": {
-              "height": 30,
-              "width": 130,
-              "x": 184,
-              "y": 65
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "numberFormat({view.custom.InpPV},substring(\"0.0000000\",0,if({view.custom.Dec}\u003d0,1,2+{view.custom.Dec})))"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "backgroundColor": "#FFFFFF",
-                "border": "1px solid #404040",
-                "boxSizing": "border-box",
-                "color": "#0033CC",
-                "fontSize": "16px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "paddingRight": "4px",
-                "whiteSpace": "nowrap"
-              },
-              "textStyle": {
-                "textAlign": "right"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "EU1"
-            },
-            "position": {
-              "height": 30,
-              "width": 60,
-              "x": 318,
-              "y": 65
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.EU}"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "lblUse"
-            },
-            "position": {
-              "height": 24,
-              "width": 160,
-              "x": 20,
-              "y": 113
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Use PV from:",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "events": {
-              "component": {
-                "onActionPerformed": {
-                  "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/MCmd_InpPV\u0027],[True])"
-                  },
-                  "scope": "G",
-                  "type": "script"
-                }
-              }
-            },
-            "meta": {
-              "name": "UseInp"
-            },
-            "position": {
-              "height": 34,
-              "width": 150,
-              "x": 184,
-              "y": 109
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.enabled": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.RdyInpPV}"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.style.backgroundColor": {
-                "binding": {
-                  "config": {
-                    "expression": "if(!{view.custom.Subst},\"#7FD17F\",\"#D8D8D8\")"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.style.fontWeight": {
-                "binding": {
-                  "config": {
-                    "expression": "if(!{view.custom.Subst},\"bold\",\"normal\")"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "fontSize": "12px"
-              },
-              "text": "Input PV"
-            },
-            "type": "ia.input.button"
-          },
-          {
-            "events": {
-              "component": {
-                "onActionPerformed": {
-                  "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/MCmd_SubstPV\u0027],[True])"
-                  },
-                  "scope": "G",
-                  "type": "script"
-                }
-              }
-            },
-            "meta": {
-              "name": "UseSub"
-            },
-            "position": {
-              "height": 34,
-              "width": 170,
-              "x": 338,
-              "y": 109
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.enabled": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.RdySubstPV}"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.style.backgroundColor": {
-                "binding": {
-                  "config": {
-                    "expression": "if({view.custom.Subst},\"#80C0FF\",\"#D8D8D8\")"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.style.fontWeight": {
-                "binding": {
-                  "config": {
-                    "expression": "if({view.custom.Subst},\"bold\",\"normal\")"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "fontSize": "12px"
-              },
-              "text": "Substitute PV"
-            },
-            "type": "ia.input.button"
-          },
-          {
-            "meta": {
-              "name": "lblSubV"
-            },
-            "position": {
-              "height": 24,
-              "width": 160,
-              "x": 20,
-              "y": 161
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Substitute value:",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "nde_MSet_SubstPV"
-            },
-            "position": {
-              "height": 30,
-              "width": 130,
-              "x": 184,
-              "y": 159
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/MSet_SubstPV"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "EU2"
-            },
-            "position": {
-              "height": 30,
-              "width": 60,
-              "x": 318,
-              "y": 159
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.EU}"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "events": {
-              "component": {
-                "onActionPerformed": {
-                  "config": {
-                    "script": "\tself.view.custom.mpage \u003d 3"
-                  },
-                  "scope": "G",
-                  "type": "script"
-                }
-              }
-            },
-            "meta": {
-              "name": "NavButton_AdvancedProperties"
-            },
-            "position": {
-              "height": 34,
-              "width": 240,
-              "x": 20,
-              "y": 380
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "fontSize": "12px"
-              },
-              "text": "Display Advanced Properties"
-            },
-            "type": "ia.input.button"
-          },
-          {
-            "meta": {
               "name": "h_thr"
             },
             "position": {
               "height": 20,
               "width": 120,
               "x": 200,
-              "y": 14
+              "y": 4
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2614,13 +2142,13 @@
               "height": 20,
               "width": 120,
               "x": 330,
-              "y": 14
+              "y": 4
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2646,16 +2174,16 @@
               "name": "l_HiHi"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 170,
               "x": 20,
-              "y": 57
+              "y": 44
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2680,16 +2208,16 @@
               "name": "nde_Cfg_HiHiLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 200,
-              "y": 57
+              "y": 44
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2722,16 +2250,16 @@
               "name": "nde_Cfg_HiHiDB"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 330,
-              "y": 57
+              "y": 44
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2764,16 +2292,16 @@
               "name": "l_Hi"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 170,
               "x": 20,
-              "y": 101
+              "y": 74
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2798,16 +2326,16 @@
               "name": "nde_Cfg_HiLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 200,
-              "y": 101
+              "y": 74
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2840,16 +2368,16 @@
               "name": "nde_Cfg_HiDB"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 330,
-              "y": 101
+              "y": 74
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2882,16 +2410,16 @@
               "name": "l_Lo"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 170,
               "x": 20,
-              "y": 145
+              "y": 104
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2916,16 +2444,16 @@
               "name": "nde_Cfg_LoLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 200,
-              "y": 145
+              "y": 104
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -2958,16 +2486,16 @@
               "name": "nde_Cfg_LoDB"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 330,
-              "y": 145
+              "y": 104
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3000,16 +2528,16 @@
               "name": "l_LoLo"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 170,
               "x": 20,
-              "y": 189
+              "y": 134
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3034,16 +2562,16 @@
               "name": "nde_Cfg_LoLoLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 200,
-              "y": 189
+              "y": 134
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3076,16 +2604,16 @@
               "name": "nde_Cfg_LoLoDB"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 330,
-              "y": 189
+              "y": 134
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3121,13 +2649,13 @@
               "height": 20,
               "width": 300,
               "x": 20,
-              "y": 243
+              "y": 170
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3153,16 +2681,16 @@
               "name": "l_FailHiLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 170,
               "x": 20,
-              "y": 271
+              "y": 192
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3187,16 +2715,16 @@
               "name": "nde_Cfg_FailHiLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 200,
-              "y": 271
+              "y": 192
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3229,16 +2757,16 @@
               "name": "l_FailLoLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 170,
               "x": 20,
-              "y": 311
+              "y": 222
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3263,16 +2791,16 @@
               "name": "nde_Cfg_FailLoLim"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 200,
-              "y": 311
+              "y": 222
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3305,16 +2833,16 @@
               "name": "l_FailDB"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 170,
               "x": 20,
-              "y": 351
+              "y": 252
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3339,16 +2867,16 @@
               "name": "nde_Cfg_FailDB"
             },
             "position": {
-              "height": 30,
+              "height": 28,
               "width": 120,
               "x": 200,
-              "y": 351
+              "y": 252
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -3381,16 +2909,16 @@
               "name": "lAdv"
             },
             "position": {
-              "height": 22,
+              "height": 20,
               "width": 480,
               "x": 20,
-              "y": 10
+              "y": 4
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3416,16 +2944,16 @@
               "name": "ls_Cfg_InpRawMin"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 20,
-              "y": 53
+              "y": 30
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3450,16 +2978,16 @@
               "name": "n_Cfg_InpRawMin"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 134,
-              "y": 53
+              "y": 30
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3492,16 +3020,16 @@
               "name": "ls_Cfg_InpRawMax"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 290,
-              "y": 53
+              "y": 30
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3526,16 +3054,16 @@
               "name": "n_Cfg_InpRawMax"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 404,
-              "y": 53
+              "y": 30
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3568,16 +3096,16 @@
               "name": "ls_Cfg_PVEUMin"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 20,
-              "y": 87
+              "y": 60
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3602,16 +3130,16 @@
               "name": "n_Cfg_PVEUMin"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 134,
-              "y": 87
+              "y": 60
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3644,16 +3172,16 @@
               "name": "ls_Cfg_PVEUMax"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 290,
-              "y": 87
+              "y": 60
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3678,16 +3206,16 @@
               "name": "n_Cfg_PVEUMax"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 404,
-              "y": 87
+              "y": 60
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3720,16 +3248,16 @@
               "name": "ls_Cfg_FiltTC"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 20,
-              "y": 121
+              "y": 90
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3754,16 +3282,16 @@
               "name": "n_Cfg_FiltTC"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 134,
-              "y": 121
+              "y": 90
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3796,16 +3324,16 @@
               "name": "ls_Cfg_PVDecPlcs"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 290,
-              "y": 121
+              "y": 90
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3830,16 +3358,16 @@
               "name": "n_Cfg_PVDecPlcs"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 110,
               "x": 404,
-              "y": 121
+              "y": 90
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3872,16 +3400,16 @@
               "name": "hd_OnDly"
             },
             "position": {
-              "height": 20,
+              "height": 18,
               "width": 92,
               "x": 130,
-              "y": 165
+              "y": 124
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3907,16 +3435,16 @@
               "name": "hd_OffDly"
             },
             "position": {
-              "height": 20,
+              "height": 18,
               "width": 92,
               "x": 230,
-              "y": 165
+              "y": 124
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3942,16 +3470,16 @@
               "name": "hd_GateDly"
             },
             "position": {
-              "height": 20,
+              "height": 18,
               "width": 92,
               "x": 330,
-              "y": 165
+              "y": 124
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -3977,16 +3505,16 @@
               "name": "hd_Severity"
             },
             "position": {
-              "height": 20,
+              "height": 18,
               "width": 92,
               "x": 430,
-              "y": 165
+              "y": 124
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4012,16 +3540,16 @@
               "name": "an_HiHi"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 100,
               "x": 20,
-              "y": 189
+              "y": 146
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4046,16 +3574,16 @@
               "name": "n_HiHiOnDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 130,
-              "y": 189
+              "y": 146
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4088,16 +3616,16 @@
               "name": "n_HiHiOffDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 230,
-              "y": 189
+              "y": 146
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4130,16 +3658,16 @@
               "name": "n_HiHiGateDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 330,
-              "y": 189
+              "y": 146
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4172,16 +3700,16 @@
               "name": "n_HiHiSeverity"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 430,
-              "y": 189
+              "y": 146
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4214,16 +3742,16 @@
               "name": "an_Hi"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 100,
               "x": 20,
-              "y": 223
+              "y": 174
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4248,16 +3776,16 @@
               "name": "n_HiOnDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 130,
-              "y": 223
+              "y": 174
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4290,16 +3818,16 @@
               "name": "n_HiOffDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 230,
-              "y": 223
+              "y": 174
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4332,16 +3860,16 @@
               "name": "n_HiGateDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 330,
-              "y": 223
+              "y": 174
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4374,16 +3902,16 @@
               "name": "n_HiSeverity"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 430,
-              "y": 223
+              "y": 174
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4416,16 +3944,16 @@
               "name": "an_Lo"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 100,
               "x": 20,
-              "y": 257
+              "y": 202
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4450,16 +3978,16 @@
               "name": "n_LoOnDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 130,
-              "y": 257
+              "y": 202
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4492,16 +4020,16 @@
               "name": "n_LoOffDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 230,
-              "y": 257
+              "y": 202
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4534,16 +4062,16 @@
               "name": "n_LoGateDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 330,
-              "y": 257
+              "y": 202
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4576,16 +4104,16 @@
               "name": "n_LoSeverity"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 430,
-              "y": 257
+              "y": 202
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4618,16 +4146,16 @@
               "name": "an_LoLo"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 100,
               "x": 20,
-              "y": 291
+              "y": 230
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4652,16 +4180,16 @@
               "name": "n_LoLoOnDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 130,
-              "y": 291
+              "y": 230
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4694,16 +4222,16 @@
               "name": "n_LoLoOffDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 230,
-              "y": 291
+              "y": 230
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4736,16 +4264,16 @@
               "name": "n_LoLoGateDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 330,
-              "y": 291
+              "y": 230
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4778,16 +4306,16 @@
               "name": "n_LoLoSeverity"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 430,
-              "y": 291
+              "y": 230
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4820,16 +4348,16 @@
               "name": "an_Fail"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 100,
               "x": 20,
-              "y": 325
+              "y": 258
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4854,16 +4382,16 @@
               "name": "n_FailOnDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 130,
-              "y": 325
+              "y": 258
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4896,16 +4424,16 @@
               "name": "n_FailOffDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 230,
-              "y": 325
+              "y": 258
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4938,16 +4466,16 @@
               "name": "n_FailGateDly"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 330,
-              "y": 325
+              "y": 258
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -4980,16 +4508,16 @@
               "name": "n_FailSeverity"
             },
             "position": {
-              "height": 28,
+              "height": 26,
               "width": 92,
               "x": 430,
-              "y": 325
+              "y": 258
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d3"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -5035,7 +4563,7 @@
             "position": {
               "height": 30,
               "width": 40,
-              "x": 324,
+              "x": 368,
               "y": 396
             },
             "props": {
@@ -5064,7 +4592,7 @@
             "position": {
               "height": 30,
               "width": 40,
-              "x": 368,
+              "x": 412,
               "y": 396
             },
             "propConfig": {
@@ -5111,7 +4639,7 @@
             "position": {
               "height": 30,
               "width": 40,
-              "x": 412,
+              "x": 456,
               "y": 396
             },
             "propConfig": {
@@ -5145,54 +4673,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tself.view.custom.mpage \u003d 3"
-                  },
-                  "scope": "G",
-                  "type": "script"
-                }
-              }
-            },
-            "meta": {
-              "name": "TabPage3"
-            },
-            "position": {
-              "height": 30,
-              "width": 40,
-              "x": 456,
-              "y": 396
-            },
-            "propConfig": {
-              "props.style.backgroundColor": {
-                "binding": {
-                  "config": {
-                    "expression": "if({view.custom.mpage}\u003d3,\"#FFFFFF\",\"#D8D8D8\")"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.style.fontWeight": {
-                "binding": {
-                  "config": {
-                    "expression": "if({view.custom.mpage}\u003d3,\"bold\",\"normal\")"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "fontSize": "12px"
-              },
-              "text": "3"
-            },
-            "type": "ia.input.button"
-          },
-          {
-            "events": {
-              "component": {
-                "onActionPerformed": {
-                  "config": {
-                    "script": "\tself.view.custom.mpage \u003d min(3, self.view.custom.mpage + 1)"
+                    "script": "\tself.view.custom.mpage \u003d min(2, self.view.custom.mpage + 1)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -5224,13 +4705,13 @@
               "height": 20,
               "width": 120,
               "x": 200,
-              "y": 32
+              "y": 22
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}\u003d1"
                   },
                   "type": "expr"
                 }
@@ -5250,6 +4731,34 @@
               }
             },
             "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Sub_PV"
+            },
+            "position": {
+              "height": 100,
+              "width": 549,
+              "x": 10,
+              "y": 292
+            },
+            "propConfig": {
+              "props.params.tagPath": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagPath"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "PlantPAX/Faceplates/Common/Sub_PV",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.display.view"
           }
         ],
         "meta": {

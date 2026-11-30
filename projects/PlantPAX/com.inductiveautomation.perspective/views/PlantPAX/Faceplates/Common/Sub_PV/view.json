@@ -1,6 +1,92 @@
 {
   "custom": {},
-  "params": {},
+  "params": {
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.Dec": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_PVDecPlcs"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.EU": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_EU"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.InpPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val_InpPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdyInpPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MRdy_InpPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdySubstPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MRdy_SubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Subst": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_SubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
   "props": {
     "defaultSize": {
       "height": 100,
@@ -30,12 +116,47 @@
             "position": {
               "basis": "62px"
             },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat({view.custom.InpPV},substring(\"0.0000000\",0,if({view.custom.Dec}\u003d0,1,2+{view.custom.Dec})))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
             "props": {
               "style": {
-                "color": "#0000FF",
+                "color": "#0000FF"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Input_PV_EU"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.EU}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "marginLeft": 4,
                 "marginRight": 60
-              },
-              "text": "Label"
+              }
             },
             "type": "ia.display.label"
           },
@@ -61,6 +182,20 @@
             "position": {
               "basis": "96px"
             },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Subst}"
+                  },
+                  "type": "expr"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\t# Only act on operator clicks; the binding itself also changes this value.\n\tif origin !\u003d \u0027Browser\u0027:\n\t\treturn\n\tcmd \u003d \u0027MCmd_SubstPV\u0027 if currentValue.value else \u0027MCmd_InpPV\u0027\n\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/\u0027 + cmd], [True])"
+                }
+              }
+            },
             "props": {
               "label": {
                 "text": "YES"
@@ -75,12 +210,63 @@
             "position": {
               "basis": "136px"
             },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Subst}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{1}/MSet_SubstPV"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
             "props": {
+              "decimalFormat": "0.###",
               "style": {
                 "marginLeft": 60
               }
             },
             "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Sub_PV_EU"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.EU}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "marginLeft": 4
+              }
+            },
+            "type": "ia.display.label"
           }
         ],
         "meta": {
