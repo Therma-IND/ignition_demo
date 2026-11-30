@@ -1,0 +1,1302 @@
+{
+  "custom": {
+    "page": 1
+  },
+  "params": {
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.NoSubst": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_NoSubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.page": {
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 420,
+      "width": 456
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tself.view.custom.page = 1"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "tabScaling"
+        },
+        "position": {
+          "height": 40,
+          "width": 44,
+          "x": 8,
+          "y": 6
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.page}=1,\"#FFFFFF\",\"#C8C8C8\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "image": {
+            "height": 24,
+            "icon": {
+              "color": "#333333",
+              "path": "material/straighten"
+            },
+            "width": 24
+          },
+          "style": {
+            "borderColor": "#999999",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "padding": "0px"
+          },
+          "text": ""
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tself.view.custom.page = 2"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "tabInfo"
+        },
+        "position": {
+          "height": 40,
+          "width": 44,
+          "x": 56,
+          "y": 6
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.page}=2,\"#FFFFFF\",\"#C8C8C8\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "image": {
+            "height": 24,
+            "icon": {
+              "color": "#333333",
+              "path": "material/description"
+            },
+            "width": 24
+          },
+          "style": {
+            "borderColor": "#999999",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "padding": "0px"
+          },
+          "text": ""
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "lScaling"
+        },
+        "position": {
+          "height": 22,
+          "width": 250,
+          "x": 16,
+          "y": 56
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "14px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Raw Input Scaling",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "hInput"
+        },
+        "position": {
+          "height": 20,
+          "width": 120,
+          "x": 110,
+          "y": 82
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "textDecoration": "underline",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Input",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "hScaled"
+        },
+        "position": {
+          "height": 20,
+          "width": 120,
+          "x": 290,
+          "y": 82
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "textDecoration": "underline",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Scaled",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lMax"
+        },
+        "position": {
+          "height": 28,
+          "width": 84,
+          "x": 24,
+          "y": 106
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Maximum",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_InpRawMax"
+        },
+        "position": {
+          "height": 28,
+          "width": 120,
+          "x": 110,
+          "y": 106
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_InpRawMax"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_PVEUMax"
+        },
+        "position": {
+          "height": 28,
+          "width": 120,
+          "x": 290,
+          "y": 106
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_PVEUMax"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "lMin"
+        },
+        "position": {
+          "height": 28,
+          "width": 84,
+          "x": 24,
+          "y": 138
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Minimum",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_InpRawMin"
+        },
+        "position": {
+          "height": 28,
+          "width": 120,
+          "x": 110,
+          "y": 138
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_InpRawMin"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_PVEUMin"
+        },
+        "position": {
+          "height": 28,
+          "width": 120,
+          "x": 290,
+          "y": 138
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_PVEUMin"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "icnArrow"
+        },
+        "position": {
+          "height": 32,
+          "width": 32,
+          "x": 244,
+          "y": 120
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "color": "#333333",
+          "path": "material/arrow_forward"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "lUnits"
+        },
+        "position": {
+          "height": 28,
+          "width": 54,
+          "x": 230,
+          "y": 172
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Units",
+          "textStyle": {
+            "textAlign": "right"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_EU"
+        },
+        "position": {
+          "height": 28,
+          "width": 120,
+          "x": 290,
+          "y": 172
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_EU"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "cbAllowSubst"
+        },
+        "position": {
+          "height": 26,
+          "width": 380,
+          "x": 20,
+          "y": 222
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "expression": "!{view.custom.NoSubst}"
+              },
+              "type": "expr"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif origin != 'Browser':\n\t\treturn\n\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cfg_NoSubstPV'], [not currentValue.value])"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Allow selection of Substitute PV"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "lSrcQ"
+        },
+        "position": {
+          "height": 22,
+          "width": 300,
+          "x": 20,
+          "y": 258
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "PV Source and Quality",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "rg_Cfg_UseChanSrcQ"
+        },
+        "position": {
+          "height": 60,
+          "width": 400,
+          "x": 20,
+          "y": 282
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_UseChanSrcQ"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "orientation": "column",
+          "radios": [
+            {
+              "disabled": false,
+              "text": "Generate SrcQ",
+              "value": false
+            },
+            {
+              "disabled": false,
+              "text": "Pass thru connected Channel's SrcQ value",
+              "value": true
+            }
+          ],
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.radio-group"
+      },
+      {
+        "meta": {
+          "name": "lFilt"
+        },
+        "position": {
+          "height": 18,
+          "width": 260,
+          "x": 20,
+          "y": 360
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "PV Filter Time Constant (sec)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lFilt2"
+        },
+        "position": {
+          "height": 18,
+          "width": 260,
+          "x": 20,
+          "y": 378
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "0 = unfiltered",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_FiltTC"
+        },
+        "position": {
+          "height": 28,
+          "width": 110,
+          "x": 310,
+          "y": 362
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_FiltTC"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "lDesc"
+        },
+        "position": {
+          "height": 18,
+          "width": 200,
+          "x": 16,
+          "y": 58
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Description:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Desc"
+        },
+        "position": {
+          "height": 28,
+          "width": 424,
+          "x": 16,
+          "y": 78
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Desc"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "lLabel"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 116
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Label:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Label"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 116
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Label"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "lTag"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 148
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Tag:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Tag"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 148
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Tag"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "lArea"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 180
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Area name for security:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Area"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 180
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Area"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "lDec"
+        },
+        "position": {
+          "height": 28,
+          "width": 280,
+          "x": 16,
+          "y": 236
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Number of Decimal Places for PV",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_PVDecPlcs"
+        },
+        "position": {
+          "height": 28,
+          "width": 60,
+          "x": 380,
+          "y": 236
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_PVDecPlcs"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "cb_Cfg_HasChanObj"
+        },
+        "position": {
+          "height": 26,
+          "width": 424,
+          "x": 16,
+          "y": 280
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasChanObj"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Enable navigation to input channel object"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_Cfg_HasMoreObj"
+        },
+        "position": {
+          "height": 26,
+          "width": 424,
+          "x": 16,
+          "y": 314
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasMoreObj"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Enable navigation to an object with more information"
+        },
+        "type": "ia.input.checkbox"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#E0E0E0"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

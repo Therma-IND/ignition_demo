@@ -1,7 +1,7 @@
 {
   "custom": {
     "mpage": 1,
-    "tab": "Home"
+    "tab": "Alarms"
   },
   "params": {
     "tagPath": "[default]LIT_101"
@@ -2017,16 +2017,6 @@
               "x": 454,
               "y": 284
             },
-            "propConfig": {
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.EU}"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
             "props": {
               "style": {
                 "color": "#000000",
@@ -2034,6 +2024,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
+              "text": "(raw units)",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -2104,10 +2095,10 @@
               "name": "h_thr"
             },
             "position": {
-              "height": 20,
-              "width": 120,
-              "x": 200,
-              "y": 4
+              "height": 18,
+              "width": 110,
+              "x": 249,
+              "y": 32
             },
             "propConfig": {
               "meta.visible": {
@@ -2139,10 +2130,10 @@
               "name": "h_db"
             },
             "position": {
-              "height": 20,
-              "width": 120,
-              "x": 330,
-              "y": 4
+              "height": 18,
+              "width": 110,
+              "x": 369,
+              "y": 32
             },
             "propConfig": {
               "meta.visible": {
@@ -2171,13 +2162,125 @@
           },
           {
             "meta": {
+              "name": "h_thr_2"
+            },
+            "position": {
+              "height": 18,
+              "width": 110,
+              "x": 249,
+              "y": 32
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.mpage}\u003d2"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Threshold",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "h_db_2"
+            },
+            "position": {
+              "height": 18,
+              "width": 110,
+              "x": 369,
+              "y": 32
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.mpage}\u003d2"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Deadband",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "h_thr_0"
+            },
+            "position": {
+              "height": 16,
+              "width": 110,
+              "x": 249,
+              "y": 50
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.mpage}\u003d1"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"(\" + {view.custom.EU} + \")\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "11px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
               "name": "l_HiHi"
             },
             "position": {
               "height": 28,
-              "width": 170,
-              "x": 20,
-              "y": 44
+              "width": 150,
+              "x": 89,
+              "y": 89
             },
             "propConfig": {
               "meta.visible": {
@@ -2196,7 +2299,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "High-High Limit:",
+              "text": "PV High High",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -2209,9 +2312,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 200,
-              "y": 44
+              "width": 110,
+              "x": 249,
+              "y": 89
             },
             "propConfig": {
               "meta.visible": {
@@ -2251,9 +2354,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 330,
-              "y": 44
+              "width": 110,
+              "x": 369,
+              "y": 89
             },
             "propConfig": {
               "meta.visible": {
@@ -2293,9 +2396,9 @@
             },
             "position": {
               "height": 28,
-              "width": 170,
-              "x": 20,
-              "y": 74
+              "width": 150,
+              "x": 89,
+              "y": 119
             },
             "propConfig": {
               "meta.visible": {
@@ -2314,7 +2417,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "High Limit:",
+              "text": "PV High",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -2327,9 +2430,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 200,
-              "y": 74
+              "width": 110,
+              "x": 249,
+              "y": 119
             },
             "propConfig": {
               "meta.visible": {
@@ -2369,9 +2472,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 330,
-              "y": 74
+              "width": 110,
+              "x": 369,
+              "y": 119
             },
             "propConfig": {
               "meta.visible": {
@@ -2411,9 +2514,9 @@
             },
             "position": {
               "height": 28,
-              "width": 170,
-              "x": 20,
-              "y": 104
+              "width": 150,
+              "x": 89,
+              "y": 149
             },
             "propConfig": {
               "meta.visible": {
@@ -2432,7 +2535,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "Low Limit:",
+              "text": "PV Low",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -2445,9 +2548,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 200,
-              "y": 104
+              "width": 110,
+              "x": 249,
+              "y": 149
             },
             "propConfig": {
               "meta.visible": {
@@ -2487,9 +2590,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 330,
-              "y": 104
+              "width": 110,
+              "x": 369,
+              "y": 149
             },
             "propConfig": {
               "meta.visible": {
@@ -2529,9 +2632,9 @@
             },
             "position": {
               "height": 28,
-              "width": 170,
-              "x": 20,
-              "y": 134
+              "width": 150,
+              "x": 89,
+              "y": 179
             },
             "propConfig": {
               "meta.visible": {
@@ -2550,7 +2653,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "Low-Low Limit:",
+              "text": "PV Low Low",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -2563,9 +2666,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 200,
-              "y": 134
+              "width": 110,
+              "x": 249,
+              "y": 179
             },
             "propConfig": {
               "meta.visible": {
@@ -2605,9 +2708,9 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 330,
-              "y": 134
+              "width": 110,
+              "x": 369,
+              "y": 179
             },
             "propConfig": {
               "meta.visible": {
@@ -2643,19 +2746,19 @@
           },
           {
             "meta": {
-              "name": "lFail"
+              "name": "h_fail_units"
             },
             "position": {
-              "height": 20,
-              "width": 300,
-              "x": 20,
-              "y": 170
+              "height": 16,
+              "width": 110,
+              "x": 249,
+              "y": 139
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -2663,34 +2766,34 @@
             },
             "props": {
               "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "fontWeight": "bold",
+                "color": "#555555",
+                "fontSize": "11px",
+                "fontWeight": "normal",
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "Input Fail (raw units)",
+              "text": "(raw)",
               "textStyle": {
-                "textAlign": "left"
+                "textAlign": "center"
               }
             },
             "type": "ia.display.label"
           },
           {
             "meta": {
-              "name": "l_FailHiLim"
+              "name": "l_Fail"
             },
             "position": {
               "height": 28,
-              "width": 170,
-              "x": 20,
-              "y": 192
+              "width": 150,
+              "x": 89,
+              "y": 175
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -2700,10 +2803,11 @@
               "style": {
                 "color": "#000000",
                 "fontSize": "12px",
+                "fontWeight": "normal",
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "High Threshold:",
+              "text": "Out of Range (Fail)",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -2716,15 +2820,15 @@
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 200,
-              "y": 192
+              "width": 110,
+              "x": 249,
+              "y": 159
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -2754,53 +2858,19 @@
           },
           {
             "meta": {
-              "name": "l_FailLoLim"
-            },
-            "position": {
-              "height": 28,
-              "width": 170,
-              "x": 20,
-              "y": 222
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Low Threshold:",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
               "name": "nde_Cfg_FailLoLim"
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 200,
-              "y": 222
+              "width": 110,
+              "x": 249,
+              "y": 191
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -2830,53 +2900,19 @@
           },
           {
             "meta": {
-              "name": "l_FailDB"
-            },
-            "position": {
-              "height": 28,
-              "width": 170,
-              "x": 20,
-              "y": 252
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Deadband:",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
               "name": "nde_Cfg_FailDB"
             },
             "position": {
               "height": 28,
-              "width": 120,
-              "x": 200,
-              "y": 252
+              "width": 110,
+              "x": 369,
+              "y": 175
             },
             "propConfig": {
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}\u003d2"
                   },
                   "type": "expr"
                 }
@@ -2905,1645 +2941,49 @@
             "type": "ia.input.numeric-entry-field"
           },
           {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\ttp \u003d self.view.params.tagPath\n\tsystem.perspective.openPopup(\u0027P_AIn_Adv_\u0027 + tp, \u0027PlantPAX/Faceplates/P_AIn_Advanced\u0027,\n\t\tparams\u003d{\u0027tagPath\u0027: tp}, title\u003dtp.split(\u0027]\u0027)[-1] + \u0027 - Advanced\u0027,\n\t\tshowCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dFalse, modal\u003dFalse)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
             "meta": {
-              "name": "lAdv"
+              "name": "btnAdvanced",
+              "tooltip": {
+                "enabled": true,
+                "text": "Advanced Properties"
+              }
             },
             "position": {
-              "height": 20,
-              "width": 480,
-              "x": 20,
-              "y": 4
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
+              "height": 40,
+              "width": 40,
+              "x": 8,
+              "y": 6
             },
             "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "14px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
+              "image": {
+                "height": 26,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/tune"
+                },
+                "width": 26
               },
-              "text": "Advanced Properties (engineering)",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "ls_Cfg_InpRawMin"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 20,
-              "y": 30
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
               "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "padding": "0px"
               },
-              "text": "Raw input min",
-              "textStyle": {
-                "textAlign": "left"
-              }
+              "text": ""
             },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_Cfg_InpRawMin"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 134,
-              "y": 30
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_InpRawMin"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "ls_Cfg_InpRawMax"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 290,
-              "y": 30
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Raw input max",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_Cfg_InpRawMax"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 404,
-              "y": 30
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_InpRawMax"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "ls_Cfg_PVEUMin"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 20,
-              "y": 60
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "EU min",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_Cfg_PVEUMin"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 134,
-              "y": 60
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_PVEUMin"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "ls_Cfg_PVEUMax"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 290,
-              "y": 60
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "EU max",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_Cfg_PVEUMax"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 404,
-              "y": 60
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_PVEUMax"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "ls_Cfg_FiltTC"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 20,
-              "y": 90
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Filter TC (s)",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_Cfg_FiltTC"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 134,
-              "y": 90
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_FiltTC"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "ls_Cfg_PVDecPlcs"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 290,
-              "y": 90
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Decimals",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_Cfg_PVDecPlcs"
-            },
-            "position": {
-              "height": 26,
-              "width": 110,
-              "x": 404,
-              "y": 90
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_PVDecPlcs"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "hd_OnDly"
-            },
-            "position": {
-              "height": 18,
-              "width": 92,
-              "x": 130,
-              "y": 124
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "11px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "On dly s",
-              "textStyle": {
-                "textAlign": "center"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "hd_OffDly"
-            },
-            "position": {
-              "height": 18,
-              "width": 92,
-              "x": 230,
-              "y": 124
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "11px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Off dly s",
-              "textStyle": {
-                "textAlign": "center"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "hd_GateDly"
-            },
-            "position": {
-              "height": 18,
-              "width": 92,
-              "x": 330,
-              "y": 124
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "11px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Gate dly s",
-              "textStyle": {
-                "textAlign": "center"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "hd_Severity"
-            },
-            "position": {
-              "height": 18,
-              "width": 92,
-              "x": 430,
-              "y": 124
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "11px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Severity",
-              "textStyle": {
-                "textAlign": "center"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "an_HiHi"
-            },
-            "position": {
-              "height": 26,
-              "width": 100,
-              "x": 20,
-              "y": 146
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "High-High",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_HiHiOnDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 130,
-              "y": 146
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiHiOnDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_HiHiOffDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 230,
-              "y": 146
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiHiOffDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_HiHiGateDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 330,
-              "y": 146
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiHiGateDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_HiHiSeverity"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 430,
-              "y": 146
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiHiSeverity"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "an_Hi"
-            },
-            "position": {
-              "height": 26,
-              "width": 100,
-              "x": 20,
-              "y": 174
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "High",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_HiOnDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 130,
-              "y": 174
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiOnDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_HiOffDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 230,
-              "y": 174
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiOffDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_HiGateDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 330,
-              "y": 174
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiGateDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_HiSeverity"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 430,
-              "y": 174
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_HiSeverity"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "an_Lo"
-            },
-            "position": {
-              "height": 26,
-              "width": 100,
-              "x": 20,
-              "y": 202
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Low",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_LoOnDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 130,
-              "y": 202
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoOnDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_LoOffDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 230,
-              "y": 202
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoOffDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_LoGateDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 330,
-              "y": 202
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoGateDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_LoSeverity"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 430,
-              "y": 202
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoSeverity"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "an_LoLo"
-            },
-            "position": {
-              "height": 26,
-              "width": 100,
-              "x": 20,
-              "y": 230
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Low-Low",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_LoLoOnDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 130,
-              "y": 230
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoLoOnDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_LoLoOffDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 230,
-              "y": 230
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoLoOffDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_LoLoGateDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 330,
-              "y": 230
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoLoGateDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_LoLoSeverity"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 430,
-              "y": 230
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_LoLoSeverity"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "an_Fail"
-            },
-            "position": {
-              "height": 26,
-              "width": 100,
-              "x": 20,
-              "y": 258
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Fail",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "n_FailOnDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 130,
-              "y": 258
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_FailOnDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_FailOffDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 230,
-              "y": 258
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_FailOffDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_FailGateDly"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 330,
-              "y": 258
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_FailGateDly"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0.###",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
-          },
-          {
-            "meta": {
-              "name": "n_FailSeverity"
-            },
-            "position": {
-              "height": 26,
-              "width": 92,
-              "x": 430,
-              "y": 258
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
-                  },
-                  "type": "expr"
-                }
-              },
-              "props.value": {
-                "binding": {
-                  "config": {
-                    "bidirectional": true,
-                    "fallbackDelay": 2.5,
-                    "mode": "indirect",
-                    "references": {
-                      "1": "{view.params.tagPath}"
-                    },
-                    "tagPath": "{1}/Cfg_FailSeverity"
-                  },
-                  "type": "tag"
-                }
-              }
-            },
-            "props": {
-              "decimalFormat": "0",
-              "style": {
-                "fontSize": "12px"
-              }
-            },
-            "type": "ia.input.numeric-entry-field"
+            "type": "ia.input.button"
           },
           {
             "events": {
@@ -4699,41 +3139,6 @@
           },
           {
             "meta": {
-              "name": "h_thr_0"
-            },
-            "position": {
-              "height": 20,
-              "width": 120,
-              "x": 200,
-              "y": 22
-            },
-            "propConfig": {
-              "meta.visible": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "fontWeight": "normal",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "(%)",
-              "textStyle": {
-                "textAlign": "center"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
               "name": "Sub_PV"
             },
             "position": {
@@ -4829,9 +3234,51 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "switch({view.custom.SrcQ},1,\"#7FD17F\",10,\"#80C0FF\",16,\"#FFF3B0\",18,\"#80C0FF\",19,\"#B0B0B0\",32,\"#E040E0\",34,\"#E040E0\",35,\"#E040E0\",\"#B0B0B0\")"
+                    "path": "view.custom.SrcQ"
                   },
-                  "type": "expr"
+                  "transforms": [
+                    {
+                      "fallback": "#B0B0B0",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 1,
+                          "output": "#7FD17F"
+                        },
+                        {
+                          "input": 10,
+                          "output": "#80C0FF"
+                        },
+                        {
+                          "input": 16,
+                          "output": "#FFF3B0"
+                        },
+                        {
+                          "input": 18,
+                          "output": "#80C0FF"
+                        },
+                        {
+                          "input": 19,
+                          "output": "#B0B0B0"
+                        },
+                        {
+                          "input": 32,
+                          "output": "#E040E0"
+                        },
+                        {
+                          "input": 34,
+                          "output": "#E040E0"
+                        },
+                        {
+                          "input": 35,
+                          "output": "#E040E0"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -4864,9 +3311,51 @@
               "props.text": {
                 "binding": {
                   "config": {
-                    "expression": "switch({view.custom.SrcQ},1,\"Normal\",10,\"Simulated\",16,\"Uncertain\",18,\"Substitute PV in use\",19,\"The input device is disabled\",32,\"Input Fail\",34,\"Bad Quality\",35,\"Configuration Error\",\"???\")"
+                    "path": "view.custom.SrcQ"
                   },
-                  "type": "expr"
+                  "transforms": [
+                    {
+                      "fallback": "???",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 1,
+                          "output": "Normal"
+                        },
+                        {
+                          "input": 10,
+                          "output": "Simulated"
+                        },
+                        {
+                          "input": 16,
+                          "output": "Uncertain"
+                        },
+                        {
+                          "input": 18,
+                          "output": "Substitute PV in use"
+                        },
+                        {
+                          "input": 19,
+                          "output": "The input device is disabled"
+                        },
+                        {
+                          "input": 32,
+                          "output": "Input Fail"
+                        },
+                        {
+                          "input": 34,
+                          "output": "Bad Quality"
+                        },
+                        {
+                          "input": 35,
+                          "output": "Configuration Error"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
                 }
               }
             },
@@ -4941,39 +3430,6 @@
               },
               "textStyle": {
                 "textAlign": "right"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "EU_d1"
-            },
-            "position": {
-              "height": 30,
-              "width": 60,
-              "x": 328,
-              "y": 92
-            },
-            "propConfig": {
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "{view.custom.EU}"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "textStyle": {
-                "textAlign": "left"
               }
             },
             "type": "ia.display.label"
@@ -5759,6 +4215,10 @@
     ],
     "meta": {
       "name": "root"
+    },
+    "position": {
+      "x": -370,
+      "y": -136
     },
     "props": {
       "style": {
