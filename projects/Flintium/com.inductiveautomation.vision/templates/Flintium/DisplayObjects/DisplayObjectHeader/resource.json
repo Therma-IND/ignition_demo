@@ -1,0 +1,17 @@
+{
+  "scope": "C",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "template.bin",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2020-07-10T18:07:49Z"
+    },
+    "lastModificationSignature": "cd00f082889e1eefbb9a3194f0e4621b9b35a12072a41f2b88f57d1e66e2e4b0"
+  }
+}

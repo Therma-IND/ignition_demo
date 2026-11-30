@@ -1,0 +1,19 @@
+{
+  "scope": "C",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "window.bin",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2020-07-07T16:57:43Z"
+    },
+    "xml-format-version": 1,
+    "parameter-names": "engineeringPages,faultsPages,hmiPages,instancePath,label,maintenancePages,selectedTabName,templateFolder",
+    "lastModificationSignature": "b27c71c014f1f8f527118b27306f02ea3ba14b2c0bda3ec5a614f084fc897be1"
+  }
+}

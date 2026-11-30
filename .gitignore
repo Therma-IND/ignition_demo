@@ -39,3 +39,9 @@
 
 # Alarm history files
 **/.alarms_*
+
+# API tokens (authentication data - never commit)
+**/api-token/
+
+# Local scratch / hand-off files
+For_Claude/
