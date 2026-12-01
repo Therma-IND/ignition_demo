@@ -1,7 +1,7 @@
 {
   "custom": {
     "mpage": 1,
-    "tab": "Alarms"
+    "tab": "Home"
   },
   "params": {
     "tagPath": "[default]LIT_101"
@@ -995,74 +995,6 @@
               "style": {
                 "color": "#000000",
                 "fontSize": "14px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "msi_CommStatus"
-            },
-            "position": {
-              "height": 22,
-              "width": 22,
-              "x": 14,
-              "y": 62
-            },
-            "propConfig": {
-              "props.style.backgroundColor": {
-                "binding": {
-                  "config": {
-                    "expression": "switch({view.custom.SrcQ},1,\"#7FD17F\",10,\"#80C0FF\",16,\"#FFF3B0\",18,\"#80C0FF\",19,\"#B0B0B0\",32,\"#E040E0\",34,\"#E040E0\",35,\"#E040E0\",\"#B0B0B0\")"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "border": "1px solid #404040",
-                "boxSizing": "border-box",
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "textStyle": {
-                "textAlign": "center"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "StatusText"
-            },
-            "position": {
-              "height": 22,
-              "width": 250,
-              "x": 42,
-              "y": 62
-            },
-            "propConfig": {
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "switch({view.custom.SrcQ},1,\"Normal\",10,\"Simulated\",16,\"Uncertain\",18,\"Substitute PV in use\",19,\"The input device is disabled\",32,\"Input Fail\",34,\"Bad Quality\",35,\"Configuration Error\",\"???\")"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
@@ -2072,6 +2004,158 @@
               "text": "Display More Information"
             },
             "type": "ia.input.button"
+          },
+          {
+            "meta": {
+              "name": "CommText"
+            },
+            "position": {
+              "height": 26,
+              "width": 400,
+              "x": 52,
+              "y": 56
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SrcQ"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "???",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 1,
+                          "output": "Normal"
+                        },
+                        {
+                          "input": 10,
+                          "output": "Simulated"
+                        },
+                        {
+                          "input": 16,
+                          "output": "Uncertain"
+                        },
+                        {
+                          "input": 18,
+                          "output": "Substitute PV in use"
+                        },
+                        {
+                          "input": 19,
+                          "output": "The input device is disabled"
+                        },
+                        {
+                          "input": 32,
+                          "output": "Input Fail"
+                        },
+                        {
+                          "input": 34,
+                          "output": "Bad Quality"
+                        },
+                        {
+                          "input": 35,
+                          "output": "Configuration Error"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "msi_CommStatusSymbols"
+            },
+            "position": {
+              "height": 26,
+              "width": 26,
+              "x": 18,
+              "y": 56
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SrcQ"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#B0B0B0",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 1,
+                          "output": "#7FD17F"
+                        },
+                        {
+                          "input": 10,
+                          "output": "#80C0FF"
+                        },
+                        {
+                          "input": 16,
+                          "output": "#FFF3B0"
+                        },
+                        {
+                          "input": 18,
+                          "output": "#80C0FF"
+                        },
+                        {
+                          "input": 19,
+                          "output": "#B0B0B0"
+                        },
+                        {
+                          "input": 32,
+                          "output": "#E040E0"
+                        },
+                        {
+                          "input": 34,
+                          "output": "#E040E0"
+                        },
+                        {
+                          "input": 35,
+                          "output": "#E040E0"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
           }
         ],
         "meta": {
