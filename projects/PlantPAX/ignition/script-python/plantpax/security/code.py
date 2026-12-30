@@ -9,6 +9,7 @@ ROLE_LEVEL = {'Operator': 1, 'Maintenance': 2, 'Engineer': 3, 'Administrator': 4
 
 # FTView security code (HMI tag Security\<code>) -> minimum role level
 LEVEL_FOR_CODE = {
+	'EnterOperSettings': 1,       # operator setpoints, e.g. P_ValveC CV (assumed, confirm)
 	'OperateEquipment': 1,        # clear capture, operator commands
 	'AlarmAck': 1,                # acknowledge / reset alarms
 	'AlarmShelve': 1,             # shelve / unshelve

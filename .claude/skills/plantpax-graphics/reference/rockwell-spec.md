@@ -30,6 +30,8 @@ color that conveys the wrong severity.
     - P_DIn p.135–140; P_DInAdv p.141.
   - **Ch.5 Motors** (printed pages): common motor Operator/Maintenance/Trends tabs p.247–249; P_Motor p.250–257.
   - P_Intlk p.45, P_IntlkAdv p.53, P_Perm p.58 (Ch.2).
+  - **Ch.6 Valves** (printed): common valve tabs p.411–412; P_ValveC p.413–; P_ValveSO p.460–; P_ValveStats p.469.
+    Text: rm014.txt lines ~14069 (common), 14114 (ValveC), 15743 (ValveSO).
   - **Other objects:** take the page from the table of contents (txt lines 65–750).
 - Controller behaviour (what the AOI does with a member) is in **PROCES-RM013**, which we don't have. When the
   question is "which member does the AOI actually use", ask the user to test on the PLC. Don't guess.
@@ -211,3 +213,27 @@ symbols), `(RA-FRAME) P_Motor Graphics Library.xml` (GO_P_Motor status bar).
       (`XCmd_Acq`/`XCmd_Rel`, hidden when `Cfg_ExtAcqAsLevel`).
 - [ ] Maintenance: acquire/release maintenance (`MCmd_Acq`/`MCmd_Rel`, code CmdSrcMaint), Out of Service Yes/No
       (`MCmd_OoS`/`MCmd_IS`, code CmdSrcOutOfService), Advanced (3 engineering pages, radios write 1 = Program).
+
+## Checklist: P_ValveSO (Tables 289, 290, 329–333)
+- [ ] Home: valve state (`Val_Sts` captions), Open / Close (`OCmd_Open/Close`, `ORdy_*`, highlighted on `Sts_Opened/Closed`),
+      Interlock indicator under the command for the **fail position** (`Cfg_FailOpen`: I under Open), Permissive under the other.
+- [ ] Alarms: IOFault, IntlkTrip, FullStall, TransitStall. Not-ready reasons: Perm, Intlk, Fail, IOFault, OoS, CfgErr.
+- [ ] Maintenance: Use Closed/Open LS (visible on `Cfg_Has*LS`, "M" when not used), Bypass toggle, Valve Statistics
+      button (`Cfg_HasStatsObj` → `<valve>_ValveStats`).
+- [ ] Diagnostics: "Limit Switch Failure" warning on `Sts_LSFail`.
+- [ ] Advanced: stall timers; Eng 1 (LS present, `Cfg_LSFail` ON/OFF radio, O/X cmd resets, fail open, override bypass);
+      Eng 2 (de-energize on I/O fault / transit stall / full stall, interlock always, sim feedback time, horn time); HMI.
+- [ ] Symbol GO_P_ValveSO: halves coloured by state, actuator white when energized (`Out`, or the simulated state).
+
+## Checklist: P_ValveC (Tables 292–300)
+- [ ] Home: CV bar (limit bands outside `Cfg_MinCV/MaxCV`, target `Val_CVSet`, output `Val_CVOut`), CV entry `OSet_CV`
+      (enabled `ORdy_CV` and EnterOperSettings, or OverrideInputs with `MRdy_Rel`), current CV with EU/decimals and
+      clamped badge, clicking the CV opens `Cfg_CVNavTag` when `Cfg_HasCVNav`, position `Val_Pos` when `Cfg_HasPosFdbk`.
+- [ ] Bump Open/Close visible only on `Sts_IOFault`. Interlock indicator only (no permissive).
+- [ ] Maintenance page 1: LS checkboxes, `Cfg_MaxClosedPos`, bypass; page 2: CV rate of change inc/dec.
+- [ ] Bad-config badge: `Err_Limit || Err_EU || Err_Raw || Err_Fdbk` (Maintenance), `Err_Alarm` (Alarms).
+- [ ] Advanced: Maint 1 (CV, clamps, hold last good / Interlock CV, rate limits), Maint 2 (pulse cycle, deadtime,
+      max/min on time, bump time), Eng 1 scaling (feedback raw, CV EU + units, output raw), Eng 2 (LS, LS fail mode, position
+      feedback, tracking, override bypass, skip rate limit), Eng 3 (shed on I/O fault, shed action radio, rates, clamp
+      to LS), HMI (+ decimal places, CV nav tag).
+- Known deviation: FTView's draggable CV slider on the bar is replaced by the numeric entry.

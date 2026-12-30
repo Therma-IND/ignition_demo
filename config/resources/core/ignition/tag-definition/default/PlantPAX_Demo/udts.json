@@ -75,6 +75,21 @@
     "typeId": "PlantPAX/P_AIn"
   },
   {
+    "name": "SOV_101",
+    "parameters": {
+      "AOITag": {
+        "dataType": "String",
+        "value": "SOV_101"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "PlantPAX/P_ValveSO"
+  },
+  {
     "name": "TIT_104",
     "parameters": {
       "AOITag": {
@@ -88,5 +103,20 @@
     },
     "tagType": "UdtInstance",
     "typeId": "PlantPAX/P_AIn"
+  },
+  {
+    "name": "XV_101",
+    "parameters": {
+      "AOITag": {
+        "dataType": "String",
+        "value": "XV_101"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "PlantPAX/P_ValveC"
   }
 ]

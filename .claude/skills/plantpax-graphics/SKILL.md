@@ -24,6 +24,8 @@ Scripts (standard library only, run with `python` from the data dir):
 - `scripts/build_udt_import.py`: dragged OPC folder → Designer import JSON (UDT + instances).
 - XML exports for the **whole library** are in `For_Claude/PlantPAX XML files/` (faceplates, advanced, quick,
   graphics libraries). Look there first before asking the user for an export.
+- `scripts/device_helpers.py`: device faceplate builders (commands, command source, I/P indicators, not-ready strip,
+  diagnostics/alarms pages, advanced rows, radio pairs, device symbols). Use for motors, valves and other devices.
 - `scripts/view_outline.py`: compact outline of a built view (components, positions, bindings, click scripts) for the spec check.
 
 ## Inputs (ask for anything missing before starting)

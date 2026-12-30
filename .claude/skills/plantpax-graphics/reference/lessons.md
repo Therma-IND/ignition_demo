@@ -123,3 +123,15 @@
   CmdSrcMaint and CmdSrcOutOfService (Maintenance) were assigned by analogy and need user confirmation.
 - Symbols take a `quick` param (FTView `#122`): 0 = faceplate, 1 = Quick display for users below Maintenance,
   2 = always Quick display.
+
+## Learned on P_ValveSO / P_ValveC (2026-12-30)
+- Device builders now live in `scripts/device_helpers.py` (extracted from the P_Motor build). Start new device objects
+  from it; check `build_*` scripts in the scratchpad only for layout ideas.
+- P_ValveSO puts the Interlock indicator under the command for the valve's fail position (`Cfg_FailOpen`); build two
+  variants with opposite visibility.
+- P_ValveC links to its CV source by **name** (`Cfg_CVNavTag`, a string in the PLC). Resolve it relative to the
+  valve's folder and open it by `HMI_Type`.
+- Coordinate positions can be bound (`position.x`, `position.width`) to animate bars/pointers like FTView
+  `animateHorizontalPosition` / `animateFill`.
+- Avoid `text` elements inside `ia.shapes.svg`; overlay a label instead (support not verified).
+- Security code EnterOperSettings (operator setpoints) set to Operator, pending user confirmation.

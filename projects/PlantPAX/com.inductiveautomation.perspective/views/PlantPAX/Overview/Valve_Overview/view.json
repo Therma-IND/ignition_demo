@@ -1,0 +1,237 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {},
+  "props": {
+    "defaultSize": {
+      "height": 470,
+      "width": 800
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "height": 26,
+          "width": 760,
+          "x": 20,
+          "y": 10
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Valve test screen - PlantPAX_Demo/SOV_101 (P_ValveSO), XV_101 (P_ValveC)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym0"
+        },
+        "position": {
+          "height": 86,
+          "width": 150,
+          "x": 20,
+          "y": 60
+        },
+        "props": {
+          "params": {
+            "quick": 0,
+            "tagPath": "[default]PlantPAX_Demo/SOV_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_ValveSO",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap0"
+        },
+        "position": {
+          "height": 32,
+          "width": 200,
+          "x": 20,
+          "y": 152
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_ValveSO",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym1"
+        },
+        "position": {
+          "height": 86,
+          "width": 150,
+          "x": 240,
+          "y": 60
+        },
+        "props": {
+          "params": {
+            "quick": 2,
+            "tagPath": "[default]PlantPAX_Demo/SOV_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_ValveSO",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap1"
+        },
+        "position": {
+          "height": 32,
+          "width": 200,
+          "x": 240,
+          "y": 152
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_ValveSO, quick = 2 (Quick display)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym2"
+        },
+        "position": {
+          "height": 106,
+          "width": 150,
+          "x": 20,
+          "y": 250
+        },
+        "props": {
+          "params": {
+            "quick": 0,
+            "tagPath": "[default]PlantPAX_Demo/XV_101"
+          },
+          "path": "PlantPAX/Symbols/GO_ProcessControlValve",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap2"
+        },
+        "position": {
+          "height": 32,
+          "width": 200,
+          "x": 20,
+          "y": 362
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_ProcessControlValve",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym3"
+        },
+        "position": {
+          "height": 106,
+          "width": 150,
+          "x": 240,
+          "y": 250
+        },
+        "props": {
+          "params": {
+            "quick": 2,
+            "tagPath": "[default]PlantPAX_Demo/XV_101"
+          },
+          "path": "PlantPAX/Symbols/GO_ProcessControlValve",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap3"
+        },
+        "position": {
+          "height": 32,
+          "width": 200,
+          "x": 240,
+          "y": 362
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_ProcessControlValve, quick = 2 (Quick display)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#C8C8C8"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}
