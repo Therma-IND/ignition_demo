@@ -19,6 +19,11 @@ LEVEL_FOR_CODE = {
 	'DeviceConfigTimers': 2,      # debounce / timers
 	'DeviceConfigFailTimers': 2,
 	'AlarmDisable': 2,            # enable / disable alarm
+	'BypassFeedback': 2,          # motor: Use Run Feedback (user decision 2026-12-30)
+	'BypassInterlocks': 2,        # motor: bypass bypassable interlocks / permissives
+	'CmdSrcOperProg': 1,          # P_CmdSrc: Program / Operator / Lock / External (assumed, confirm)
+	'CmdSrcMaint': 2,             # P_CmdSrc: acquire / release Maintenance (assumed, confirm)
+	'CmdSrcOutOfService': 2,      # P_CmdSrc: out of service (assumed, confirm)
 	'DeviceConfigBehavior': 3,    # advanced engineering settings
 	'DeviceConfigHMI': 3,         # description / label / tag / state text
 	'AlarmConfig': 3,             # alarm severity and configuration

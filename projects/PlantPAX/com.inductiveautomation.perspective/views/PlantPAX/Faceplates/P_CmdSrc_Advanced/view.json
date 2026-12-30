@@ -1,0 +1,1350 @@
+{
+  "custom": {
+    "PCmdPriority": 0,
+    "ProgNormal": 0,
+    "ProgPwrUp": 0,
+    "Sec": {},
+    "page": 1
+  },
+  "params": {
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.PCmdPriority": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_PCmdPriority"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.ProgNormal": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_ProgNormal"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.ProgPwrUp": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_ProgPwrUp"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 380,
+      "width": 420
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "height": 22,
+          "width": 200,
+          "x": 10,
+          "y": 6
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Engineering",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tself.view.custom.page = 1"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "engPage1"
+        },
+        "position": {
+          "height": 28,
+          "width": 36,
+          "x": 290,
+          "y": 4
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.page}=1,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "1"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tself.view.custom.page = 2"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "engPage2"
+        },
+        "position": {
+          "height": 28,
+          "width": 36,
+          "x": 330,
+          "y": 4
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.page}=2,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "2"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tself.view.custom.page = 3"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "engPage3"
+        },
+        "position": {
+          "height": 28,
+          "width": 36,
+          "x": 370,
+          "y": 4
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.page}=3,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "3"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "t_ProgNormal"
+        },
+        "position": {
+          "height": 22,
+          "width": 380,
+          "x": 16,
+          "y": 50
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Command source which is considered 'Normal'",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cfg_ProgNormal'], [True])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "rb_ProgNormal_1"
+        },
+        "position": {
+          "height": 30,
+          "width": 140,
+          "x": 30,
+          "y": 76
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgNormal}=true,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.fontWeight": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgNormal}=true,\"bold\",\"normal\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Program"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cfg_ProgNormal'], [False])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "rb_ProgNormal_0"
+        },
+        "position": {
+          "height": 30,
+          "width": 140,
+          "x": 180,
+          "y": 76
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgNormal}=false,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.fontWeight": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgNormal}=false,\"bold\",\"normal\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Operator"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "t_ProgPwrUp"
+        },
+        "position": {
+          "height": 22,
+          "width": 380,
+          "x": 16,
+          "y": 120
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Command source to use on device power-up",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cfg_ProgPwrUp'], [True])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "rb_ProgPwrUp_1"
+        },
+        "position": {
+          "height": 30,
+          "width": 140,
+          "x": 30,
+          "y": 146
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgPwrUp}=true,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.fontWeight": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgPwrUp}=true,\"bold\",\"normal\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Program"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cfg_ProgPwrUp'], [False])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "rb_ProgPwrUp_0"
+        },
+        "position": {
+          "height": 30,
+          "width": 140,
+          "x": 180,
+          "y": 146
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgPwrUp}=false,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.fontWeight": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ProgPwrUp}=false,\"bold\",\"normal\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Operator"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "t_PCmdPriority"
+        },
+        "position": {
+          "height": 22,
+          "width": 380,
+          "x": 16,
+          "y": 190
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Command priority - when simultaneous requests occur ('Program wins' / 'Operator wins')",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cfg_PCmdPriority'], [True])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "rb_PCmdPriority_1"
+        },
+        "position": {
+          "height": 30,
+          "width": 140,
+          "x": 30,
+          "y": 216
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.PCmdPriority}=true,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.fontWeight": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.PCmdPriority}=true,\"bold\",\"normal\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Program wins"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/Cfg_PCmdPriority'], [False])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "rb_PCmdPriority_0"
+        },
+        "position": {
+          "height": 30,
+          "width": 140,
+          "x": 180,
+          "y": 216
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.PCmdPriority}=false,\"#FFFFFF\",\"#D8D8D8\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.fontWeight": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.PCmdPriority}=false,\"bold\",\"normal\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Operator wins"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "cb_OvrdOverLock"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 46
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_OvrdOverLock"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Override supersedes Program or Operator lock"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_ExtOverLock"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 80
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_ExtOverLock"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "External supersedes Program or Operator lock"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_HasMaint"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 114
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasMaint"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Maintenance Control exists"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_HasMOoS"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 148
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasMOoS"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Maintenance Out of Service exists"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_HasOper"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 182
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasOper"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Operator (unlocked) exists *"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_HasOperLocked"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 216
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasOperLocked"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Operator Locked exists *"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_HasProg"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 250
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasProg"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Program (unlocked) exists *"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_HasProgLocked"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 284
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=2)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasProgLocked"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Program Locked exists *"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_HasExt"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 46
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=3)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasExt"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "External exists"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_PCmdLockAsLevel"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 80
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=3)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_PCmdLockAsLevel"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "PCmd_Lock used as a level (1=lock, 0=unlock)"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_PCmdProgAsLevel"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 114
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=3)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_PCmdProgAsLevel"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "PCmd_Prog used as a level (1=Prog, 0=Oper)"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_ExtAcqAsLevel"
+        },
+        "position": {
+          "height": 28,
+          "width": 420,
+          "x": 16,
+          "y": 148
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "({view.custom.page}=3)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_ExtAcqAsLevel"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "XCmd_Acq used as a level (1=Ext, 0=Release Ext)"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "FootnoteText"
+        },
+        "position": {
+          "height": 40,
+          "width": 390,
+          "x": 16,
+          "y": 330
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "* Logic EnableIn must be False (programmed out of service) to change this configuration",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#E0E0E0"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

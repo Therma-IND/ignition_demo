@@ -101,3 +101,25 @@
 - History provider is named **`Historian`**. `build_udt_import.py` historizes `Val` by default (`--history`,
   `--provider`). Re-import the UDT with Overwrite after changing it.
 - The Help button is left out by user decision.
+
+## Learned on P_Motor (2026-12-30)
+- **Linked objects are sibling tags**, not sub-folders: `<motor>_Intlk`, `_Perm`, `_Ovld`, `_ResInh`, `_RunTime`,
+  `_More` (FTView `#2_Intlk`). Dragging the motor in does not bring them; ask for them separately. Only `CmdSrc` and
+  the P_Alarm blocks are sub-folders. Use `view_helpers.nav_obj_script()` so each link opens
+  `<HMI_Type>_Faceplate` and starts working when that faceplate is built.
+- P_Intlk / P_Perm use arrays and bit fields (`Cfg_CondTxt[n]`, `Sts_Intlk.n`, `MSet_Bypass.n`). Don't build them
+  until a real instance is dragged in and its tag layout is known.
+- DINT bit references (`SrcQ.3`, `Sts_bSrc.6`) are `getBit({view.custom.X},n)=1` in Perspective; the dragged tags
+  are the whole integer.
+- Momentary FTView buttons (`setToOneOnPressZeroOnRelease`, e.g. Jog) → `view_helpers.momentary_events()`.
+- The PDF page offset changes by chapter (Ch.5: PDF = printed + 2). Locate pages by searching the text.
+- P_Motor's UDT uses `Nrdy_*` while the FTView export mixes `NRdy_*` and `Nrdy_*`. Ignition tag paths are not
+  case-sensitive, but bind the UDT spelling.
+- Motor body colors (FTView `#F0F0F0` running / gray stopped / `#93C2E4` transitioning) were mapped to palette
+  roles: `#FFFFFF` running, `#9A9A9A` stopped, `#80C0FF` starting/stopping/jogging.
+- `Common/Nav_Tabs` gained `notRdyTabs` ("N" badge) and `inhTabs` ("I" badge) for FTView's Sts_NotRdy / Sts_AlmInh
+  tab alerts. Empty by default, so older faceplates are unaffected.
+- New security codes: BypassFeedback, BypassInterlocks (Maintenance, user decision); CmdSrcOperProg (Operator),
+  CmdSrcMaint and CmdSrcOutOfService (Maintenance) were assigned by analogy and need user confirmation.
+- Symbols take a `quick` param (FTView `#122`): 0 = faceplate, 1 = Quick display for users below Maintenance,
+  2 = always Quick display.

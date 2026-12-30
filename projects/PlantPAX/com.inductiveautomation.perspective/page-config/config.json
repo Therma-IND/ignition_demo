@@ -69,6 +69,28 @@
     "/ggfx": {
       "title": "PlantPAX - Global Objects",
       "viewPath": "PlantPAX/Overview/AIn_Overview_ggfx"
+    },
+    "/motor": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 150,
+            "viewParams": {},
+            "viewPath": "PlantPAX/Overview/Navigation"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "PlantPAX/Overview/Motor_Overview"
     }
   },
   "sharedDocks": {

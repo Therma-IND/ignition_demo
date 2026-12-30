@@ -5,6 +5,10 @@
       "AOITag": {
         "dataType": "String",
         "value": "FIT_102"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
       }
     },
     "tagType": "UdtInstance",
@@ -16,6 +20,10 @@
       "AOITag": {
         "dataType": "String",
         "value": "LIT_101"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
       }
     },
     "tagType": "UdtInstance",
@@ -37,11 +45,30 @@
     "typeId": "PlantPAX/P_DIn"
   },
   {
+    "name": "MTR_101",
+    "parameters": {
+      "AOITag": {
+        "dataType": "String",
+        "value": "MTR_101"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "PlantPAX/P_Motor"
+  },
+  {
     "name": "PIT_103",
     "parameters": {
       "AOITag": {
         "dataType": "String",
         "value": "PIT_103"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
       }
     },
     "tagType": "UdtInstance",
@@ -53,6 +80,10 @@
       "AOITag": {
         "dataType": "String",
         "value": "TIT_104"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
       }
     },
     "tagType": "UdtInstance",

@@ -177,7 +177,9 @@ def nav_tabs(tabs):
     After creating, bind (spec p.25/28/38):
       props.params.badCfgTabs  = expr: comma list of tabs holding an invalid setting (shows "!")
       props.params.maintTabs   = expr: comma list of tabs holding a maintenance bypass (shows "M")
-      props.params.alarmNotify = expr: {view.custom.Notify} (Alarms tab icon outline = severity, blinks)"""
+      props.params.alarmNotify = expr: {view.custom.Notify} (Alarms tab icon outline = severity, blinks)
+      props.params.notRdyTabs  = expr: tabs showing the "N" not-ready badge (FTView Sts_NotRdy, usually "Diagnostics")
+      props.params.inhTabs     = expr: tabs showing the "I" alarm-inhibit badge (FTView Sts_AlmInh, usually "Alarms")"""
     c = {"meta": {"name": "Nav_Tabs"}, "position": {"x": 0, "y": 62, "width": 92, "height": 458},
          "props": {"path": "PlantPAX/Faceplates/Common/Nav_Tabs", "style": {"overflow": "hidden"},
                    "params": {"tabs": [{"tab": t, "icon": i, "tooltip": tt} for t, i, tt in tabs]}},
@@ -406,3 +408,34 @@ def secure(rel, mapping):
     save(rel, v)
     print(rel, "secured", len(done), "missing" if missing else "", sorted(missing) if missing else "")
 
+
+
+# ---- device (motor/valve) helpers, added with P_Motor ----
+def nav_obj_script(suffix, kind):
+    """Open the faceplate of a linked object tag <device><suffix> (e.g. '_Intlk', '_Perm', '_Ovld', '_ResInh',
+    '_RunTime'): FTView 'NavToFaceplate #106 #107'. The faceplate is chosen by the object's HMI_Type, so the link
+    starts working as soon as PlantPAX/Faceplates/<HMI_Type>_Faceplate exists."""
+    return ("\tmp = self.view.params.tagPath + '%s'\n"
+            "\tq = system.tag.readBlocking([mp + '/HMI_Type'])[0]\n"
+            "\tif not (q.quality.isGood() and q.value):\n"
+            "\t\tsystem.perspective.print('%s object not found: ' + mp)\n"
+            "\t\treturn\n"
+            "\tt = str(q.value)\n"
+            "\tsystem.perspective.openPopup('%s_' + mp, 'PlantPAX/Faceplates/%%s_Faceplate' %% t, params={'tagPath': mp},\n"
+            "\t    title=t + ' ' + mp.split('/')[-1], showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+            % (suffix, kind, kind))
+
+# P_CmdSrc Sts_eSrc -> caption (FTView msi_CmdSrc states)
+CMDSRC_MAP = {0: "Logic Not In Use", 4: "Hand", 8: "Maintenance", 16: "Override", 32: "Program",
+              33: "Program (locked)", 34: "Program", 64: "Operator", 65: "Operator (locked)", 66: "Operator",
+              128: "Maintenance Out of Service", 129: "Logic Out of Service", 256: "External"}
+
+def momentary_events(member):
+    """FTView 'setToOneOnPressZeroOnRelease' (e.g. OCmd_Jog): dom events for an ia.input.button.
+    Assign to component['events'] (replaces onActionPerformed)."""
+    on = ("\tif not self.props.enabled:\n\t\treturn\n"
+          "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/%s'], [True])" % member)
+    off = "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/%s'], [False])" % member
+    ev = lambda sc: {"config": {"script": sc}, "scope": "G", "type": "script"}
+    return {"dom": {"onMouseDown": ev(on), "onTouchStart": ev(on), "onMouseUp": ev(off),
+                    "onMouseLeave": ev(off), "onTouchEnd": ev(off)}}

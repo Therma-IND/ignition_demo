@@ -13,8 +13,10 @@
   "params": {
     "badCfg": false,
     "icon": "Operator",
+    "inh": false,
     "maint": false,
     "navId": "",
+    "notRdy": false,
     "notify": 0,
     "selected": false,
     "tab": "",
@@ -45,11 +47,19 @@
       "paramDirection": "input",
       "persistent": true
     },
+    "params.inh": {
+      "paramDirection": "input",
+      "persistent": true
+    },
     "params.maint": {
       "paramDirection": "input",
       "persistent": true
     },
     "params.navId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.notRdy": {
       "paramDirection": "input",
       "persistent": true
     },
@@ -222,6 +232,97 @@
             "width": "16px"
           },
           "text": "M",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "NotRdyBadge",
+          "tooltip": {
+            "enabled": true,
+            "text": "Device not ready (see Diagnostics)"
+          }
+        },
+        "position": {
+          "basis": "16px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.notRdy}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#333333",
+            "border": "1px solid #404040",
+            "bottom": "3px",
+            "boxSizing": "border-box",
+            "color": "#FFFFFF",
+            "fontSize": "11px",
+            "fontWeight": "bold",
+            "height": "16px",
+            "lineHeight": "14px",
+            "pointerEvents": "none",
+            "position": "absolute",
+            "right": "4px",
+            "width": "16px"
+          },
+          "text": "N",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "InhBadge",
+          "tooltip": {
+            "enabled": true,
+            "text": "Alarm inhibited (suppressed, shelved or disabled)"
+          }
+        },
+        "position": {
+          "basis": "16px",
+          "grow": 0,
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.params.inh}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#C8A8FF",
+            "border": "1px solid #404040",
+            "bottom": "3px",
+            "boxSizing": "border-box",
+            "fontSize": "11px",
+            "fontWeight": "bold",
+            "height": "16px",
+            "lineHeight": "14px",
+            "pointerEvents": "none",
+            "position": "absolute",
+            "right": "22px",
+            "width": "16px"
+          },
+          "text": "I",
           "textStyle": {
             "textAlign": "center"
           }

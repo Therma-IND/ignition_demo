@@ -1,0 +1,284 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {},
+  "props": {
+    "defaultSize": {
+      "height": 470,
+      "width": 800
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "height": 26,
+          "width": 700,
+          "x": 20,
+          "y": 10
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "16px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "P_Motor test screen - [default]PlantPAX_Demo/MTR_101",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym0"
+        },
+        "position": {
+          "height": 44,
+          "width": 180,
+          "x": 20,
+          "y": 60
+        },
+        "props": {
+          "params": {
+            "quick": 0,
+            "tagPath": "[default]PlantPAX_Demo/MTR_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_Motor",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap0"
+        },
+        "position": {
+          "height": 32,
+          "width": 240,
+          "x": 20,
+          "y": 110
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_Motor (status bar)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym1"
+        },
+        "position": {
+          "height": 86,
+          "width": 150,
+          "x": 280,
+          "y": 60
+        },
+        "props": {
+          "params": {
+            "quick": 0,
+            "tagPath": "[default]PlantPAX_Demo/MTR_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_Motor_R",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap1"
+        },
+        "position": {
+          "height": 32,
+          "width": 240,
+          "x": 280,
+          "y": 152
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_Motor_R (motor)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym2"
+        },
+        "position": {
+          "height": 86,
+          "width": 150,
+          "x": 540,
+          "y": 60
+        },
+        "props": {
+          "params": {
+            "quick": 0,
+            "tagPath": "[default]PlantPAX_Demo/MTR_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_Motor_Pump_R",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap2"
+        },
+        "position": {
+          "height": 32,
+          "width": 240,
+          "x": 540,
+          "y": 152
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_Motor_Pump_R (pump)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym3"
+        },
+        "position": {
+          "height": 86,
+          "width": 150,
+          "x": 20,
+          "y": 230
+        },
+        "props": {
+          "params": {
+            "quick": 0,
+            "tagPath": "[default]PlantPAX_Demo/MTR_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_Motor_Fan_D",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap3"
+        },
+        "position": {
+          "height": 32,
+          "width": 240,
+          "x": 20,
+          "y": 322
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_Motor_Fan_D (fan)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "sym4"
+        },
+        "position": {
+          "height": 86,
+          "width": 150,
+          "x": 280,
+          "y": 230
+        },
+        "props": {
+          "params": {
+            "quick": 2,
+            "tagPath": "[default]PlantPAX_Demo/MTR_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_Motor_R",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "cap4"
+        },
+        "position": {
+          "height": 32,
+          "width": 240,
+          "x": 280,
+          "y": 322
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_Motor_R, quick = 2 (always Quick display)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#C8C8C8"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

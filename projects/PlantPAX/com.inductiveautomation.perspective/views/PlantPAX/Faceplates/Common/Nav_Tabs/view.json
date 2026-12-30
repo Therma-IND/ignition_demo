@@ -3,7 +3,9 @@
   "params": {
     "alarmNotify": 0,
     "badCfgTabs": "",
+    "inhTabs": "",
     "maintTabs": "",
+    "notRdyTabs": "",
     "selectedTab": "Home",
     "tabs": [
       {
@@ -51,7 +53,15 @@
       "paramDirection": "input",
       "persistent": true
     },
+    "params.inhTabs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
     "params.maintTabs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.notRdyTabs": {
       "paramDirection": "input",
       "persistent": true
     },
@@ -87,8 +97,10 @@
                 "struct": {
                   "bad": "{view.params.badCfgTabs}",
                   "id": "{view.custom.navId}",
+                  "inh": "{view.params.inhTabs}",
                   "maint": "{view.params.maintTabs}",
                   "notify": "{view.params.alarmNotify}",
+                  "nrdy": "{view.params.notRdyTabs}",
                   "sel": "{view.params.selectedTab}",
                   "tabs": "{view.params.tabs}"
                 },
@@ -96,7 +108,7 @@
               },
               "transforms": [
                 {
-                  "code": "\tbad = [s.strip() for s in (value['bad'] or '').split(',') if s.strip()]\n\tmnt = [s.strip() for s in (value['maint'] or '').split(',') if s.strip()]\n\tinst = []\n\tfor t in (value['tabs'] or []):\n\t\tinst.append({\n\t\t\t'tab': t['tab'],\n\t\t\t'icon': t['icon'],\n\t\t\t'tooltip': t['tooltip'] if 'tooltip' in t else t['tab'],\n\t\t\t'selected': t['tab'] == value['sel'],\n\t\t\t'navId': value['id'],\n\t\t\t'badCfg': t['tab'] in bad,\n\t\t\t'maint': t['tab'] in mnt,\n\t\t\t'notify': (value['notify'] or 0) if t['icon'] == 'Alarms' else 0\n\t\t})\n\treturn inst",
+                  "code": "\tbad = [s.strip() for s in (value['bad'] or '').split(',') if s.strip()]\n\tmnt = [s.strip() for s in (value['maint'] or '').split(',') if s.strip()]\n\tnrd = [s.strip() for s in (value['nrdy'] or '').split(',') if s.strip()]\n\tinh = [s.strip() for s in (value['inh'] or '').split(',') if s.strip()]\n\tinst = []\n\tfor t in (value['tabs'] or []):\n\t\tinst.append({\n\t\t\t'tab': t['tab'],\n\t\t\t'icon': t['icon'],\n\t\t\t'tooltip': t['tooltip'] if 'tooltip' in t else t['tab'],\n\t\t\t'selected': t['tab'] == value['sel'],\n\t\t\t'navId': value['id'],\n\t\t\t'badCfg': t['tab'] in bad,\n\t\t\t'maint': t['tab'] in mnt,\n\t\t\t'notRdy': t['tab'] in nrd,\n\t\t\t'inh': t['tab'] in inh,\n\t\t\t'notify': (value['notify'] or 0) if t['icon'] == 'Alarms' else 0\n\t\t})\n\treturn inst",
                   "type": "script"
                 }
               ],

@@ -143,6 +143,9 @@ Buttons that open **another object's** faceplate (`Display ($#2.<Sub>.HMI_Lib$) 
 P_DIn gate box → P_Gate) are part of the object, not FTView-only features. Before building, list every such
 target and **ask the user** whether to build it (and to export its XML). Never just note it under "left out".
 Build a linked faceplate as `Faceplates/<Sub>_Faceplate` opened on `<instance>/<SubFolder>`.
+`NavToFaceplate #106 #107` buttons (devices: Interlock, Permissive, Overload, Restart Inhibit, Run Time) open a
+**sibling tag** `<instance>_Intlk` etc. Wire them with `view_helpers.nav_obj_script()` (opens `<HMI_Type>_Faceplate`)
+and ask the user to drag those tags in too: they don't come with the device instance.
 
 ## Done checklist
 - [ ] Import JSON written, member coverage checked

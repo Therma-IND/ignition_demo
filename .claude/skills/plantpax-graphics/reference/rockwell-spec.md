@@ -16,7 +16,8 @@ color that conveys the wrong severity.
     The text loses the figures and icons.
   - Pages as images: the Read tool can't render PDFs here (no pdftoppm). PyMuPDF is installed, so use
     `import fitz; fitz.open(pdf)[p-1].get_pixmap(dpi=90).save(...)` and Read the PNG.
-  - Printed page number = PDF page number.
+  - Printed page number = PDF page number in Ch.1–3, but **not everywhere**: in Ch.5 (Motors) the PDF page is printed + 2
+    (printed 247 = PDF 249). Find the page by text: `[p for p in range(len(d)) if 'Table 171' in d[p].get_text()]`.
 - Where things are:
   - **Common rules:** Ch.1, p.19–41.
     - p.22: symbol attributes.
@@ -27,6 +28,8 @@ color that conveys the wrong severity.
   - **Ch.3:** I/O objects.
     - Common display elements p.91–93; P_AIn p.94–100; P_AInAdv p.101–109; P_AIChan p.110.
     - P_DIn p.135–140; P_DInAdv p.141.
+  - **Ch.5 Motors** (printed pages): common motor Operator/Maintenance/Trends tabs p.247–249; P_Motor p.250–257.
+  - P_Intlk p.45, P_IntlkAdv p.53, P_Perm p.58 (Ch.2).
   - **Other objects:** take the page from the table of contents (txt lines 65–750).
 - Controller behaviour (what the AOI does with a member) is in **PROCES-RM013**, which we don't have. When the
   question is "which member does the AOI actually use", ask the user to test on the PLC. Don't guess.
@@ -173,3 +176,38 @@ Severity ranges are 1–250 Low, 251–500 Medium, 501–750 High, 751–1000 Ur
   - [ ] **HMI Configuration:** common fields, 0/1 state text, "Display state text in normal state"
         (`Cfg_NormTextVis`), Enable more-info nav.
 - **Alarms:** I/O Fault, Target Disagree, following the P_Alarm rules.
+
+## Checklist: P_Motor (printed p.247–257)
+Exports: `(RA-BAS) P_Motor-Faceplate/-Advanced/-Quick.xml`, `(RA-BAS) P_Motor Graphics Library.xml` (17 device
+symbols), `(RA-FRAME) P_Motor Graphics Library.xml` (GO_P_Motor status bar).
+- [ ] Home (Table 171): motor state (`Val_Sts` captions from the export), Stop / Start (pulse `OCmd_*`, enabled by
+      `ORdy_*`, highlighted while `Sts_Stopped` / `Sts_Running`), Jog visible on `Cfg_HasJog` and **momentary**
+      (`OCmd_Jog` true on press, false on release), command source (`CmdSrc/Sts_eSrc`) opening P_CmdSrc.
+- [ ] Home top strip: "Ready", or the first not-ready reason (`Nrdy_*`), alarm notices for IOFault, IntlkTrip,
+      FailToStop, FailToStart; overload notification (`Inp_OvldNotify` > 0, severity colored) linking `_Ovld`.
+- [ ] Interlock (I) and Permissive (P) indicators: state = 3 if `!Inp_NB*OK || !(Inp_*OK || Sts_BypActive)`, 2 if
+      `!Inp_*OK`, 1 if `Sts_BypActive`, else 0. Clickable only with `Cfg_HasIntlkObj` / `Cfg_HasPermObj`; open the
+      `<motor>_Intlk` / `<motor>_Perm` **sibling tag** (not a sub-folder).
+- [ ] More information button (`Cfg_HasMoreObj`).
+- [ ] Maintenance (Table 172): Run Time / Restart Inhibit / Overload buttons visible on `Cfg_Has*Obj` and opening the
+      `_RunTime` / `_ResInh` / `_Ovld` tags; Use Run Feedback visible on `Cfg_HasRunFdbk` (code BypassFeedback);
+      Bypass Enabled toggle `MCmd_Bypass` / `MCmd_Check` enabled per `MRdy_*` (code BypassInterlocks); Advanced
+      button with bad-config badge on `Err_Timer || Err_Sim`.
+- [ ] Tab badges: Maintenance "M" on `(Cfg_HasRunFdbk && !Cfg_UseRunFdbk) || Sts_Bypass`; Maintenance "!" on
+      `Err_Timer || Err_Sim`; Diagnostics "N" on `Sts_NotRdy`; Alarms "!" on `Err_Alarm`, "I" on `Sts_AlmInh`.
+- [ ] Diagnostics: the seven not-ready reasons, reset footnote, Reset button (`ORdy_Reset && Sts_NotRdy`).
+- [ ] Advanced (Tables 175–178): fail-to-start / fail-to-stop / max jog timers; Engineering page 1 (8 checkboxes),
+      page 2 (stop on I/O fault, stop on fail to start (only with run feedback), interlock always (fixed), horn time,
+      sim feedback time with `Err_Sim` outline); HMI (Desc/Label/Tag/Area + 6 navigation checkboxes).
+- [ ] Quick display (`-Quick.xml`): state, Stop/Start/Jog, ack-all, command source, I/P, open full faceplate.
+      Symbols open it per the `#122` rule (param `quick`: 0 faceplate, 1 Quick for users below Maintenance, 2 Quick).
+- No Trends tab: the manual's "Common Trends Tab - Motors" (p.249) applies to drives with a speed PV; the P_Motor
+  export has no trends page.
+
+## Checklist: P_CmdSrc (p.71–75)
+- [ ] Current source (`Sts_eSrc`) with not-normal badge (`!Sts_Normal`); request indicators from `Sts_bSrc` bits
+      (0 Hand, 1/2 OoS, 3 Maint, 4 Ovrd, 5 Ext, 6 ProgLocked, 7 Prog, 8 OperLocked, 9 Oper).
+- [ ] Home: Program / Operator / Lock buttons (`OCmd_*`, `ORdy_*`, code CmdSrcOperProg), External Yes/No
+      (`XCmd_Acq`/`XCmd_Rel`, hidden when `Cfg_ExtAcqAsLevel`).
+- [ ] Maintenance: acquire/release maintenance (`MCmd_Acq`/`MCmd_Rel`, code CmdSrcMaint), Out of Service Yes/No
+      (`MCmd_OoS`/`MCmd_IS`, code CmdSrcOutOfService), Advanced (3 engineering pages, radios write 1 = Program).

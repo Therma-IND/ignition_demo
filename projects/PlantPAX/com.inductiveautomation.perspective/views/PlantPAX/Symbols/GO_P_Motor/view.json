@@ -1,0 +1,512 @@
+{
+  "custom": {
+    "Blink": 0,
+    "Body": 0,
+    "CmdSrcNormal": 0,
+    "CsExc": 0,
+    "Desc": 0,
+    "Err": 0,
+    "Exc": 0,
+    "IndState": 0,
+    "Inh": 0,
+    "Label": 0,
+    "Maint": 0,
+    "NotRdy": 0,
+    "Notify": 0,
+    "OoS": 0,
+    "Sev": 0,
+    "SevColor": 0,
+    "SrcQ": 0,
+    "Tag": 0,
+    "Unack": 0,
+    "ValSts": 0
+  },
+  "params": {
+    "quick": 0,
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.Blink": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.Unack}=1, floor(toMillis(now(500))/500)%2, 0)"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.Body": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.ValSts}>=2 && {view.custom.ValSts}<=4,\"#FFFFFF\",if({view.custom.ValSts}=1,\"#9A9A9A\",\"#80C0FF\"))"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.CmdSrcNormal": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/CmdSrc/Sts_Normal"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.CsExc": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.OoS},2,if({view.custom.CmdSrcNormal},0,1))"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.Desc": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_Desc"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Err": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_Err"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Exc": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.Err},4,if(getBit({view.custom.SrcQ},5)=1,3,if(getBit({view.custom.SrcQ},4)=1,2,if(getBit({view.custom.SrcQ},3)=1,1,0))))"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.IndState": {
+      "binding": {
+        "config": {
+          "expression": "if(({view.custom.Notify}=0 && {view.custom.Inh}),10,{view.custom.Notify})"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.Inh": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_AlmInh"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Label": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_Label"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Maint": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_MaintByp"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.NotRdy": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_NotRdy"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Notify": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val_NotifyAll"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.OoS": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_OoS"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Sev": {
+      "binding": {
+        "config": {
+          "expression": "floor({view.custom.Notify}/2)%8"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.SevColor": {
+      "binding": {
+        "config": {
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.SrcQ": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/SrcQ"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Tag": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_Tag"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Unack": {
+      "binding": {
+        "config": {
+          "expression": "{view.custom.Notify}%2"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.ValSts": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val_Sts"
+        },
+        "type": "tag"
+      }
+    },
+    "params.quick": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 44,
+      "width": 180
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "godsAlarmPolygon1"
+        },
+        "position": {
+          "height": 44,
+          "width": 180,
+          "x": 0,
+          "y": 0
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.Notify}>0"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.border": {
+            "binding": {
+              "config": {
+                "expression": "\"3px solid \"+if(({view.custom.Unack}=1 && {view.custom.Blink}=1),if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor})"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "boxSizing": "border-box",
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "msi_AlarmIndicator1"
+        },
+        "position": {
+          "height": 18,
+          "width": 18,
+          "x": 2,
+          "y": 2
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.IndState}>0"
+              },
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.IndState}=10,\"#B0B0B0\",if(({view.custom.Unack}=1 && {view.custom.Blink}=1),if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor}))"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.IndState}=0,\"\",if({view.custom.IndState}=10,\"I\",\"!\"))"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000000",
+            "fontSize": "11px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Motor_Group"
+        },
+        "position": {
+          "height": 20,
+          "width": 20,
+          "x": 6,
+          "y": 20
+        },
+        "propConfig": {
+          "props.elements[0].fill.paint": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.Body}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "cx": 10,
+              "cy": 10,
+              "fill": {
+                "paint": "#9A9A9A"
+              },
+              "r": 8,
+              "stroke": {
+                "paint": "#333333",
+                "width": 2
+              },
+              "type": "circle"
+            }
+          ],
+          "preserveAspectRatio": "xMidYMid meet",
+          "style": {
+            "pointerEvents": "none"
+          },
+          "viewBox": "0 0 20 20"
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "meta": {
+          "name": "godsLabel"
+        },
+        "position": {
+          "height": 18,
+          "width": 146,
+          "x": 30,
+          "y": 4
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.Label}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Motor_MSI_Status"
+        },
+        "position": {
+          "height": 18,
+          "width": 146,
+          "x": 30,
+          "y": 22
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "switch({view.custom.ValSts},1,\"Stopped\",2,\"Running\",3,\"Running\",4,\"Running\",5,\"Starting\",6,\"Starting\",7,\"Starting\",8,\"Jogging\",9,\"Jogging\",10,\"Stopping\",11,\"Stopping\",14,\"Horn\",\"Unknown\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#0033CC",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\ttp = self.view.params.tagPath\n\tmode = self.view.params.quick\n\tquick = mode == 2 or (mode == 1 and plantpax.security.level(self.session.props.auth.user.roles) < 2)\n\tif quick:\n\t\tsystem.perspective.openPopup('P_Motor_Quick_' + tp, 'PlantPAX/Faceplates/P_Motor_Quick', params={'tagPath': tp},\n\t\t    title=tp.split('/')[-1], position={'width': 300, 'height': 232}, showCloseIcon=True,\n\t\t    draggable=True, resizable=False, modal=False, viewPortBound=True)\n\telse:\n\t\tsystem.perspective.openPopup('P_Motor_' + tp, 'PlantPAX/Faceplates/P_Motor_Faceplate', params={'tagPath': tp},\n\t\t    title='P_Motor  ' + tp.split('/')[-1], position={'width': 660, 'height': 520}, showCloseIcon=True,\n\t\t    draggable=True, resizable=False, modal=False, viewPortBound=True)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "enabled": true
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{view.custom.Tag}+\": \"+{view.custom.Desc}"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "cursor": "pointer"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}
