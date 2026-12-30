@@ -1,0 +1,1108 @@
+{
+  "custom": {
+    "page": 1
+  },
+  "params": {
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.NoSubst": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_NoSubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 420,
+      "width": 456
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tself.view.custom.page \u003d 1"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "tabEngineering",
+          "tooltip": {
+            "enabled": true,
+            "text": "Engineering"
+          }
+        },
+        "position": {
+          "height": 40,
+          "width": 44,
+          "x": 8,
+          "y": 6
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.page}\u003d1,\"#FFFFFF\",\"#C8C8C8\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "image": {
+            "icon": {
+              "color": "#333333",
+              "path": "material/settings"
+            }
+          },
+          "style": {
+            "borderColor": "#999999",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "padding": "0px"
+          },
+          "text": ""
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tself.view.custom.page \u003d 2"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "tabHMI",
+          "tooltip": {
+            "enabled": true,
+            "text": "HMI Configuration"
+          }
+        },
+        "position": {
+          "height": 40,
+          "width": 44,
+          "x": 56,
+          "y": 6
+        },
+        "propConfig": {
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.page}\u003d2,\"#FFFFFF\",\"#C8C8C8\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "image": {
+            "icon": {
+              "color": "#333333",
+              "path": "material/description"
+            }
+          },
+          "style": {
+            "borderColor": "#999999",
+            "borderStyle": "solid",
+            "borderWidth": "1px",
+            "padding": "0px"
+          },
+          "text": ""
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "hBehavior"
+        },
+        "position": {
+          "height": 22,
+          "width": 300,
+          "x": 16,
+          "y": 56
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "14px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Behavior",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "cbAllowSubst"
+        },
+        "position": {
+          "height": 26,
+          "width": 400,
+          "x": 20,
+          "y": 82
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "expression": "!{view.custom.NoSubst}"
+              },
+              "type": "expr"
+            },
+            "onChange": {
+              "enabled": null,
+              "script": "\tif origin !\u003d \u0027Browser\u0027:\n\t\treturn\n\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/Cfg_NoSubstPV\u0027], [not currentValue.value])"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Allow selection of Substitute PV"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "hTiming"
+        },
+        "position": {
+          "height": 22,
+          "width": 300,
+          "x": 16,
+          "y": 126
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "14px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Timing (seconds)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "lDebounce"
+        },
+        "position": {
+          "height": 28,
+          "width": 280,
+          "x": 20,
+          "y": 154
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Debounce time",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_Debounce"
+        },
+        "position": {
+          "height": 28,
+          "width": 110,
+          "x": 310,
+          "y": 154
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Debounce"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "lTDOn"
+        },
+        "position": {
+          "height": 28,
+          "width": 280,
+          "x": 20,
+          "y": 188
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Target disagree on-delay",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_TgtDisagreeOnDly"
+        },
+        "position": {
+          "height": 28,
+          "width": 110,
+          "x": 310,
+          "y": 188
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_TgtDisagreeOnDly"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "lTDOff"
+        },
+        "position": {
+          "height": 28,
+          "width": 280,
+          "x": 20,
+          "y": 222
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Target disagree off-delay",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_TgtDisagreeOffDly"
+        },
+        "position": {
+          "height": 28,
+          "width": 110,
+          "x": 310,
+          "y": 222
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_TgtDisagreeOffDly"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "lGate"
+        },
+        "position": {
+          "height": 28,
+          "width": 280,
+          "x": 20,
+          "y": 256
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Gate delay",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "n_Cfg_GateDly"
+        },
+        "position": {
+          "height": 28,
+          "width": 110,
+          "x": 310,
+          "y": 256
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_GateDly"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "decimalFormat": "0.###",
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "lDesc"
+        },
+        "position": {
+          "height": 18,
+          "width": 200,
+          "x": 16,
+          "y": 58
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Description:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Desc"
+        },
+        "position": {
+          "height": 28,
+          "width": 424,
+          "x": 16,
+          "y": 78
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Desc"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "lLabel"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 116
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Label:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Label"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 116
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Label"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "lTag"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 148
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Tag:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Tag"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 148
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Tag"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "lArea"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 180
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Area name for security:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_Area"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 180
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_Area"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "l0St"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 224
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Text to display in PV \u003d 0 state:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_0StText"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 224
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_0StText"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "l1St"
+        },
+        "position": {
+          "height": 28,
+          "width": 200,
+          "x": 16,
+          "y": 256
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Text to display in PV \u003d 1 state:",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "t_Cfg_1StText"
+        },
+        "position": {
+          "height": 28,
+          "width": 220,
+          "x": 220,
+          "y": 256
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_1StText"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "cb_Cfg_NormTextVis"
+        },
+        "position": {
+          "height": 26,
+          "width": 424,
+          "x": 16,
+          "y": 300
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_NormTextVis"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Display state text in \"normal\" state (\u003d target)"
+        },
+        "type": "ia.input.checkbox"
+      },
+      {
+        "meta": {
+          "name": "cb_Cfg_HasMoreObj"
+        },
+        "position": {
+          "height": 26,
+          "width": 424,
+          "x": 16,
+          "y": 334
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.page}\u003d2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.selected": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagPath}"
+                },
+                "tagPath": "{1}/Cfg_HasMoreObj"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "fontSize": "12px"
+          },
+          "text": "Enable navigation to an object with more information"
+        },
+        "type": "ia.input.checkbox"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#E0E0E0"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

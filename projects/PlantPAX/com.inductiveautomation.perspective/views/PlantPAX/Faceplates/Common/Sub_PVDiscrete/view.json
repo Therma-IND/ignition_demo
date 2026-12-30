@@ -1,0 +1,373 @@
+{
+  "custom": {
+    "InpPV": 0,
+    "Sim": 0,
+    "SimPV": 0,
+    "Subst": 0,
+    "SubstVal": 0,
+    "Txt0": 0,
+    "Txt1": 0
+  },
+  "params": {
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.InpPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Inp_PV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Sim": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Inp_Sim"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.SimPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Set_SimPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Subst": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_SubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.SubstVal": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MSet_SubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Txt0": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_0StText"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Txt1": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_1StText"
+        },
+        "type": "tag"
+      }
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 100,
+      "width": 549
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "text": "Use Substitute PV"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Input_PV"
+            },
+            "position": {
+              "basis": "90px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Sim},if({view.custom.SimPV},{view.custom.Txt1},{view.custom.Txt0}),if({view.custom.InpPV},{view.custom.Txt1},{view.custom.Txt0}))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#0000FF",
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Input_PV_Src"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Sim},\"(sim)\",\"\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "marginLeft": 4,
+                "marginRight": 20
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NO"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "textAlign": "right"
+              },
+              "text": "NO"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "ToggleSwitch"
+            },
+            "position": {
+              "basis": "96px"
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Subst}"
+                  },
+                  "type": "expr"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\t# Only act on operator clicks; the binding itself also changes this value.\n\tif origin != 'Browser':\n\t\treturn\n\tcmd = 'MCmd_SubstPV' if currentValue.value else 'MCmd_InpPV'\n\tsystem.tag.writeBlocking([self.view.params.tagPath + '/' + cmd], [True])"
+                }
+              }
+            },
+            "props": {
+              "label": {
+                "text": "YES"
+              }
+            },
+            "type": "ia.input.toggle-switch"
+          },
+          {
+            "meta": {
+              "name": "SubTxt0"
+            },
+            "position": {
+              "basis": "70px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Subst},\"#000000\",\"#9A9A9A\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Txt0}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "marginLeft": 40,
+                "marginRight": 4,
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Sub_PV"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Subst}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{1}/MSet_SubstPV"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "label": {
+                "text": ""
+              }
+            },
+            "type": "ia.input.toggle-switch"
+          },
+          {
+            "meta": {
+              "name": "SubTxt1"
+            },
+            "position": {
+              "basis": "70px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Subst},\"#000000\",\"#9A9A9A\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Txt1}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "marginLeft": 4,
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "80px"
+        },
+        "props": {
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

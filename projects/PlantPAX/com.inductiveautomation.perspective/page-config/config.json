@@ -1,8 +1,70 @@
 {
   "pages": {
     "/": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 150,
+            "viewParams": {},
+            "viewPath": "PlantPAX/Overview/Navigation"
+          }
+        ]
+      },
       "title": "PlantPAX - Analog Inputs",
+      "viewPath": "PlantPAX/Overview/DIn_Overview"
+    },
+    "/ain": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 150,
+            "viewParams": {},
+            "viewPath": "PlantPAX/Overview/Navigation"
+          }
+        ]
+      },
+      "title": "",
       "viewPath": "PlantPAX/Overview/AIn_Overview_ggfx"
+    },
+    "/din": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "push",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "",
+            "modal": false,
+            "resizable": false,
+            "show": "visible",
+            "size": 150,
+            "viewParams": {},
+            "viewPath": "PlantPAX/Overview/Navigation"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "PlantPAX/Overview/DIn_Overview"
     },
     "/ggfx": {
       "title": "PlantPAX - Global Objects",

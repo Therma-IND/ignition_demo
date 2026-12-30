@@ -1,0 +1,257 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 470
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "height": 34,
+          "width": 700,
+          "x": 20,
+          "y": 10
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "22px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Digital Input Overview - PlantPAX P_DIn",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Sym_GO_P_DIn"
+        },
+        "position": {
+          "height": 50,
+          "width": 150,
+          "x": 30,
+          "y": 80
+        },
+        "props": {
+          "params": {
+            "tagPath": "[default]PlantPAX_Demo/LSH_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_DIn",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Cap_GO_P_DIn"
+        },
+        "position": {
+          "height": 18,
+          "width": 160,
+          "x": 30,
+          "y": 140
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "GO_P_DIn (always visible)",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Sym_GO_P_DIn1"
+        },
+        "position": {
+          "height": 32,
+          "width": 140,
+          "x": 210,
+          "y": 80
+        },
+        "props": {
+          "params": {
+            "tagPath": "[default]PlantPAX_Demo/LSH_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_DIn1",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Cap_GO_P_DIn1"
+        },
+        "position": {
+          "height": 18,
+          "width": 160,
+          "x": 210,
+          "y": 140
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "GO_P_DIn1",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Sym_GO_P_DInCircle"
+        },
+        "position": {
+          "height": 36,
+          "width": 36,
+          "x": 390,
+          "y": 80
+        },
+        "props": {
+          "params": {
+            "tagPath": "[default]PlantPAX_Demo/LSH_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_DInCircle",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Cap_GO_P_DInCircle"
+        },
+        "position": {
+          "height": 18,
+          "width": 160,
+          "x": 390,
+          "y": 140
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "GO_P_DInCircle",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Sym_GO_P_DInCircleWLabel"
+        },
+        "position": {
+          "height": 36,
+          "width": 180,
+          "x": 570,
+          "y": 80
+        },
+        "props": {
+          "params": {
+            "tagPath": "[default]PlantPAX_Demo/LSH_101"
+          },
+          "path": "PlantPAX/Symbols/GO_P_DInCircleWLabel",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Cap_GO_P_DInCircleWLabel"
+        },
+        "position": {
+          "height": 18,
+          "width": 180,
+          "x": 570,
+          "y": 140
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "11px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "GO_P_DInCircleWLabel",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Note"
+        },
+        "position": {
+          "height": 40,
+          "width": 740,
+          "x": 30,
+          "y": 180
+        },
+        "props": {
+          "style": {
+            "color": "#555555",
+            "fontSize": "12px",
+            "fontWeight": "normal",
+            "overflow": "hidden",
+            "whiteSpace": "normal"
+          },
+          "text": "GO_P_DIn1 / Circle symbols are hidden while the input is normal, unless \u0027Display state text in normal state\u0027 (Cfg_NormTextVis) is set in Advanced. Click a symbol to open the faceplate.",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#C8C8C8",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

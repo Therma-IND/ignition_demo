@@ -75,7 +75,7 @@
     "custom.Blink": {
       "binding": {
         "config": {
-          "expression": "if({view.custom.Unack}\u003d1, floor(toMillis(now(500))/500)%2, 0)"
+          "expression": "if({view.custom.Unack}=1, floor(toMillis(now(500))/500)%2, 0)"
         },
         "type": "expr"
       }
@@ -260,7 +260,7 @@
     "custom.Frac": {
       "binding": {
         "config": {
-          "expression": "if({view.custom.EUMax}\u003e{view.custom.EUMin},max(0,min(1,({view.custom.PV}-{view.custom.EUMin})/max(0.000001,{view.custom.EUMax}-{view.custom.EUMin}))),1)"
+          "expression": "if({view.custom.EUMax}>{view.custom.EUMin},max(0,min(1,({view.custom.PV}-{view.custom.EUMin})/max(0.000001,{view.custom.EUMax}-{view.custom.EUMin}))),1)"
         },
         "type": "expr"
       }
@@ -363,7 +363,7 @@
         },
         "transforms": [
           {
-            "code": "\treturn value.split(\u0027/\u0027)[-1]",
+            "code": "\treturn value.split('/')[-1]",
             "type": "script"
           }
         ],
@@ -951,7 +951,7 @@
               "props.text": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.SrcQ}\u003e\u003d32,\"?????\",numberFormat({view.custom.PV},substring(\"0.0000000\",0,if({view.custom.Dec}\u003d0,1,2+{view.custom.Dec}))))"
+                    "expression": "if({view.custom.SrcQ}>=32,\"?????\",numberFormat({view.custom.PV},substring(\"0.0000000\",0,if({view.custom.Dec}=0,1,2+{view.custom.Dec}))))"
                   },
                   "type": "expr"
                 }
@@ -1587,7 +1587,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/OCmd_ClearCapt\u0027],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ClearCapt'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1703,7 +1703,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmNotice",
+              "path": "PlantPAX/Faceplates/Common/AlarmNotice",
               "style": {
                 "overflow": "hidden"
               }
@@ -1739,7 +1739,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmNotice",
+              "path": "PlantPAX/Faceplates/Common/AlarmNotice",
               "style": {
                 "overflow": "hidden"
               }
@@ -1775,7 +1775,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmNotice",
+              "path": "PlantPAX/Faceplates/Common/AlarmNotice",
               "style": {
                 "overflow": "hidden"
               }
@@ -1811,7 +1811,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmNotice",
+              "path": "PlantPAX/Faceplates/Common/AlarmNotice",
               "style": {
                 "overflow": "hidden"
               }
@@ -1847,7 +1847,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmNotice",
+              "path": "PlantPAX/Faceplates/Common/AlarmNotice",
               "style": {
                 "overflow": "hidden"
               }
@@ -1859,7 +1859,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/OCmd_ResetAckAll\u0027],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ResetAckAll'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1932,7 +1932,7 @@
               "props.text": {
                 "binding": {
                   "config": {
-                    "expression": "numberFormat({view.custom.RawPV},substring(\"0.0000000\",0,if({view.custom.Dec}\u003d0,1,2+{view.custom.Dec})))"
+                    "expression": "numberFormat({view.custom.RawPV},substring(\"0.0000000\",0,if({view.custom.Dec}=0,1,2+{view.custom.Dec})))"
                   },
                   "type": "expr"
                 }
@@ -1981,7 +1981,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tself.view.custom.tab \u003d \u0027Diagnostics\u0027"
+                    "script": "\tself.view.custom.tab = 'Diagnostics'"
                   },
                   "scope": "G",
                   "type": "script"
@@ -2171,7 +2171,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Home\""
+                "expression": "{view.custom.tab}=\"Home\""
               },
               "type": "expr"
             }
@@ -2201,7 +2201,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2236,7 +2236,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2271,7 +2271,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}=2"
                   },
                   "type": "expr"
                 }
@@ -2306,7 +2306,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}=2"
                   },
                   "type": "expr"
                 }
@@ -2341,7 +2341,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2383,7 +2383,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2417,7 +2417,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2459,7 +2459,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2501,7 +2501,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2535,7 +2535,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2577,7 +2577,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2619,7 +2619,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2653,7 +2653,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2695,7 +2695,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2737,7 +2737,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2771,7 +2771,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2813,7 +2813,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d1"
+                    "expression": "{view.custom.mpage}=1"
                   },
                   "type": "expr"
                 }
@@ -2855,7 +2855,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}=2"
                   },
                   "type": "expr"
                 }
@@ -2890,7 +2890,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}=2"
                   },
                   "type": "expr"
                 }
@@ -2925,7 +2925,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}=2"
                   },
                   "type": "expr"
                 }
@@ -2967,7 +2967,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}=2"
                   },
                   "type": "expr"
                 }
@@ -3009,7 +3009,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.mpage}\u003d2"
+                    "expression": "{view.custom.mpage}=2"
                   },
                   "type": "expr"
                 }
@@ -3042,7 +3042,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\ttp \u003d self.view.params.tagPath\n\tsystem.perspective.openPopup(\u0027P_AIn_Adv_\u0027 + tp, \u0027PlantPAX/Faceplates/P_AIn_Advanced\u0027,\n\t\tparams\u003d{\u0027tagPath\u0027: tp}, title\u003dtp.split(\u0027]\u0027)[-1] + \u0027 - Advanced\u0027,\n\t\tshowCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dFalse, modal\u003dFalse)"
+                    "script": "\ttp = self.view.params.tagPath\n\tsystem.perspective.openPopup('P_AIn_Adv_' + tp, 'PlantPAX/Faceplates/P_AIn_Advanced',\n\t\tparams={'tagPath': tp}, title=tp.split(']')[-1] + ' - Advanced',\n\t\tshowCloseIcon=True, draggable=True, resizable=False, modal=False)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -3087,7 +3087,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tself.view.custom.mpage \u003d max(1, self.view.custom.mpage - 1)"
+                    "script": "\tself.view.custom.mpage = max(1, self.view.custom.mpage - 1)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -3116,7 +3116,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tself.view.custom.mpage \u003d 1"
+                    "script": "\tself.view.custom.mpage = 1"
                   },
                   "scope": "G",
                   "type": "script"
@@ -3136,7 +3136,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.mpage}\u003d1,\"#FFFFFF\",\"#D8D8D8\")"
+                    "expression": "if({view.custom.mpage}=1,\"#FFFFFF\",\"#D8D8D8\")"
                   },
                   "type": "expr"
                 }
@@ -3144,7 +3144,7 @@
               "props.style.fontWeight": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.mpage}\u003d1,\"bold\",\"normal\")"
+                    "expression": "if({view.custom.mpage}=1,\"bold\",\"normal\")"
                   },
                   "type": "expr"
                 }
@@ -3163,7 +3163,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tself.view.custom.mpage \u003d 2"
+                    "script": "\tself.view.custom.mpage = 2"
                   },
                   "scope": "G",
                   "type": "script"
@@ -3183,7 +3183,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.mpage}\u003d2,\"#FFFFFF\",\"#D8D8D8\")"
+                    "expression": "if({view.custom.mpage}=2,\"#FFFFFF\",\"#D8D8D8\")"
                   },
                   "type": "expr"
                 }
@@ -3191,7 +3191,7 @@
               "props.style.fontWeight": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.mpage}\u003d2,\"bold\",\"normal\")"
+                    "expression": "if({view.custom.mpage}=2,\"bold\",\"normal\")"
                   },
                   "type": "expr"
                 }
@@ -3210,7 +3210,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tself.view.custom.mpage \u003d min(2, self.view.custom.mpage + 1)"
+                    "script": "\tself.view.custom.mpage = min(2, self.view.custom.mpage + 1)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -3276,7 +3276,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Maintenance\""
+                "expression": "{view.custom.tab}=\"Maintenance\""
               },
               "type": "expr"
             }
@@ -3811,7 +3811,7 @@
                 "paddingLeft": "6px",
                 "whiteSpace": "nowrap"
               },
-              "text": "Raw input min \u003d max",
+              "text": "Raw input min = max",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -3849,7 +3849,7 @@
                 "paddingLeft": "6px",
                 "whiteSpace": "nowrap"
               },
-              "text": "EU min \u003d max",
+              "text": "EU min = max",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -4018,7 +4018,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Diagnostics\""
+                "expression": "{view.custom.tab}=\"Diagnostics\""
               },
               "type": "expr"
             }
@@ -4096,7 +4096,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmRow",
+              "path": "PlantPAX/Faceplates/Common/AlarmRow",
               "style": {
                 "overflow": "hidden"
               }
@@ -4140,7 +4140,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmRow",
+              "path": "PlantPAX/Faceplates/Common/AlarmRow",
               "style": {
                 "overflow": "hidden"
               }
@@ -4184,7 +4184,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmRow",
+              "path": "PlantPAX/Faceplates/Common/AlarmRow",
               "style": {
                 "overflow": "hidden"
               }
@@ -4228,7 +4228,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmRow",
+              "path": "PlantPAX/Faceplates/Common/AlarmRow",
               "style": {
                 "overflow": "hidden"
               }
@@ -4272,7 +4272,7 @@
               }
             },
             "props": {
-              "path": "PlantPAX/Faceplates/P_AIn_AlarmRow",
+              "path": "PlantPAX/Faceplates/Common/AlarmRow",
               "style": {
                 "overflow": "hidden"
               }
@@ -4284,7 +4284,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/OCmd_ResetAckAll\u0027],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ResetAckAll'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -4332,7 +4332,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Alarms\""
+                "expression": "{view.custom.tab}=\"Alarms\""
               },
               "type": "expr"
             }

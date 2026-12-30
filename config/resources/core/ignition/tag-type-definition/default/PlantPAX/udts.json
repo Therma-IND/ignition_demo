@@ -5927,5 +5927,2361 @@
         "valueSource": "opc"
       }
     ]
+  },
+  {
+    "documentation": "PlantPAX P_DIn AOI. Every member is an OPC tag on [{PLC}]{AOITag}.\u003cmember\u003e; sub-objects (P_Alarm, P_Gate, ...) are folders. Wrk_* members omitted.",
+    "name": "P_DIn",
+    "parameters": {
+      "AOITag": {
+        "dataType": "String",
+        "value": ""
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
+      }
+    },
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "dataType": "Boolean",
+        "name": "Ack_IOFault",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Ack_IOFault"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Ack_TgtDisagree",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Ack_TgtDisagree"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Alm_IOFault",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Alm_IOFault"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Alm_TgtDisagree",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Alm_TgtDisagree"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "Cfg_0StText",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_0StText"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "Cfg_1StText",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_1StText"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "Cfg_Area",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_Area"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "Cfg_Debounce",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_Debounce"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "Cfg_Desc",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_Desc"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "Cfg_GateDly",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_GateDly"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_HasIOFaultAlm",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_HasIOFaultAlm"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_HasMoreObj",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_HasMoreObj"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_HasTgtDisagreeAlm",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_HasTgtDisagreeAlm"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_IOFaultAckReqd",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_IOFaultAckReqd"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_IOFaultResetReqd",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_IOFaultResetReqd"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Cfg_IOFaultSeverity",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_IOFaultSeverity"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "Cfg_Label",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_Label"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_NormTextVis",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_NormTextVis"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_NoSubstPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_NoSubstPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "Cfg_Tag",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_Tag"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_TgtDisagreeAckReqd",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_TgtDisagreeAckReqd"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "Cfg_TgtDisagreeOffDly",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_TgtDisagreeOffDly"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Float4",
+        "name": "Cfg_TgtDisagreeOnDly",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_TgtDisagreeOnDly"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Cfg_TgtDisagreeResetReqd",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_TgtDisagreeResetReqd"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Cfg_TgtDisagreeSeverity",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Cfg_TgtDisagreeSeverity"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "EnableIn",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.EnableIn"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "EnableOut",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.EnableOut"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Err_Alarm",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Err_Alarm"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Err_Timer",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Err_Timer"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "HMI_Lib",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.HMI_Lib"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int1",
+        "name": "HMI_Tab",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.HMI_Tab"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "String",
+        "name": "HMI_Type",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.HMI_Type"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Inp_Gate",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Inp_Gate"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Inp_IOFault",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Inp_IOFault"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Inp_PV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Inp_PV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Inp_PVNotify",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Inp_PVNotify"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Inp_Reset",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Inp_Reset"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Inp_Sim",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Inp_Sim"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Inp_Target",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Inp_Target"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "IOFault",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "Boolean",
+            "name": "Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Alm",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Alm"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_AckReqd",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_AckReqd"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_AllowDisable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_AllowDisable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_AllowShelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_AllowShelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Cfg_AlmMinOnT",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_AlmMinOnT"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "Cfg_Cond",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_Cond"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_Exists",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_Exists"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Cfg_MaxShelfT",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_MaxShelfT"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_ResetReqd",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_ResetReqd"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Cfg_Severity",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_Severity"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "Cfg_Tag",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Cfg_Tag"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int2",
+            "name": "Com_AE",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Com_AE"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Disabled",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Disabled"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "EnableIn",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.EnableIn"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "EnableOut",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.EnableOut"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Err_Severity",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Err_Severity"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Err_Timer",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Err_Timer"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "HMI_Lib",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.HMI_Lib"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int1",
+            "name": "HMI_Tab",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.HMI_Tab"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "HMI_Type",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.HMI_Type"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Inp"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp_OoS",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Inp_OoS"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Inp_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MCmd_Disable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.MCmd_Disable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MCmd_Enable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.MCmd_Enable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MCmd_Test",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.MCmd_Test"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MRdy_Disable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.MRdy_Disable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MRdy_Enable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.MRdy_Enable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MRdy_Test",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.MRdy_Test"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.OCmd_Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.OCmd_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Shelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.OCmd_Shelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Unshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.OCmd_Unshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.ORdy_Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.ORdy_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Shelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.ORdy_Shelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Unshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.ORdy_Unshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "P_Alarm",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.P_Alarm"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCfg_AllowExist",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.PCfg_AllowExist"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.PCmd_Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.PCmd_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Suppress",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.PCmd_Suppress"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Unshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.PCmd_Unshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Unsuppress",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.PCmd_Unsuppress"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Shelved",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Shelved"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_AlmInh",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Sts_AlmInh"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_Err",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Sts_Err"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_RdyAck",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Sts_RdyAck"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_RdyReset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Sts_RdyReset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Suppressed",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Suppressed"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Val_MinToUnshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Val_MinToUnshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Val_Notify",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Val_Notify"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Val_SecToUnshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.IOFault.Val_SecToUnshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "dataType": "Boolean",
+        "name": "MCmd_InpPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.MCmd_InpPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "MCmd_SubstPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.MCmd_SubstPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "MRdy_InpPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.MRdy_InpPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "MRdy_SubstPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.MRdy_SubstPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "MSet_SubstPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.MSet_SubstPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "OCmd_Reset",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.OCmd_Reset"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "OCmd_ResetAckAll",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.OCmd_ResetAckAll"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "ORdy_Reset",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.ORdy_Reset"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "ORdy_ResetAckAll",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.ORdy_ResetAckAll"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "P_DIn",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.P_DIn"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_IOFaultAck",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_IOFaultAck"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_IOFaultSuppress",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_IOFaultSuppress"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_IOFaultUnshelve",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_IOFaultUnshelve"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_IOFaultUnsuppress",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_IOFaultUnsuppress"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_Reset",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_Reset"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_TgtDisagreeAck",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_TgtDisagreeAck"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_TgtDisagreeSuppress",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_TgtDisagreeSuppress"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_TgtDisagreeUnshelve",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_TgtDisagreeUnshelve"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "PCmd_TgtDisagreeUnsuppress",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.PCmd_TgtDisagreeUnsuppress"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Set_SimPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Set_SimPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "SrcQ",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.SrcQ"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "SrcQ_IO",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.SrcQ_IO"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_AlmInh",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_AlmInh"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_Err",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_Err"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_InpPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_InpPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_IOFault",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_IOFault"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_IOFaultDisabled",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_IOFaultDisabled"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_IOFaultShelved",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_IOFaultShelved"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_IOFaultSuppressed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_IOFaultSuppressed"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_MaintByp",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_MaintByp"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_PV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_PV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_PVBad",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_PVBad"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_RdyAck",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_RdyAck"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_RdyReset",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_RdyReset"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_SubstPV",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_SubstPV"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_TgtDisagree",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_TgtDisagree"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_TgtDisagreeCmp",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_TgtDisagreeCmp"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_TgtDisagreeDisabled",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_TgtDisagreeDisabled"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_TgtDisagreeGate",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_TgtDisagreeGate"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_TgtDisagreeShelved",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_TgtDisagreeShelved"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Boolean",
+        "name": "Sts_TgtDisagreeSuppressed",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Sts_TgtDisagreeSuppressed"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "name": "TgtDisagree",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "Boolean",
+            "name": "Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Alm",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Alm"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_AckReqd",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_AckReqd"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_AllowDisable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_AllowDisable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_AllowShelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_AllowShelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Cfg_AlmMinOnT",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_AlmMinOnT"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "Cfg_Cond",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_Cond"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_Exists",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_Exists"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Cfg_MaxShelfT",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_MaxShelfT"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Cfg_ResetReqd",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_ResetReqd"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Cfg_Severity",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_Severity"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "Cfg_Tag",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Cfg_Tag"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int2",
+            "name": "Com_AE",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Com_AE"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Disabled",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Disabled"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "EnableIn",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.EnableIn"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "EnableOut",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.EnableOut"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Err_Severity",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Err_Severity"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Err_Timer",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Err_Timer"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "HMI_Lib",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.HMI_Lib"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int1",
+            "name": "HMI_Tab",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.HMI_Tab"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "HMI_Type",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.HMI_Type"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Inp"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp_OoS",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Inp_OoS"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Inp_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MCmd_Disable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.MCmd_Disable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MCmd_Enable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.MCmd_Enable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MCmd_Test",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.MCmd_Test"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MRdy_Disable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.MRdy_Disable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MRdy_Enable",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.MRdy_Enable"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "MRdy_Test",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.MRdy_Test"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.OCmd_Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.OCmd_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Shelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.OCmd_Shelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "OCmd_Unshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.OCmd_Unshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.ORdy_Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.ORdy_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Shelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.ORdy_Shelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "ORdy_Unshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.ORdy_Unshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "P_Alarm",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.P_Alarm"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCfg_AllowExist",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.PCfg_AllowExist"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Ack",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.PCmd_Ack"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Reset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.PCmd_Reset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Suppress",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.PCmd_Suppress"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Unshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.PCmd_Unshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "PCmd_Unsuppress",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.PCmd_Unsuppress"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Shelved",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Shelved"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_AlmInh",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Sts_AlmInh"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_Err",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Sts_Err"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_RdyAck",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Sts_RdyAck"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_RdyReset",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Sts_RdyReset"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Suppressed",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Suppressed"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Val_MinToUnshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Val_MinToUnshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Val_Notify",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Val_Notify"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int4",
+            "name": "Val_SecToUnshelve",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagree.Val_SecToUnshelve"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "name": "TgtDisagreeGate",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "String",
+            "name": "Cfg_GateCond",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Cfg_GateCond"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Float4",
+            "name": "Cfg_GateDly",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Cfg_GateDly"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "Cfg_InpCond",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Cfg_InpCond"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Float4",
+            "name": "Cfg_OffDly",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Cfg_OffDly"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Float4",
+            "name": "Cfg_OnDly",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Cfg_OnDly"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "EnableIn",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.EnableIn"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "EnableOut",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.EnableOut"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Err_Timer",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Err_Timer"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "HMI_Lib",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.HMI_Lib"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Int1",
+            "name": "HMI_Tab",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.HMI_Tab"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "String",
+            "name": "HMI_Type",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.HMI_Type"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Inp"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Inp_Gate",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Inp_Gate"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Out",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Out"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "P_Gate",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.P_Gate"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_Err",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Sts_Err"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          },
+          {
+            "dataType": "Boolean",
+            "name": "Sts_Gate",
+            "opcItemPath": {
+              "bindType": "parameter",
+              "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.TgtDisagreeGate.Sts_Gate"
+            },
+            "opcServer": "Ignition OPC UA Server",
+            "tagType": "AtomicTag",
+            "valueSource": "opc"
+          }
+        ]
+      },
+      {
+        "dataType": "Int4",
+        "name": "Val_Fault",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Val_Fault"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Val_Notify",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Val_Notify"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Val_NotifyAll",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Val_NotifyAll"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Val_Sts",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Val_Sts"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      },
+      {
+        "dataType": "Int4",
+        "name": "Val_UnackAlmC",
+        "opcItemPath": {
+          "bindType": "parameter",
+          "binding": "ns\u003d1;s\u003d[{PLC}]{AOITag}.Val_UnackAlmC"
+        },
+        "opcServer": "Ignition OPC UA Server",
+        "tagType": "AtomicTag",
+        "valueSource": "opc"
+      }
+    ]
   }
 ]

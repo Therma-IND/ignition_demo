@@ -8,9 +8,10 @@
   ],
   "attributes": {
     "lastModification": {
-      "actor": "default",
-      "timestamp": "2026-10-14T20:51:33Z"
+      "actor": "admin",
+      "timestamp": "2026-12-29T15:38:27Z"
     },
-    "lastModificationSignature": "e091007b65987be215d8c2e7ff9270058ff2d372d9fa4013cb08cba14f2a3249"
+    "lastModificationSignature": "51c42820889a0b7c135f9178834091768e1397a7d443a5408f445391a6c556b2",
+    "enabled": true
   }
 }

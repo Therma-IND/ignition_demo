@@ -22,6 +22,21 @@
     "typeId": "PlantPAX/P_AIn"
   },
   {
+    "name": "LSH_101",
+    "parameters": {
+      "AOITag": {
+        "dataType": "String",
+        "value": "LSH_101"
+      },
+      "PLC": {
+        "dataType": "String",
+        "value": "PlantPAX_PLC"
+      }
+    },
+    "tagType": "UdtInstance",
+    "typeId": "PlantPAX/P_DIn"
+  },
+  {
     "name": "PIT_103",
     "parameters": {
       "AOITag": {
