@@ -1,5 +1,6 @@
 {
   "custom": {
+    "Sec": {},
     "page": 1
   },
   "params": {
@@ -17,6 +18,20 @@
           "tagPath": "{1}/Cfg_NoSubstPV"
         },
         "type": "tag"
+      }
+    },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
       }
     },
     "custom.page": {
@@ -296,6 +311,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.value": {
             "binding": {
               "config": {
@@ -334,6 +357,14 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
               },
               "type": "expr"
             }
@@ -415,6 +446,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.value": {
             "binding": {
               "config": {
@@ -453,6 +492,14 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
               },
               "type": "expr"
             }
@@ -560,6 +607,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.text": {
             "binding": {
               "config": {
@@ -597,6 +652,14 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
               },
               "type": "expr"
             }
@@ -672,6 +735,14 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.page}=1"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
               },
               "type": "expr"
             }
@@ -800,6 +871,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.value": {
             "binding": {
               "config": {
@@ -873,6 +952,14 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigHMI},false)"
               },
               "type": "expr"
             }
@@ -953,6 +1040,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigHMI},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.text": {
             "binding": {
               "config": {
@@ -1025,6 +1120,14 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigHMI},false)"
               },
               "type": "expr"
             }
@@ -1105,6 +1208,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.ConfigSecurity},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.text": {
             "binding": {
               "config": {
@@ -1181,6 +1292,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigHMI},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.value": {
             "binding": {
               "config": {
@@ -1223,6 +1342,14 @@
               "type": "expr"
             }
           },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigHMI},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.selected": {
             "binding": {
               "config": {
@@ -1261,6 +1388,14 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.page}=2"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigHMI},false)"
               },
               "type": "expr"
             }

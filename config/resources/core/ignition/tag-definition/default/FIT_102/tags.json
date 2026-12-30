@@ -1337,6 +1337,8 @@
   },
   {
     "dataType": "Float4",
+    "historyEnabled": true,
+    "historyProvider": "Historian",
     "name": "Val",
     "opcItemPath": "ns\u003d1;s\u003d[PlantPAX_PLC]FIT_102.Val",
     "opcServer": "Ignition OPC UA Server",

@@ -1,6 +1,6 @@
 ---
 name: plantpax-graphics
-description: Convert a Rockwell PlantPAX object (P_AIn, P_DIn, P_Motor, P_ValveSO, ...) from FactoryTalk View SE graphics into Ignition Perspective. Builds the symbol views, faceplate, advanced popup, OPC UDT + instance import JSON and an overview test screen. Use when the user provides FactoryTalk View XML exports (or .gfx/.ggfx files), or asks to create a PlantPAX symbol, faceplate, advanced popup or UDT for a P_* AOI.
+description: Convert a Rockwell PlantPAX object (P_AIn, P_DIn, P_Motor, P_ValveSO, ...) from FactoryTalk View SE graphics into Ignition Perspective, and test the result against Rockwell's display-elements manual (PROCES-RM014). Builds the symbol views, faceplate, advanced popup, OPC UDT + instance import JSON and an overview test screen. Use when the user provides FactoryTalk View XML exports (or .gfx/.ggfx files), asks to create a PlantPAX symbol, faceplate, advanced popup or UDT for a P_* AOI, or asks to test/check PlantPAX faceplates against the Rockwell spec.
 ---
 
 # PlantPAX graphics → Ignition Perspective
@@ -15,12 +15,16 @@ Reference guides (read the ones you need, when you need them):
 - `reference/symbols.md`: symbol views (`Symbols/`).
 - `reference/faceplates.md`: faceplate, maintenance/diagnostics/alarms pages, advanced popup.
 - `reference/tags-udt.md`: OPC UDT import format and AOI member semantics (Rdy/Cmd/Sts, Notify, SrcQ).
+- `reference/rockwell-spec.md`: how to test views against the Rockwell manual (PROCES-RM014), with per-object checklists.
 - `reference/lessons.md`: the user's UI preferences and known gotchas. **Always read this.**
 
 Scripts (standard library only, run with `python` from the data dir):
 - `scripts/gfx_xml.py`: summarize an FTView XML export. Never read the raw XML into context, the files are about 1 MB.
 - `scripts/view_helpers.py`: builders for view.json (labels, entries, buttons, Nav_Tabs, pages, palette, save).
 - `scripts/build_udt_import.py`: dragged OPC folder → Designer import JSON (UDT + instances).
+- XML exports for the **whole library** are in `For_Claude/PlantPAX XML files/` (faceplates, advanced, quick,
+  graphics libraries). Look there first before asking the user for an export.
+- `scripts/view_outline.py`: compact outline of a built view (components, positions, bindings, click scripts) for the spec check.
 
 ## Inputs (ask for anything missing before starting)
 1. **Object name**, e.g. `P_DIn`.
@@ -37,6 +41,9 @@ Scripts (standard library only, run with `python` from the data dir):
    `[default]` provider root. `build_udt_import.py` reads it from disk.
 4. **Demo instance names**, the AOI tag names in the PLC to create UDT instances for.
 5. Optional: screenshots in `For_Claude/Screenshots/<Obj>/`, used only to confirm the layout.
+6. **The Rockwell manual** `For_Claude/proces-rm014_-en-p.pdf` (PROCES-RM014, library v4.0). It's the spec for
+   behaviour. Read the object's section **before** building (see `reference/rockwell-spec.md`) so the first build
+   already has every link and indication the manual lists.
 
 ## Workflow
 1. **Survey the exports**
@@ -56,7 +63,9 @@ Scripts (standard library only, run with `python` from the data dir):
    Place each new symbol, embedded with `params.tagPath = "[default]PlantPAX_Demo/<instance>"`, plus a small
    caption label naming each. Copy the pattern of `Overview/AIn_Overview`.
 8. **Validate**: every written view.json goes through `json.load`; every `{1}/Member` used exists in the UDT import.
-9. **Report and deploy instructions** (below). Then append anything new you learned to `reference/lessons.md`.
+9. **Spec check**: run the procedure in `reference/rockwell-spec.md` against the manual pages for the object.
+   Every numbered callout must be either implemented or listed for the user as a gap or question.
+10. **Report and deploy instructions** (below). Then append anything new you learned to `reference/lessons.md`.
 
 ## Shared conventions
 - Every view has `params.tagPath` (input) holding the UDT instance path, e.g. `[default]PlantPAX_Demo/LIT_101`.
@@ -74,10 +83,10 @@ Map every FTView color to the closest role below (also in `view_helpers.C`). Don
 
 | Role | Hex | Role | Hex |
 |---|---|---|---|
-| Faceplate page bg | `#E4E4E4` | Severity Low | `#00B0F0` |
-| Header / footer strip | `#F4F4F4` | Severity Medium | `#FFD400` |
-| Advanced popup bg | `#E0E0E0` | Severity High | `#FF7F00` |
-| Nav tab strip | `#B9B9B9` | Severity Urgent | `#E00000` |
+| Faceplate page bg | `#E4E4E4` | Severity Low (Rockwell magenta) | `#916AAD` |
+| Header / footer strip | `#F4F4F4` | Severity Medium | `#F5E11B` |
+| Advanced popup bg | `#E0E0E0` | Severity High | `#EC8629` |
+| Nav tab strip | `#B9B9B9` | Severity Urgent | `#E22028` |
 | Nav tab icon | `#505050` | No severity / outline | `#404040` |
 | Text | `#000000` | SrcQ Good | `#7FD17F` |
 | Caption / units text | `#555555` | SrcQ Test/Sim/Substitute | `#80C0FF` |
@@ -92,10 +101,22 @@ Map every FTView color to the closest role below (also in `view_helpers.C`). Don
 | Bar fill | `#4A86C5` | Bar limit bands | `#F2C200` `#FFAB73` `#D6D6D6` `#B8B8B8` |
 | Overview bg | `#C8C8C8` | | |
 
-FTView severity colors `#916AAD`/`#F5E11B`/`#EC8629`/`#E22028` map to Low/Medium/High/Urgent above, and
+Severity colors are **Rockwell's** (PROCES-RM014 Table 31 / FTView): Low magenta `#916AAD`, Medium `#F5E11B`,
+High `#EC8629`, Urgent `#E22028` (user decision 2026-12-30). **Returned to normal, unacknowledged (Notify = 1) is
+white**, blinking white/silver (`view_helpers.SEV_COLOR_EXPR` / `BLINK_COLOR_EXPR`). Also,
 `navy`/`silver` blink pairs map to the severity color plus the `custom.Blink` toggle.
 If the user may have restyled P_AIn, re-check first by listing the hex colors in the P_AIn views
 (grep `"#[0-9A-Fa-f]{6}"` under `Symbols/` and `Faceplates/`) and update this table and `view_helpers.C`.
+
+## Security (roles)
+Every writable control is gated by role, the way FTView gates it with `CurrentUserHasCode({Security\<code>})`.
+- Roles: `Operator` < `Maintenance` < `Engineer` < `Administrator` (tiered). Demo users: `oper`, `main`, `eng`.
+- The code-to-role table lives in the project script `projects/PlantPAX/ignition/script-python/plantpax/security/code.py`
+  (`LEVEL_FOR_CODE`). Change roles there, not in views.
+- In views: `view_helpers.secure(view_rel, {component_name: code})` adds `view.custom.Sec` and ANDs
+  `try({view.custom.Sec.<code>},false)` into each control's `props.enabled`. Take the code for each control from the
+  FTView XML (`grep Security\\ <export>`). Navigation (tabs, pagers, popups, trend buttons) stays open.
+- Login/Logout and the current user are in the `Overview/Navigation` dock. Not logged in = view only.
 
 ## Write access (check first)
 The project view folders are often **read-only for the user account**: after a Designer save the gateway
@@ -131,5 +152,6 @@ Build a linked faceplate as `Faceplates/<Sub>_Faceplate` opened on `<instance>/<
 - [ ] Alarm rows and other sub-views
 - [ ] `Overview/<Obj>_Overview` test screen
 - [ ] All JSON validated
+- [ ] Spec check against PROCES-RM014 done: every callout implemented, or reported as a gap/question
 - [ ] Summary to the user: what was built, what wasn't (FTView-only features), deploy steps
 - [ ] `reference/lessons.md` updated with anything new

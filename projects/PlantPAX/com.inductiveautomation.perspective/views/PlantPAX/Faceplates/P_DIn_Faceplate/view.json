@@ -1,5 +1,7 @@
 {
   "custom": {
+    "HasMore": false,
+    "Sec": {},
     "tab": "Home"
   },
   "params": {
@@ -35,7 +37,7 @@
     "custom.Blink": {
       "binding": {
         "config": {
-          "expression": "if({view.custom.Unack}\u003d1, floor(toMillis(now(500))/500)%2, 0)"
+          "expression": "if({view.custom.Unack}=1, floor(toMillis(now(500))/500)%2, 0)"
         },
         "type": "expr"
       }
@@ -131,6 +133,19 @@
         "type": "tag"
       }
     },
+    "custom.HasMore": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_HasMoreObj"
+        },
+        "type": "tag"
+      }
+    },
     "custom.IOFault": {
       "binding": {
         "config": {
@@ -177,7 +192,7 @@
         },
         "transforms": [
           {
-            "code": "\treturn value.split(\u0027/\u0027)[-1]",
+            "code": "\treturn value.split('/')[-1]",
             "type": "script"
           }
         ],
@@ -223,6 +238,20 @@
         "type": "tag"
       }
     },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
     "custom.Sev": {
       "binding": {
         "config": {
@@ -234,7 +263,7 @@
     "custom.SevColor": {
       "binding": {
         "config": {
-          "expression": "switch({view.custom.Sev},1,\"#00B0F0\",2,\"#FFD400\",3,\"#FF7F00\",4,\"#E00000\",\"#404040\")"
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
         },
         "type": "expr"
       }
@@ -642,6 +671,30 @@
           "y": 62
         },
         "propConfig": {
+          "props.params.alarmNotify": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.Notify}"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.badCfgTabs": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ErrTimer} || {view.custom.GateErr},\"Maintenance,\",\"\")+if({view.custom.ErrAlarm},\"Alarms\",\"\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.maintTabs": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.Maint},\"Maintenance\",\"\")"
+              },
+              "type": "expr"
+            }
+          },
           "props.params.selectedTab": {
             "binding": {
               "config": {
@@ -755,7 +808,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.Sts}!\u003d{view.custom.Target},\"#000000\",\"transparent\")"
+                    "expression": "if({view.custom.Sts}!={view.custom.Target},\"#000000\",\"transparent\")"
                   },
                   "type": "expr"
                 }
@@ -763,7 +816,7 @@
               "props.style.color": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.Sts}!\u003d{view.custom.Target},\"#FFFFFF\",\"#0033CC\")"
+                    "expression": "if({view.custom.Sts}!={view.custom.Target},\"#FFFFFF\",\"#0033CC\")"
                   },
                   "type": "expr"
                 }
@@ -891,7 +944,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "!({view.custom.AIOFault} || {view.custom.ATgtDis})"
+                    "expression": "{view.custom.Notify}=0"
                   },
                   "type": "expr"
                 }
@@ -992,7 +1045,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/OCmd_ResetAckAll\u0027],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ResetAckAll'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1012,7 +1065,7 @@
               "props.enabled": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.RdyResetAck}"
+                    "expression": "({view.custom.RdyResetAck}) && try({view.custom.Sec.AlarmAck},false)"
                   },
                   "type": "expr"
                 }
@@ -1177,6 +1230,45 @@
               }
             },
             "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tmp = self.view.params.tagPath + '_More'\n\tq = system.tag.readBlocking([mp + '/HMI_Type'])[0]\n\tif not (q.quality.isGood() and q.value):\n\t\tsystem.perspective.print('More-info object not found: ' + mp)\n\t\treturn\n\tt = str(q.value)\n\tsystem.perspective.openPopup('More_' + mp, 'PlantPAX/Faceplates/%s_Faceplate' % t, params={'tagPath': mp},\n\t    title=t + ' ' + mp.split('/')[-1], showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "NavButton_More"
+            },
+            "position": {
+              "height": 32,
+              "width": 262,
+              "x": 300,
+              "y": 386
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.HasMore}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "12px"
+              },
+              "text": "Display More Information"
+            },
+            "type": "ia.input.button"
           }
         ],
         "meta": {
@@ -1192,7 +1284,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Home\""
+                "expression": "{view.custom.tab}=\"Home\""
               },
               "type": "expr"
             }
@@ -1213,7 +1305,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\ttp \u003d self.view.params.tagPath\n\tsystem.perspective.openPopup(\u0027P_DIn_Adv_\u0027 + tp, \u0027PlantPAX/Faceplates/P_DIn_Advanced\u0027,\n\t\tparams\u003d{\u0027tagPath\u0027: tp}, title\u003dtp.split(\u0027]\u0027)[-1] + \u0027 - Advanced\u0027,\n\t\tshowCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dFalse, modal\u003dFalse)"
+                    "script": "\ttp = self.view.params.tagPath\n\tsystem.perspective.openPopup('P_DIn_Adv_' + tp, 'PlantPAX/Faceplates/P_DIn_Advanced',\n\t\tparams={'tagPath': tp}, title=tp.split(']')[-1] + ' - Advanced',\n\t\tshowCloseIcon=True, draggable=True, resizable=False, modal=False)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1305,7 +1397,7 @@
               "props.text": {
                 "binding": {
                   "config": {
-                    "expression": "if(len({view.custom.GateCond})\u003e0,{view.custom.GateCond},\"Target Disagree\")"
+                    "expression": "if(len({view.custom.GateCond})>0,{view.custom.GateCond},\"Target Disagree\")"
                   },
                   "type": "expr"
                 }
@@ -1551,7 +1643,7 @@
               "dom": {
                 "onClick": {
                   "config": {
-                    "script": "\tgp \u003d self.view.params.tagPath + \u0027/TgtDisagreeGate\u0027\n\ttitle \u003d self.view.custom.Tag + \u0027 \u0027 + self.view.custom.Desc\n\tsystem.perspective.openPopup(\u0027P_Gate_\u0027 + gp, \u0027PlantPAX/Faceplates/P_Gate_Faceplate\u0027,\n\t\tparams\u003d{\u0027tagPath\u0027: gp, \u0027title\u0027: title}, title\u003dgp.split(\u0027]\u0027)[-1],\n\t\tposition\u003d{\u0027width\u0027: 520, \u0027height\u0027: 480}, showCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dFalse, modal\u003dFalse)"
+                    "script": "\tgp = self.view.params.tagPath + '/TgtDisagreeGate'\n\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n\t\tparams={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n\t\tposition={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1771,7 +1863,7 @@
               "dom": {
                 "onClick": {
                   "config": {
-                    "script": "\tgp \u003d self.view.params.tagPath + \u0027/TgtDisagreeGate\u0027\n\ttitle \u003d self.view.custom.Tag + \u0027 \u0027 + self.view.custom.Desc\n\tsystem.perspective.openPopup(\u0027P_Gate_\u0027 + gp, \u0027PlantPAX/Faceplates/P_Gate_Faceplate\u0027,\n\t\tparams\u003d{\u0027tagPath\u0027: gp, \u0027title\u0027: title}, title\u003dgp.split(\u0027]\u0027)[-1],\n\t\tposition\u003d{\u0027width\u0027: 520, \u0027height\u0027: 480}, showCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dFalse, modal\u003dFalse)"
+                    "script": "\tgp = self.view.params.tagPath + '/TgtDisagreeGate'\n\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n\t\tparams={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n\t\tposition={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1810,7 +1902,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Maintenance\""
+                "expression": "{view.custom.tab}=\"Maintenance\""
               },
               "type": "expr"
             }
@@ -2300,6 +2392,14 @@
                   "type": "expr"
                 }
               },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.EnableSimulation},false)"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.selected": {
                 "binding": {
                   "config": {
@@ -2508,7 +2608,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Diagnostics\""
+                "expression": "{view.custom.tab}=\"Diagnostics\""
               },
               "type": "expr"
             }
@@ -2642,7 +2742,7 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/OCmd_ResetAckAll\u0027],[True])"
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_ResetAckAll'],[True])"
                   },
                   "scope": "G",
                   "type": "script"
@@ -2662,7 +2762,7 @@
               "props.enabled": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.RdyResetAck}"
+                    "expression": "({view.custom.RdyResetAck}) && try({view.custom.Sec.AlarmAck},false)"
                   },
                   "type": "expr"
                 }
@@ -2690,7 +2790,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.tab}\u003d\"Alarms\""
+                "expression": "{view.custom.tab}=\"Alarms\""
               },
               "type": "expr"
             }

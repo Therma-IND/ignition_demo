@@ -8,6 +8,18 @@
               "children": [],
               "description": "System generated security level representing read and write privileges to Gateway configuration",
               "name": "Administrator"
+            },
+            {
+              "children": [],
+              "name": "Engineer"
+            },
+            {
+              "children": [],
+              "name": "Maintenance"
+            },
+            {
+              "children": [],
+              "name": "Operator"
             }
           ],
           "description": "Represents the roles that a user has.",

@@ -1,7 +1,22 @@
 {
   "custom": {
+    "GErrFail": false,
+    "GErrHi": false,
+    "GErrHiHi": false,
+    "GErrLo": false,
+    "GErrLoLo": false,
+    "HasMore": false,
+    "HomeData": [],
+    "NHi": 0,
+    "NHiHi": 0,
+    "NLo": 0,
+    "NLoLo": 0,
+    "Sec": {},
+    "TrendData": [],
     "mpage": 1,
-    "tab": "Home"
+    "tab": "Home",
+    "trendEnd": 0,
+    "trendMin": 10
   },
   "params": {
     "tagPath": "[default]LIT_101"
@@ -265,6 +280,71 @@
         "type": "expr"
       }
     },
+    "custom.GErrFail": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/FailGate/Sts_Err"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.GErrHi": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/HiGate/Sts_Err"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.GErrHiHi": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/HiHiGate/Sts_Err"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.GErrLo": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/LoGate/Sts_Err"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.GErrLoLo": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/LoLoGate/Sts_Err"
+        },
+        "type": "tag"
+      }
+    },
     "custom.HasChan": {
       "binding": {
         "config": {
@@ -274,6 +354,19 @@
             "1": "{view.params.tagPath}"
           },
           "tagPath": "{1}/Cfg_HasChanObj"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.HasMore": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_HasMoreObj"
         },
         "type": "tag"
       }
@@ -302,6 +395,31 @@
           "tagPath": "{1}/Cfg_HiLim"
         },
         "type": "tag"
+      }
+    },
+    "custom.HomeData": {
+      "binding": {
+        "config": {
+          "struct": {
+            "end": "0",
+            "h": "{view.custom.HiLim}",
+            "hh": "{view.custom.HiHiLim}",
+            "l": "{view.custom.LoLim}",
+            "ll": "{view.custom.LoLoLim}",
+            "tab": "{view.custom.tab}",
+            "tick": "now(5000)",
+            "tp": "{view.params.tagPath}",
+            "win": "10"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\t# Query only while the tab is visible.\n\tif value['tab'] != 'Home':\n\t\treturn []\n\ttp = value['tp']\n\ttry:\n\t\tend = system.date.now() if not value['end'] else system.date.fromMillis(long(value['end']))\n\t\tstart = system.date.addMinutes(end, -int(value['win']))\n\t\tds = system.tag.queryTagHistory(paths=[tp + '/Val'], startDate=start, endDate=end, returnSize=300,\n\t\t    aggregationMode='LastValue', returnFormat='Wide', ignoreBadQuality=True)\n\texcept:\n\t\treturn []\n\trows = []\n\tfor r in range(ds.getRowCount()):\n\t\trows.append({'time': ds.getValueAt(r, 0).getTime(), 'PV': ds.getValueAt(r, 1),\n\t\t    'HiHi': value['hh'], 'Hi': value['h'], 'Lo': value['l'], 'LoLo': value['ll']})\n\treturn rows",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
       }
     },
     "custom.Inh": {
@@ -379,6 +497,58 @@
             "1": "{view.params.tagPath}"
           },
           "tagPath": "{1}/Sts_MaintByp"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.NHi": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Hi/Val_Notify"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.NHiHi": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/HiHi/Val_Notify"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.NLo": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Lo/Val_Notify"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.NLoLo": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/LoLo/Val_Notify"
         },
         "type": "tag"
       }
@@ -461,6 +631,20 @@
         "type": "tag"
       }
     },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
     "custom.Sev": {
       "binding": {
         "config": {
@@ -472,7 +656,7 @@
     "custom.SevColor": {
       "binding": {
         "config": {
-          "expression": "switch({view.custom.Sev},1,\"#00B0F0\",2,\"#FFD400\",3,\"#FF7F00\",4,\"#E00000\",\"#404040\")"
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
         },
         "type": "expr"
       }
@@ -592,6 +776,31 @@
           "tagPath": "{1}/Cfg_Tag"
         },
         "type": "tag"
+      }
+    },
+    "custom.TrendData": {
+      "binding": {
+        "config": {
+          "struct": {
+            "end": "{view.custom.trendEnd}",
+            "h": "{view.custom.HiLim}",
+            "hh": "{view.custom.HiHiLim}",
+            "l": "{view.custom.LoLim}",
+            "ll": "{view.custom.LoLoLim}",
+            "tab": "{view.custom.tab}",
+            "tick": "now(5000)",
+            "tp": "{view.params.tagPath}",
+            "win": "{view.custom.trendMin}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\t# Query only while the tab is visible.\n\tif value['tab'] != 'Trends':\n\t\treturn []\n\ttp = value['tp']\n\ttry:\n\t\tend = system.date.now() if not value['end'] else system.date.fromMillis(long(value['end']))\n\t\tstart = system.date.addMinutes(end, -int(value['win']))\n\t\tds = system.tag.queryTagHistory(paths=[tp + '/Val'], startDate=start, endDate=end, returnSize=300,\n\t\t    aggregationMode='LastValue', returnFormat='Wide', ignoreBadQuality=True)\n\texcept:\n\t\treturn []\n\trows = []\n\tfor r in range(ds.getRowCount()):\n\t\trows.append({'time': ds.getValueAt(r, 0).getTime(), 'PV': ds.getValueAt(r, 1),\n\t\t    'HiHi': value['hh'], 'Hi': value['h'], 'Lo': value['l'], 'LoLo': value['ll']})\n\treturn rows",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
       }
     },
     "custom.Unack": {
@@ -867,6 +1076,30 @@
           "y": 62
         },
         "propConfig": {
+          "props.params.alarmNotify": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.Notify}"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.badCfgTabs": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ErrRaw} || {view.custom.ErrEU} || {view.custom.ErrFilt} || {view.custom.ErrTimer} || {view.custom.GErrHiHi} || {view.custom.GErrHi} || {view.custom.GErrLo} || {view.custom.GErrLoLo} || {view.custom.GErrFail},\"Maintenance,\",\"\")+if({view.custom.ErrAlarm},\"Alarms\",\"\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.maintTabs": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.Maint},\"Maintenance\",\"\")"
+              },
+              "type": "expr"
+            }
+          },
           "props.params.selectedTab": {
             "binding": {
               "config": {
@@ -889,6 +1122,11 @@
                 "icon": "Maintenance",
                 "tab": "Maintenance",
                 "tooltip": "Maintenance"
+              },
+              {
+                "icon": "Trends",
+                "tab": "Trends",
+                "tooltip": "Trends"
               },
               {
                 "icon": "Diagnostics",
@@ -1051,7 +1289,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.AHi},\"#F2C200\",\"#D6D6D6\")"
+                    "expression": "if({view.custom.AHi},switch(floor({view.custom.NHi}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#F2C200\"),\"#D6D6D6\")"
                   },
                   "type": "expr"
                 }
@@ -1080,7 +1318,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.AHiHi},\"#FFAB73\",\"#B8B8B8\")"
+                    "expression": "if({view.custom.AHiHi},switch(floor({view.custom.NHiHi}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#FFAB73\"),\"#B8B8B8\")"
                   },
                   "type": "expr"
                 }
@@ -1116,7 +1354,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.ALo},\"#F2C200\",\"#D6D6D6\")"
+                    "expression": "if({view.custom.ALo},switch(floor({view.custom.NLo}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#F2C200\"),\"#D6D6D6\")"
                   },
                   "type": "expr"
                 }
@@ -1152,7 +1390,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.ALoLo},\"#FFAB73\",\"#B8B8B8\")"
+                    "expression": "if({view.custom.ALoLo},switch(floor({view.custom.NLoLo}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#FFAB73\"),\"#B8B8B8\")"
                   },
                   "type": "expr"
                 }
@@ -1313,7 +1551,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.StsHiHi},\"#FFAB73\",\"#F4F4F4\")"
+                    "expression": "if({view.custom.StsHiHi},switch(floor({view.custom.NHiHi}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#FFAB73\"),\"#F4F4F4\")"
                   },
                   "type": "expr"
                 }
@@ -1357,7 +1595,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.StsHi},\"#F2C200\",\"#F4F4F4\")"
+                    "expression": "if({view.custom.StsHi},switch(floor({view.custom.NHi}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#F2C200\"),\"#F4F4F4\")"
                   },
                   "type": "expr"
                 }
@@ -1401,7 +1639,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.StsLo},\"#F2C200\",\"#F4F4F4\")"
+                    "expression": "if({view.custom.StsLo},switch(floor({view.custom.NLo}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#F2C200\"),\"#F4F4F4\")"
                   },
                   "type": "expr"
                 }
@@ -1445,7 +1683,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.StsLoLo},\"#FFAB73\",\"#F4F4F4\")"
+                    "expression": "if({view.custom.StsLoLo},switch(floor({view.custom.NLoLo}/2)%8,1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",\"#FFAB73\"),\"#F4F4F4\")"
                   },
                   "type": "expr"
                 }
@@ -1603,6 +1841,16 @@
               "x": 14,
               "y": 386
             },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.OperateEquipment},false)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
             "props": {
               "style": {
                 "fontSize": "12px"
@@ -1650,7 +1898,7 @@
               "meta.visible": {
                 "binding": {
                   "config": {
-                    "expression": "!({view.custom.AFail} || {view.custom.AHiHi} || {view.custom.AHi} || {view.custom.ALo} || {view.custom.ALoLo})"
+                    "expression": "{view.custom.Notify}=0"
                   },
                   "type": "expr"
                 }
@@ -1879,7 +2127,7 @@
               "props.enabled": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.RdyResetAck}"
+                    "expression": "({view.custom.RdyResetAck}) && try({view.custom.Sec.AlarmAck},false)"
                   },
                   "type": "expr"
                 }
@@ -1894,94 +2142,11 @@
             "type": "ia.input.button"
           },
           {
-            "meta": {
-              "name": "lblRaw"
-            },
-            "position": {
-              "height": 20,
-              "width": 200,
-              "x": 300,
-              "y": 260
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "Raw Input",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "ndd_Inp_PV"
-            },
-            "position": {
-              "height": 32,
-              "width": 150,
-              "x": 300,
-              "y": 284
-            },
-            "propConfig": {
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "numberFormat({view.custom.RawPV},substring(\"0.0000000\",0,if({view.custom.Dec}=0,1,2+{view.custom.Dec})))"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
-            "props": {
-              "style": {
-                "color": "#0033CC",
-                "fontSize": "18px",
-                "fontWeight": "bold",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "textStyle": {
-                "textAlign": "right"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
-            "meta": {
-              "name": "ndd_Inp_PV_EU"
-            },
-            "position": {
-              "height": 32,
-              "width": 80,
-              "x": 454,
-              "y": 284
-            },
-            "props": {
-              "style": {
-                "color": "#000000",
-                "fontSize": "12px",
-                "overflow": "hidden",
-                "whiteSpace": "nowrap"
-              },
-              "text": "(raw units)",
-              "textStyle": {
-                "textAlign": "left"
-              }
-            },
-            "type": "ia.display.label"
-          },
-          {
             "events": {
               "component": {
                 "onActionPerformed": {
                   "config": {
-                    "script": "\tself.view.custom.tab = 'Diagnostics'"
+                    "script": "\tmp = self.view.params.tagPath + '_More'\n\tq = system.tag.readBlocking([mp + '/HMI_Type'])[0]\n\tif not (q.quality.isGood() and q.value):\n\t\tsystem.perspective.print('More-info object not found: ' + mp)\n\t\treturn\n\tt = str(q.value)\n\tsystem.perspective.openPopup('More_' + mp, 'PlantPAX/Faceplates/%s_Faceplate' % t, params={'tagPath': mp},\n\t    title=t + ' ' + mp.split('/')[-1], showCloseIcon=True, draggable=True, resizable=False, modal=False)"
                   },
                   "scope": "G",
                   "type": "script"
@@ -1996,6 +2161,16 @@
               "width": 262,
               "x": 300,
               "y": 386
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.HasMore}"
+                  },
+                  "type": "expr"
+                }
+              }
             },
             "props": {
               "style": {
@@ -2156,6 +2331,141 @@
               }
             },
             "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "lblTrend"
+            },
+            "position": {
+              "height": 18,
+              "width": 262,
+              "x": 300,
+              "y": 240
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "11px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "PV Trend (last 10 min)",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "HomeTrend"
+            },
+            "position": {
+              "height": 124,
+              "width": 262,
+              "x": 300,
+              "y": 258
+            },
+            "propConfig": {
+              "props.plots[0].axes[0].max": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.EUMax}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.plots[0].axes[0].min": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.EUMin}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.series[0].data": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.HomeData}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "enablePanZoom": false,
+              "legend": {
+                "position": "bottom",
+                "style": {
+                  "classes": ""
+                },
+                "visible": false
+              },
+              "plots": [
+                {
+                  "axes": [
+                    {
+                      "alignment": "left",
+                      "max": "",
+                      "min": "",
+                      "name": "PV",
+                      "width": 40
+                    }
+                  ],
+                  "markers": [],
+                  "relativeWeight": 1,
+                  "trends": [
+                    {
+                      "axis": "PV",
+                      "breakLine": true,
+                      "columns": [
+                        {
+                          "color": "#0033CC",
+                          "key": "PV"
+                        },
+                        {
+                          "color": "#404040",
+                          "key": "HiHi"
+                        },
+                        {
+                          "color": "#9A9A9A",
+                          "key": "Hi"
+                        },
+                        {
+                          "color": "#9A9A9A",
+                          "key": "Lo"
+                        },
+                        {
+                          "color": "#404040",
+                          "key": "LoLo"
+                        }
+                      ],
+                      "interpolation": "curveLinear",
+                      "series": "PV",
+                      "type": "line",
+                      "visible": true
+                    }
+                  ]
+                }
+              ],
+              "series": [
+                {
+                  "data": [],
+                  "name": "PV"
+                }
+              ],
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "border": "1px solid #999999"
+              },
+              "timeRange": {
+                "dateFormat": "M-D-YYYY",
+                "timeFormat": "h:mm:ss",
+                "visible": false
+              }
+            },
+            "type": "ia.chart.timeseries"
           }
         ],
         "meta": {
@@ -2370,8 +2680,23 @@
             "type": "ia.display.label"
           },
           {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tgp = self.view.params.tagPath + '/HiHiGate'\n\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n\t    params={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n\t    position={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
             "meta": {
-              "name": "l_HiHi"
+              "name": "l_HiHi",
+              "tooltip": {
+                "enabled": true,
+                "text": "Open gate / timing configuration"
+              }
             },
             "position": {
               "height": 28,
@@ -2391,9 +2716,14 @@
             },
             "props": {
               "style": {
+                "backgroundColor": "#D8D8D8",
+                "border": "1px solid #999999",
+                "boxSizing": "border-box",
                 "color": "#000000",
+                "cursor": "pointer",
                 "fontSize": "12px",
                 "overflow": "hidden",
+                "paddingLeft": "6px",
                 "whiteSpace": "nowrap"
               },
               "text": "PV High High",
@@ -2418,6 +2748,14 @@
                 "binding": {
                   "config": {
                     "expression": "{view.custom.mpage}=1"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
                   },
                   "type": "expr"
                 }
@@ -2464,6 +2802,14 @@
                   "type": "expr"
                 }
               },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.value": {
                 "binding": {
                   "config": {
@@ -2488,8 +2834,23 @@
             "type": "ia.input.numeric-entry-field"
           },
           {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tgp = self.view.params.tagPath + '/HiGate'\n\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n\t    params={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n\t    position={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
             "meta": {
-              "name": "l_Hi"
+              "name": "l_Hi",
+              "tooltip": {
+                "enabled": true,
+                "text": "Open gate / timing configuration"
+              }
             },
             "position": {
               "height": 28,
@@ -2509,9 +2870,14 @@
             },
             "props": {
               "style": {
+                "backgroundColor": "#D8D8D8",
+                "border": "1px solid #999999",
+                "boxSizing": "border-box",
                 "color": "#000000",
+                "cursor": "pointer",
                 "fontSize": "12px",
                 "overflow": "hidden",
+                "paddingLeft": "6px",
                 "whiteSpace": "nowrap"
               },
               "text": "PV High",
@@ -2536,6 +2902,14 @@
                 "binding": {
                   "config": {
                     "expression": "{view.custom.mpage}=1"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
                   },
                   "type": "expr"
                 }
@@ -2582,6 +2956,14 @@
                   "type": "expr"
                 }
               },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.value": {
                 "binding": {
                   "config": {
@@ -2606,8 +2988,23 @@
             "type": "ia.input.numeric-entry-field"
           },
           {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tgp = self.view.params.tagPath + '/LoGate'\n\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n\t    params={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n\t    position={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
             "meta": {
-              "name": "l_Lo"
+              "name": "l_Lo",
+              "tooltip": {
+                "enabled": true,
+                "text": "Open gate / timing configuration"
+              }
             },
             "position": {
               "height": 28,
@@ -2627,9 +3024,14 @@
             },
             "props": {
               "style": {
+                "backgroundColor": "#D8D8D8",
+                "border": "1px solid #999999",
+                "boxSizing": "border-box",
                 "color": "#000000",
+                "cursor": "pointer",
                 "fontSize": "12px",
                 "overflow": "hidden",
+                "paddingLeft": "6px",
                 "whiteSpace": "nowrap"
               },
               "text": "PV Low",
@@ -2654,6 +3056,14 @@
                 "binding": {
                   "config": {
                     "expression": "{view.custom.mpage}=1"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
                   },
                   "type": "expr"
                 }
@@ -2700,6 +3110,14 @@
                   "type": "expr"
                 }
               },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.value": {
                 "binding": {
                   "config": {
@@ -2724,8 +3142,23 @@
             "type": "ia.input.numeric-entry-field"
           },
           {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tgp = self.view.params.tagPath + '/LoLoGate'\n\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n\t    params={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n\t    position={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
             "meta": {
-              "name": "l_LoLo"
+              "name": "l_LoLo",
+              "tooltip": {
+                "enabled": true,
+                "text": "Open gate / timing configuration"
+              }
             },
             "position": {
               "height": 28,
@@ -2745,9 +3178,14 @@
             },
             "props": {
               "style": {
+                "backgroundColor": "#D8D8D8",
+                "border": "1px solid #999999",
+                "boxSizing": "border-box",
                 "color": "#000000",
+                "cursor": "pointer",
                 "fontSize": "12px",
                 "overflow": "hidden",
+                "paddingLeft": "6px",
                 "whiteSpace": "nowrap"
               },
               "text": "PV Low Low",
@@ -2772,6 +3210,14 @@
                 "binding": {
                   "config": {
                     "expression": "{view.custom.mpage}=1"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
                   },
                   "type": "expr"
                 }
@@ -2814,6 +3260,14 @@
                 "binding": {
                   "config": {
                     "expression": "{view.custom.mpage}=1"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
                   },
                   "type": "expr"
                 }
@@ -2877,8 +3331,23 @@
             "type": "ia.display.label"
           },
           {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tgp = self.view.params.tagPath + '/FailGate'\n\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n\t    params={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n\t    position={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
             "meta": {
-              "name": "l_Fail"
+              "name": "l_Fail",
+              "tooltip": {
+                "enabled": true,
+                "text": "Open gate / timing configuration"
+              }
             },
             "position": {
               "height": 28,
@@ -2898,10 +3367,15 @@
             },
             "props": {
               "style": {
+                "backgroundColor": "#D8D8D8",
+                "border": "1px solid #999999",
+                "boxSizing": "border-box",
                 "color": "#000000",
+                "cursor": "pointer",
                 "fontSize": "12px",
                 "fontWeight": "normal",
                 "overflow": "hidden",
+                "paddingLeft": "6px",
                 "whiteSpace": "nowrap"
               },
               "text": "Out of Range (Fail)",
@@ -2926,6 +3400,14 @@
                 "binding": {
                   "config": {
                     "expression": "{view.custom.mpage}=2"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
                   },
                   "type": "expr"
                 }
@@ -2972,6 +3454,14 @@
                   "type": "expr"
                 }
               },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.value": {
                 "binding": {
                   "config": {
@@ -3010,6 +3500,14 @@
                 "binding": {
                   "config": {
                     "expression": "{view.custom.mpage}=2"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.DeviceConfigThresholds},false)"
                   },
                   "type": "expr"
                 }
@@ -3261,6 +3759,234 @@
               }
             },
             "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Image_BadCfgHiHi"
+            },
+            "position": {
+              "height": 14,
+              "width": 14,
+              "x": 223,
+              "y": 91
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.mpage}=1) && {view.custom.GErrHiHi}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF66FF",
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "10px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Image_BadCfgHi"
+            },
+            "position": {
+              "height": 14,
+              "width": 14,
+              "x": 223,
+              "y": 121
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.mpage}=1) && {view.custom.GErrHi}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF66FF",
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "10px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Image_BadCfgLo"
+            },
+            "position": {
+              "height": 14,
+              "width": 14,
+              "x": 223,
+              "y": 151
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.mpage}=1) && {view.custom.GErrLo}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF66FF",
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "10px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Image_BadCfgLoLo"
+            },
+            "position": {
+              "height": 14,
+              "width": 14,
+              "x": 223,
+              "y": 181
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.mpage}=1) && {view.custom.GErrLoLo}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF66FF",
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "10px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Image_BadCfgFail"
+            },
+            "position": {
+              "height": 14,
+              "width": 14,
+              "x": 223,
+              "y": 177
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.mpage}=2) && {view.custom.GErrFail}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF66FF",
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "10px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Image_BadConfigEng"
+            },
+            "position": {
+              "height": 14,
+              "width": 14,
+              "x": 36,
+              "y": 2
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.ErrRaw} || {view.custom.ErrEU} || {view.custom.ErrFilt}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF66FF",
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "10px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
           }
         ],
         "meta": {
@@ -3277,6 +4003,513 @@
             "binding": {
               "config": {
                 "expression": "{view.custom.tab}=\"Maintenance\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#E4E4E4",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "lblTrendTitle"
+            },
+            "position": {
+              "height": 20,
+              "width": 540,
+              "x": 14,
+              "y": 8
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"PV (\"+{view.custom.EU}+\") with HH / H / L / LL thresholds\"+if({view.custom.trendEnd}=0,\"  - live\",\"\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TrendChart"
+            },
+            "position": {
+              "height": 340,
+              "width": 552,
+              "x": 8,
+              "y": 32
+            },
+            "propConfig": {
+              "props.plots[0].axes[0].max": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.EUMax}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.plots[0].axes[0].min": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.EUMin}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.series[0].data": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.TrendData}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "enablePanZoom": false,
+              "legend": {
+                "position": "bottom",
+                "style": {
+                  "classes": ""
+                },
+                "visible": true
+              },
+              "plots": [
+                {
+                  "axes": [
+                    {
+                      "alignment": "left",
+                      "max": "",
+                      "min": "",
+                      "name": "PV",
+                      "width": 60
+                    }
+                  ],
+                  "markers": [],
+                  "relativeWeight": 1,
+                  "trends": [
+                    {
+                      "axis": "PV",
+                      "breakLine": true,
+                      "columns": [
+                        {
+                          "color": "#0033CC",
+                          "key": "PV"
+                        },
+                        {
+                          "color": "#404040",
+                          "key": "HiHi"
+                        },
+                        {
+                          "color": "#9A9A9A",
+                          "key": "Hi"
+                        },
+                        {
+                          "color": "#9A9A9A",
+                          "key": "Lo"
+                        },
+                        {
+                          "color": "#404040",
+                          "key": "LoLo"
+                        }
+                      ],
+                      "interpolation": "curveLinear",
+                      "series": "PV",
+                      "type": "line",
+                      "visible": true
+                    }
+                  ]
+                }
+              ],
+              "series": [
+                {
+                  "data": [],
+                  "name": "PV"
+                }
+              ],
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "border": "1px solid #999999"
+              },
+              "timeRange": {
+                "dateFormat": "M-D-YYYY",
+                "timeFormat": "h:mm:ss",
+                "visible": true
+              }
+            },
+            "type": "ia.chart.timeseries"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.trendEnd = system.date.toMillis(system.date.now()) - (60 - self.view.custom.trendMin) * 60000"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TrendOldest",
+              "tooltip": {
+                "enabled": true,
+                "text": "Oldest data (60 min buffer)"
+              }
+            },
+            "position": {
+              "height": 36,
+              "width": 40,
+              "x": 130,
+              "y": 384
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/first_page"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.trendEnd = (self.view.custom.trendEnd or system.date.toMillis(system.date.now())) - 120000"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TrendBack2",
+              "tooltip": {
+                "enabled": true,
+                "text": "Back 2 minutes"
+              }
+            },
+            "position": {
+              "height": 36,
+              "width": 40,
+              "x": 174,
+              "y": 384
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/fast_rewind"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.trendEnd = (self.view.custom.trendEnd or system.date.toMillis(system.date.now())) - 60000"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TrendBack1",
+              "tooltip": {
+                "enabled": true,
+                "text": "Back 1 minute"
+              }
+            },
+            "position": {
+              "height": 36,
+              "width": 40,
+              "x": 218,
+              "y": 384
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/chevron_left"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.trendEnd = 0"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TrendScroll",
+              "tooltip": {
+                "enabled": true,
+                "text": "Scroll new data (live)"
+              }
+            },
+            "position": {
+              "height": 36,
+              "width": 40,
+              "x": 262,
+              "y": 384
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.trendEnd}=0,\"#FFFFFF\",\"#D8D8D8\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/play_arrow"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\te = (self.view.custom.trendEnd or system.date.toMillis(system.date.now())) + 60000\n\tself.view.custom.trendEnd = 0 if e >= system.date.toMillis(system.date.now()) else e"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TrendFwd1",
+              "tooltip": {
+                "enabled": true,
+                "text": "Forward 1 minute"
+              }
+            },
+            "position": {
+              "height": 36,
+              "width": 40,
+              "x": 306,
+              "y": 384
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/chevron_right"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\te = (self.view.custom.trendEnd or system.date.toMillis(system.date.now())) + 120000\n\tself.view.custom.trendEnd = 0 if e >= system.date.toMillis(system.date.now()) else e"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TrendFwd2",
+              "tooltip": {
+                "enabled": true,
+                "text": "Forward 2 minutes"
+              }
+            },
+            "position": {
+              "height": 36,
+              "width": 40,
+              "x": 350,
+              "y": 384
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/fast_forward"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.custom.trendEnd = system.date.toMillis(system.date.now())"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TrendNewest",
+              "tooltip": {
+                "enabled": true,
+                "text": "Most current data"
+              }
+            },
+            "position": {
+              "height": 36,
+              "width": 40,
+              "x": 394,
+              "y": 384
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/last_page"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Page_Trends"
+        },
+        "position": {
+          "height": 436,
+          "width": 568,
+          "x": 92,
+          "y": 62
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.tab}=\"Trends\""
               },
               "type": "expr"
             }
@@ -3486,7 +4719,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "PV (raw input):",
+              "text": "Raw Input:",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -3545,7 +4778,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
-              "text": "Input PV (scaled):",
+              "text": "Scaled PV from input:",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -3630,16 +4863,7 @@
               "x": 20,
               "y": 186
             },
-            "propConfig": {
-              "props.text": {
-                "binding": {
-                  "config": {
-                    "expression": "if({view.custom.Subst}, \"Simulation PV:\", \"Scaled PV from input:\")"
-                  },
-                  "type": "expr"
-                }
-              }
-            },
+            "propConfig": {},
             "props": {
               "style": {
                 "color": "#000000",
@@ -3647,6 +4871,7 @@
                 "overflow": "hidden",
                 "whiteSpace": "nowrap"
               },
+              "text": "PV in use (Val):",
               "textStyle": {
                 "textAlign": "left"
               }
@@ -3735,7 +4960,7 @@
               "props.text": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.Sim},\"Simulation active\",\"\")"
+                    "expression": "if({view.custom.Subst},\"Substitute PV in use\",if({view.custom.Sim},\"Simulation active\",\"\"))"
                   },
                   "type": "expr"
                 }
@@ -4304,7 +5529,7 @@
               "props.enabled": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.RdyResetAck}"
+                    "expression": "({view.custom.RdyResetAck}) && try({view.custom.Sec.AlarmAck},false)"
                   },
                   "type": "expr"
                 }

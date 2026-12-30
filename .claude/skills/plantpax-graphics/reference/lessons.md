@@ -37,7 +37,8 @@
   Test write access first; stage into `For_Claude/<Obj>_views/` and ask for an admin `icacls` grant (see SKILL.md).
 - The P_DIn symbols `GO_P_DIn1` / `GO_P_DInCircle*` are hidden while the input is normal (FTView group visibility).
   Keep the root clickable and hide a `Body` container instead, and say so on the overview screen.
-- `P_AIn_Faceplate` page Diagnostics `lblSim` switches on `Sts_SubstPV`, not `Inp_Sim`: check with the user whether intended.
+- P_AIn Diagnostics labels now follow the manual: "Raw Input" and "Scaled PV from input". A third row, "PV in use (Val)", shows
+  "Substitute PV in use" or "Simulation active".
 - New view folders written on disk did not show in the Designer after a project scan + Designer restart; a
   **gateway restart** fixed it. Tell the user this in the deploy steps.
 - The user wants **linked faceplates flagged as questions** (P_Gate was mentioned only under "left out" and they
@@ -45,3 +46,58 @@
 - P_DIn has both parent timing (`Cfg_GateDly`, `Cfg_TgtDisagreeOnDly/OffDly`) and gate timing
   (`TgtDisagreeGate/Cfg_GateDly`, `Cfg_OnDly`, `Cfg_OffDly`). FTView's P_Gate faceplate writes the gate members.
   Unverified which one the AOI uses (one may overwrite the other each scan): ask the user to test.
+
+## Learned from the spec check (PROCES-RM014, 2026-12-30)
+- **Build from the manual, not just the XML.** The FTView export holds layout. The manual says what each element
+  does. The first P_AIn/P_DIn builds passed every member check but still missed manual behaviour:
+  - threshold-name → P_Gate links;
+  - alarm-name → P_Alarm faceplate;
+  - Test Alarm and Severity entry;
+  - tab badges for bad config and maintenance bypass;
+  - the Alarms tab outline colored by severity.
+
+  Read the object's manual section before building (see `rockwell-spec.md`).
+- **Every `Display ...` command in the FTView faceplate XML is a required link.** Grep them out and account for
+  each one: P_Gate (`#102Gate`), P_Alarm (`#2.#102.HMI_Type`), `_More`, `_Chan`, Advanced.
+- **Copy FTView enable/visibility expressions, not just the bindings.** The Substitute PV toggle was always
+  enabled. FTView enables it only on `(Sts_SubstPV and MRdy_InpPV) or (not Sts_SubstPV and MRdy_SubstPV)`.
+- **Don't invent a stand-in for a missing link.** P_AIn's "Display More Information" button switched to the
+  Diagnostics tab. The spec says it opens `<tag>_More`'s faceplate and is visible only if `Cfg_HasMoreObj`.
+- **Severity colors:** decided 2026-12-30. All four are Rockwell's: `#916AAD`, `#F5E11B`, `#EC8629`, `#E22028`.
+- Notify = 1 (returned to normal, unacknowledged) must show a **white** blinking border. Rows and notices that are
+  visible only while `Alm` is true hide this state.
+- Bar ranges and threshold markers must take **the alarm's severity color** (`<Alm>/Val_Notify`), not fixed
+  amber/orange.
+- PDF tooling here: `pdftotext` (ucrt64) for text, PyMuPDF (`fitz`) for page images. The Read tool can't render
+  PDFs (no pdftoppm).
+
+## Learned while applying the spec fixes (2026-12-30)
+- **All FTView exports for the library** are in `For_Claude/PlantPAX XML files/` (160 files). Check there before
+  asking for an export.
+- `GO_P_AIn_IndicatorM` used `{view.custom.Notify}` but never bound it, so its alarm colors could never show.
+  After building, check that every `{view.custom.X}` used has a binding or a default.
+- FTView's `MRdy_SubstPV`/`MRdy_InpPV` visibility is on the substitute **toggle halves**: they enable the switch.
+  The value entry is enabled by `Sts_SubstPV`.
+- `Nav_Tabs` now takes `badCfgTabs`, `maintTabs` and `alarmNotify`. Bind them on every faceplate.
+- The P_Alarm faceplate exists: `Faceplates/P_Alarm_Faceplate`, 500×340, tagPath = alarm folder. Its Advanced
+  popup is `P_Alarm_Advanced`. `Common/AlarmRow` opens it when the alarm name is clicked.
+- **Faceplate trends** use `view_helpers.history_binding()`: `system.tag.queryTagHistory` on `<tag>/Val`, polled
+  every 5 s, queried only while the tab is visible. They need `Val` historized in the UDT (a history provider on
+  the gateway). Trend navigation buffer: 60 min.
+- More Information (`view_helpers.MORE_SCRIPT`): visible only when `Cfg_HasMoreObj`. It opens
+  `<tag>_More` using its `HMI_Type`.
+- Gateway user source policy here: min 8 characters, complexity 3, can't contain "password" or the username.
+  Weak demo passwords will be rejected. Users and roles are gateway config: don't edit `users.json` on disk.
+- No 4.10 edition of PROCES-RM014 exists online. Use RM014F (v4.0); the PLC runs 4.10.
+
+## Security and history setup (2026-12-30)
+- The user created the roles Operator, Maintenance and Engineer (plus the existing Administrator), with one user
+  each: `oper`, `main`, `eng`. This gateway is a sandbox: the org dev-environment rules don't apply here (user
+  statement).
+- Security mapping, from the FTView codes:
+  - Operator: ack, reset, shelve, operate.
+  - Maintenance: substitute PV, simulation/test, thresholds, gate delays, timers, disable alarm.
+  - Engineer: behavior, HMI text, alarm configuration, area.
+- History provider is named **`Historian`**. `build_udt_import.py` historizes `Val` by default (`--history`,
+  `--provider`). Re-import the UDT with Overwrite after changing it.
+- The Help button is left out by user decision.

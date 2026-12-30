@@ -1,6 +1,9 @@
 {
   "custom": {},
   "params": {
+    "alarmNotify": 0,
+    "badCfgTabs": "",
+    "maintTabs": "",
     "selectedTab": "Home",
     "tabs": [
       {
@@ -40,6 +43,18 @@
         "type": "expr"
       }
     },
+    "params.alarmNotify": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.badCfgTabs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.maintTabs": {
+      "paramDirection": "input",
+      "persistent": true
+    },
     "params.selectedTab": {
       "paramDirection": "inout",
       "persistent": true
@@ -70,7 +85,10 @@
             "binding": {
               "config": {
                 "struct": {
+                  "bad": "{view.params.badCfgTabs}",
                   "id": "{view.custom.navId}",
+                  "maint": "{view.params.maintTabs}",
+                  "notify": "{view.params.alarmNotify}",
                   "sel": "{view.params.selectedTab}",
                   "tabs": "{view.params.tabs}"
                 },
@@ -78,7 +96,7 @@
               },
               "transforms": [
                 {
-                  "code": "\tinst \u003d []\n\tfor t in (value[\u0027tabs\u0027] or []):\n\t\tinst.append({\n\t\t\t\u0027tab\u0027: t[\u0027tab\u0027],\n\t\t\t\u0027icon\u0027: t[\u0027icon\u0027],\n\t\t\t\u0027tooltip\u0027: t[\u0027tooltip\u0027] if \u0027tooltip\u0027 in t else t[\u0027tab\u0027],\n\t\t\t\u0027selected\u0027: t[\u0027tab\u0027] \u003d\u003d value[\u0027sel\u0027],\n\t\t\t\u0027navId\u0027: value[\u0027id\u0027]\n\t\t})\n\treturn inst",
+                  "code": "\tbad = [s.strip() for s in (value['bad'] or '').split(',') if s.strip()]\n\tmnt = [s.strip() for s in (value['maint'] or '').split(',') if s.strip()]\n\tinst = []\n\tfor t in (value['tabs'] or []):\n\t\tinst.append({\n\t\t\t'tab': t['tab'],\n\t\t\t'icon': t['icon'],\n\t\t\t'tooltip': t['tooltip'] if 'tooltip' in t else t['tab'],\n\t\t\t'selected': t['tab'] == value['sel'],\n\t\t\t'navId': value['id'],\n\t\t\t'badCfg': t['tab'] in bad,\n\t\t\t'maint': t['tab'] in mnt,\n\t\t\t'notify': (value['notify'] or 0) if t['icon'] == 'Alarms' else 0\n\t\t})\n\treturn inst",
                   "type": "script"
                 }
               ],
@@ -123,7 +141,7 @@
         {
           "messageType": "PlantPAX_NavTabSelect",
           "pageScope": true,
-          "script": "\t# Only react to clicks from this nav instance (several faceplates may share a page)\n\tif payload.get(\u0027navId\u0027) \u003d\u003d self.view.custom.navId:\n\t\tself.view.params.selectedTab \u003d payload.get(\u0027tab\u0027)",
+          "script": "\t# Only react to clicks from this nav instance (several faceplates may share a page)\n\tif payload.get('navId') == self.view.custom.navId:\n\t\tself.view.params.selectedTab = payload.get('tab')",
           "sessionScope": false,
           "viewScope": false
         }

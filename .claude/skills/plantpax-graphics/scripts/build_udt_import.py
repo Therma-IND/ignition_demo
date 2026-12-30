@@ -74,6 +74,8 @@ def main():
     ap.add_argument("--instances", default="", help="comma list of AOI tag names for demo instances")
     ap.add_argument("--plc", default="PlantPAX_PLC")
     ap.add_argument("--out")
+    ap.add_argument("--history", default="Val", help="comma list of top-level members to historize (faceplate trends)")
+    ap.add_argument("--provider", default="Historian", help="gateway history provider name")
     a = ap.parse_args()
 
     src = os.path.join(TD, a.sample)
@@ -88,6 +90,11 @@ def main():
            "parameters": {"PLC": {"dataType": "String", "value": a.plc},
                           "AOITag": {"dataType": "String", "value": ""}},
            "tags": tags}
+    hist = [h.strip() for h in a.history.split(",") if h.strip()]
+    for t in tags:
+        if t["name"] in hist and t["tagType"] == "AtomicTag":
+            t["historyEnabled"] = True
+            t["historyProvider"] = a.provider
     insts = [n.strip() for n in a.instances.split(",") if n.strip()]
     inst = [{"name": n, "tagType": "UdtInstance", "typeId": "PlantPAX/" + a.obj,
              "parameters": {"PLC": {"dataType": "String", "value": a.plc},

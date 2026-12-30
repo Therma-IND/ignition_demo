@@ -1,5 +1,7 @@
 {
-  "custom": {},
+  "custom": {
+    "Sec": {}
+  },
   "params": {
     "name": "",
     "tagPath": "",
@@ -199,6 +201,20 @@
         "type": "tag"
       }
     },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
     "custom.Sev": {
       "binding": {
         "config": {
@@ -210,7 +226,7 @@
     "custom.SevColor": {
       "binding": {
         "config": {
-          "expression": "switch({view.custom.Sev},1,\"#00B0F0\",2,\"#FFD400\",3,\"#FF7F00\",4,\"#E00000\",\"#404040\")"
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
         },
         "type": "expr"
       }
@@ -282,7 +298,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.On}"
+                "expression": "{view.custom.Exists} && {view.custom.Notify}>0"
               },
               "type": "expr"
             }
@@ -290,7 +306,7 @@
           "props.style.borderColor": {
             "binding": {
               "config": {
-                "expression": "if({view.custom.Unack}=1 && {view.custom.Blink}=1,\"#FFFFFF\",{view.custom.SevColor})"
+                "expression": "if({view.custom.Unack}=1 && {view.custom.Blink}=1,if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor})"
               },
               "type": "expr"
             }
@@ -327,7 +343,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.On}"
+                "expression": "{view.custom.Exists} && {view.custom.Notify}>0"
               },
               "type": "expr"
             }
@@ -335,7 +351,7 @@
           "props.style.backgroundColor": {
             "binding": {
               "config": {
-                "expression": "if({view.custom.Unack}=1 && {view.custom.Blink}=1,\"#FFFFFF\",{view.custom.SevColor})"
+                "expression": "if({view.custom.Unack}=1 && {view.custom.Blink}=1,if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor})"
               },
               "type": "expr"
             }
@@ -405,8 +421,23 @@
         "type": "ia.display.label"
       },
       {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\ttp = self.view.params.tagPath\n\tsystem.perspective.openPopup('P_Alarm_' + tp, 'PlantPAX/Faceplates/P_Alarm_Faceplate', params={'tagPath': tp},\n\t    title=tp.split(']')[-1], position={'width': 500, 'height': 340}, showCloseIcon=True,\n\t    draggable=True, resizable=False, modal=False)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
         "meta": {
-          "name": "AD_AlarmText"
+          "name": "AD_AlarmText",
+          "tooltip": {
+            "enabled": true,
+            "text": "Open alarm faceplate"
+          }
         },
         "position": {
           "height": 26,
@@ -434,8 +465,10 @@
         },
         "props": {
           "style": {
+            "cursor": "pointer",
             "fontSize": "11px",
             "overflow": "hidden",
+            "textDecoration": "underline",
             "whiteSpace": "normal"
           },
           "textStyle": {
@@ -607,7 +640,7 @@
           "props.enabled": {
             "binding": {
               "config": {
-                "expression": "!{view.custom.Inactive} && ({view.custom.RdyAck})"
+                "expression": "(!{view.custom.Inactive} && ({view.custom.RdyAck})) && try({view.custom.Sec.AlarmAck},false)"
               },
               "type": "expr"
             }
@@ -646,7 +679,7 @@
           "props.enabled": {
             "binding": {
               "config": {
-                "expression": "!{view.custom.Inactive} && ({view.custom.RdyReset})"
+                "expression": "(!{view.custom.Inactive} && ({view.custom.RdyReset})) && try({view.custom.Sec.AlarmAck},false)"
               },
               "type": "expr"
             }
@@ -685,7 +718,7 @@
           "props.enabled": {
             "binding": {
               "config": {
-                "expression": "!{view.custom.Inactive} && ({view.custom.RdyShelve} || {view.custom.RdyUnshelve})"
+                "expression": "(!{view.custom.Inactive} && ({view.custom.RdyShelve} || {view.custom.RdyUnshelve})) && try({view.custom.Sec.AlarmShelve},false)"
               },
               "type": "expr"
             }
@@ -731,7 +764,7 @@
           "props.enabled": {
             "binding": {
               "config": {
-                "expression": "!{view.custom.Exists} || {view.custom.RdyEnable} || {view.custom.RdyDisable}"
+                "expression": "(!{view.custom.Exists} || {view.custom.RdyEnable} || {view.custom.RdyDisable}) && if({view.custom.Exists},try({view.custom.Sec.AlarmDisable},false),try({view.custom.Sec.AlarmConfig},false))"
               },
               "type": "expr"
             }

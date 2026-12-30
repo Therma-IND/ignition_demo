@@ -76,6 +76,13 @@ object's symbol view embedded, or copy its elements), alarm notices (`<Obj>_Alar
   - A not-configured alarm (`Cfg_Exists` false) shows **Enable**, which writes `<parent>/Cfg_Has<Alm>Alm = True`.
   - Inactive rows (not configured or disabled): bg `#D0D0D0`, text `#9A9A9A`, status icons at 0.45 opacity,
     Ack/Reset/Shelve disabled. Only Enable/Disable stays active.
+- Clicking the alarm name opens **`Faceplates/P_Alarm_Faceplate`** (spec p.69–70). It has:
+  - Home: state banner, status, indicators, Ack, Reset, Shelve, Unshelve;
+  - Maintenance: Test Alarm, Disable toggle, Severity entry and slider;
+  - Advanced (`P_Alarm_Advanced`): Engineering checkboxes and timers, plus HMI `Cfg_Cond`.
+- Rows and notices also show the returned-to-normal, unacknowledged state (`Notify > 0`, white border).
+- **Threshold and gate names** on Maintenance pages must open `P_Gate_Faceplate` on `<instance>/<Alm>Gate`
+  (P_AIn: HiHiGate/HiGate/LoGate/LoLoGate/FailGate; P_DIn: TgtDisagreeGate).
 
 ## Single-page sub-object faceplates (e.g. P_Gate)
 FTView faceplates with no tabs (P_Gate, opened from a parent's maintenance page) are built as a popup without
@@ -102,3 +109,18 @@ small `material/open_in_new` icon. Reference: `Faceplates/P_Gate_Faceplate`.
 - The FTView SAMA diagram (Current Value ≠ Target → Gate → Result) becomes labels and 1–2 px line labels;
   the gate box has no navigation (there is no P_Gate faceplate), so gate timing goes in the Advanced popup.
 - FTView toggles for booleans (`tgl_*`) → `ia.input.toggle-switch` with the 0/1 state texts as side labels. Before creating a new sub-view, check `Faceplates/Common/`.
+
+## Spec-driven frame features (all faceplates)
+- `Nav_Tabs` bindings: `badCfgTabs`, `maintTabs`, `alarmNotify` (see `view_helpers.nav_tabs`).
+- Trends tab (analog inputs): `view_helpers.trend_chart` + `history_binding` + `trend_nav_buttons`, page
+  `Page_Trends`. Small Home trend `HomeTrend` (live, 10 min).
+- `NavButton_More` uses `MORE_SCRIPT` and is visible on `Cfg_HasMoreObj`.
+- Advanced button: show a `!` badge for errors in the Advanced settings (P_AIn: `Err_Raw`/`Err_EU`/`Err_Filt`).
+- P_AIn threshold names (`l_HiHi`…`l_Fail`) are clickable and open P_Gate on `<Alm>Gate`. A `!` badge shows on
+  `<Alm>Gate/Sts_Err`.
+- P_DIn_Advanced follows the manual's three tabs:
+  - Advanced Maintenance: diagram with Debounce;
+  - Engineering: Allow Substitute PV;
+  - HMI Configuration.
+
+  Timing lives only in P_Gate.

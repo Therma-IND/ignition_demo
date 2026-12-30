@@ -1,0 +1,2157 @@
+{
+  "custom": {
+    "Ack": 0,
+    "Alm": 0,
+    "Blink": 0,
+    "Cond": 0,
+    "Disabled": 0,
+    "ErrSev": 0,
+    "ErrTimer": 0,
+    "Exists": 0,
+    "Inp": 0,
+    "MinUnsh": 0,
+    "Notify": 0,
+    "PDesc": 0,
+    "PTag": 0,
+    "ParentPath": 0,
+    "RdyAck": 0,
+    "RdyDisable": 0,
+    "RdyEnable": 0,
+    "RdyReset": 0,
+    "RdyShelve": 0,
+    "RdyTest": 0,
+    "RdyUnshelve": 0,
+    "Sec": {},
+    "SecUnsh": 0,
+    "Sev": 0,
+    "SevColor": 0,
+    "Severity": 0,
+    "Shelved": 0,
+    "Suppr": 0,
+    "Unack": 0,
+    "tab": "Home"
+  },
+  "params": {
+    "tagPath": ""
+  },
+  "propConfig": {
+    "custom.Ack": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Ack"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Alm": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Alm"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Blink": {
+      "binding": {
+        "config": {
+          "expression": "if({view.custom.Unack}=1, floor(toMillis(now(500))/500)%2, 0)"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.Cond": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_Cond"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Disabled": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Disabled"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.ErrSev": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Err_Severity"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.ErrTimer": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Err_Timer"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Exists": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_Exists"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Inp": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Inp"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.MinUnsh": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val_MinToUnshelve"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Notify": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val_Notify"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.PDesc": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.custom.ParentPath}"
+          },
+          "tagPath": "{1}/Cfg_Desc"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.PTag": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.custom.ParentPath}"
+          },
+          "tagPath": "{1}/Cfg_Tag"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.ParentPath": {
+      "binding": {
+        "config": {
+          "expression": "{view.params.tagPath}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn value.rsplit('/', 1)[0]",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
+    "custom.RdyAck": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/ORdy_Ack"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdyDisable": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MRdy_Disable"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdyEnable": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MRdy_Enable"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdyReset": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/ORdy_Reset"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdyShelve": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/ORdy_Shelve"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdyTest": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MRdy_Test"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdyUnshelve": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/ORdy_Unshelve"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
+    "custom.SecUnsh": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val_SecToUnshelve"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Sev": {
+      "binding": {
+        "config": {
+          "expression": "floor({view.custom.Notify}/2)%8"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.SevColor": {
+      "binding": {
+        "config": {
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.Severity": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_Severity"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Shelved": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Shelved"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Suppr": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Suppressed"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Unack": {
+      "binding": {
+        "config": {
+          "expression": "{view.custom.Notify}%2"
+        },
+        "type": "expr"
+      }
+    },
+    "params.tagPath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 340,
+      "width": 500
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "HdrBg"
+        },
+        "position": {
+          "height": 62,
+          "width": 500,
+          "x": 0,
+          "y": 0
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "borderBottom": "1px solid #404040",
+            "color": "#000000",
+            "fontSize": "12px",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "TagDesc"
+        },
+        "position": {
+          "height": 26,
+          "width": 400,
+          "x": 10,
+          "y": 6
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.PTag}+\" - \"+{view.custom.PDesc}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "17px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "LogixTag"
+        },
+        "position": {
+          "height": 20,
+          "width": 400,
+          "x": 10,
+          "y": 34
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "\"Alarm: \"+{view.custom.Cond}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#000000",
+            "fontSize": "12px",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Group_BadCfg",
+          "tooltip": {
+            "enabled": true,
+            "text": "Invalid configuration"
+          }
+        },
+        "position": {
+          "height": 30,
+          "width": 30,
+          "x": 456,
+          "y": 16
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.ErrSev} || {view.custom.ErrTimer}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#FF66FF",
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000000",
+            "fontSize": "15px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "!",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Nav_Tabs"
+        },
+        "position": {
+          "height": 256,
+          "width": 92,
+          "x": 0,
+          "y": 62
+        },
+        "propConfig": {
+          "props.params.badCfgTabs": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.ErrSev} || {view.custom.ErrTimer},\"Maintenance\",\"\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.params.selectedTab": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.custom.tab"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "tabs": [
+              {
+                "icon": "Operator",
+                "tab": "Home",
+                "tooltip": "Home - Operator"
+              },
+              {
+                "icon": "Maintenance",
+                "tab": "Maintenance",
+                "tooltip": "Maintenance"
+              }
+            ]
+          },
+          "path": "PlantPAX/Faceplates/Common/Nav_Tabs",
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "msi_AlarmState"
+            },
+            "position": {
+              "height": 26,
+              "width": 300,
+              "x": 10,
+              "y": 10
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Notify}>0,\"#000000\",\"#E0E0E0\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.border": {
+                "binding": {
+                  "config": {
+                    "expression": "\"2px solid \"+if({view.custom.Notify}>0,if({view.custom.Unack}=1 && {view.custom.Blink}=1,if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor}),\"#E0E0E0\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Notify}>0,\"#FFFFFF\",\"#000000\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Cond}+if({view.custom.Disabled},\" Disabled\",if({view.custom.Shelved},\" Shelved\",if({view.custom.Suppr},\" Suppressed\",\"\")))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "paddingLeft": "30px",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "msi_AlarmSeverityIndicator"
+            },
+            "position": {
+              "height": 18,
+              "width": 18,
+              "x": 14,
+              "y": 14
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists} && {view.custom.Notify}>0"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.SevColor}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #404040",
+                "borderRadius": "3px",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "msi_AlarmStatus"
+            },
+            "position": {
+              "height": 24,
+              "width": 300,
+              "x": 10,
+              "y": 46
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Alm} && {view.custom.Ack},\"In Alarm, Acknowledged\",if({view.custom.Alm},\"In Alarm, Unacknowledged\",if({view.custom.Ack},\"Alarm Not Active\",\"Unacknowledged\")))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#D4D4D4",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "paddingLeft": "6px",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextAlarmDoesNotExist"
+            },
+            "position": {
+              "height": 60,
+              "width": 300,
+              "x": 10,
+              "y": 10
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "!{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"The alarm '\"+{view.custom.Cond}+\"' is not configured to exist for this device\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#0070C0",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "normal"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmInputValue_box"
+            },
+            "position": {
+              "height": 16,
+              "width": 16,
+              "x": 10,
+              "y": 83
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Inp},\"#0033CC\",\"#FFFFFF\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmInputValue"
+            },
+            "position": {
+              "height": 22,
+              "width": 220,
+              "x": 34,
+              "y": 80
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Alarm Input Status",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmDisabled_box"
+            },
+            "position": {
+              "height": 16,
+              "width": 16,
+              "x": 10,
+              "y": 109
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Disabled},\"#0033CC\",\"#FFFFFF\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmDisabled"
+            },
+            "position": {
+              "height": 22,
+              "width": 220,
+              "x": 34,
+              "y": 106
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Alarm Disabled",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmShelved_box"
+            },
+            "position": {
+              "height": 16,
+              "width": 16,
+              "x": 10,
+              "y": 135
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Shelved},\"#0033CC\",\"#FFFFFF\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmShelved"
+            },
+            "position": {
+              "height": 22,
+              "width": 220,
+              "x": 34,
+              "y": 132
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Alarm Shelved",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmSuppressed_box"
+            },
+            "position": {
+              "height": 16,
+              "width": 16,
+              "x": 10,
+              "y": 161
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Suppr},\"#0033CC\",\"#FFFFFF\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bid_AlarmSuppressed"
+            },
+            "position": {
+              "height": 22,
+              "width": 220,
+              "x": 34,
+              "y": 158
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Alarm Suppressed",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_Ack'], [True])"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Acknowledge_Button",
+              "tooltip": {
+                "enabled": true,
+                "text": "Acknowledge alarm"
+              }
+            },
+            "position": {
+              "height": 44,
+              "width": 44,
+              "x": 340,
+              "y": 6
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.RdyAck}) && try({view.custom.Sec.AlarmAck},false)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "height": 28,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/check"
+                },
+                "width": 28
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_Reset'], [True])"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "ResetAlarm_Button",
+              "tooltip": {
+                "enabled": true,
+                "text": "Reset this alarm"
+              }
+            },
+            "position": {
+              "height": 44,
+              "width": 44,
+              "x": 340,
+              "y": 58
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.RdyReset}) && try({view.custom.Sec.AlarmAck},false)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "height": 28,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/refresh"
+                },
+                "width": 28
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "meta": {
+              "name": "dac_ShelveTimeRemaining"
+            },
+            "position": {
+              "height": 30,
+              "width": 270,
+              "x": 10,
+              "y": 208
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists} && ({view.custom.MinUnsh}>0 || {view.custom.SecUnsh}>0)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Remaining Shelve Time:  \"+{view.custom.MinUnsh}+\":\"+numberFormat({view.custom.SecUnsh},\"00\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_Unshelve'], [True])"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Unshelve_Button",
+              "tooltip": {
+                "enabled": true,
+                "text": "Unshelve alarm"
+              }
+            },
+            "position": {
+              "height": 44,
+              "width": 44,
+              "x": 290,
+              "y": 200
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.RdyUnshelve}) && try({view.custom.Sec.AlarmShelve},false)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "height": 28,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/unarchive"
+                },
+                "width": 28
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/OCmd_Shelve'], [True])"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Shelve_Button",
+              "tooltip": {
+                "enabled": true,
+                "text": "Shelve alarm"
+              }
+            },
+            "position": {
+              "height": 44,
+              "width": 44,
+              "x": 340,
+              "y": 200
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Exists}"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.RdyShelve}) && try({view.custom.Sec.AlarmShelve},false)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "image": {
+                "height": 28,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/archive"
+                },
+                "width": 28
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Page_Home"
+        },
+        "position": {
+          "height": 256,
+          "width": 408,
+          "x": 92,
+          "y": 62
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.tab}=\"Home\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#E4E4E4",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\ttp = self.view.params.tagPath\n\tsystem.perspective.openPopup('P_Alarm_Adv_' + tp, 'PlantPAX/Faceplates/P_Alarm_Advanced', params={'tagPath': tp},\n\t    title=tp.split(']')[-1] + ' - Advanced', showCloseIcon=True, draggable=True, resizable=False, modal=False)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "btnAdvanced",
+              "tooltip": {
+                "enabled": true,
+                "text": "Advanced Properties"
+              }
+            },
+            "position": {
+              "height": 40,
+              "width": 40,
+              "x": 8,
+              "y": 6
+            },
+            "props": {
+              "image": {
+                "height": 24,
+                "icon": {
+                  "color": "#333333",
+                  "path": "material/tune"
+                },
+                "width": 24
+              },
+              "style": {
+                "backgroundColor": "#D8D8D8",
+                "borderColor": "#999999",
+                "borderStyle": "solid",
+                "borderWidth": "1px",
+                "fontSize": "12px",
+                "padding": "0px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "meta": {
+              "name": "Image_BadConfigEng"
+            },
+            "position": {
+              "height": 14,
+              "width": 14,
+              "x": 36,
+              "y": 2
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.ErrTimer}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FF66FF",
+                "border": "1px solid #404040",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "10px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tsystem.tag.writeBlocking([self.view.params.tagPath + '/MCmd_Test'], [True])"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "AlarmTest_Button",
+              "tooltip": {
+                "enabled": true,
+                "text": "Test this alarm"
+              }
+            },
+            "position": {
+              "height": 40,
+              "width": 110,
+              "x": 120,
+              "y": 6
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "({view.custom.RdyTest}) && try({view.custom.Sec.EnableSimulation},false)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "12px"
+              },
+              "text": "Test Alarm"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "meta": {
+              "name": "tgl_Label"
+            },
+            "position": {
+              "height": 28,
+              "width": 120,
+              "x": 10,
+              "y": 74
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Disable Alarm",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "tgl_OffText"
+            },
+            "position": {
+              "height": 28,
+              "width": 30,
+              "x": 140,
+              "y": 74
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "No",
+              "textStyle": {
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "tgl_AlarmDisable"
+            },
+            "position": {
+              "height": 28,
+              "width": 50,
+              "x": 176,
+              "y": 74
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "(({view.custom.Disabled} && {view.custom.RdyEnable}) || (!{view.custom.Disabled} && {view.custom.RdyDisable})) && try({view.custom.Sec.AlarmDisable},false)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.Disabled}"
+                  },
+                  "type": "expr"
+                },
+                "onChange": {
+                  "enabled": null,
+                  "script": "\t# Only act on operator clicks; the binding itself also changes this value.\n\tif origin != 'Browser':\n\t\treturn\n\tcmd = 'MCmd_Disable' if currentValue.value else 'MCmd_Enable'\n\tsystem.tag.writeBlocking([self.view.params.tagPath + '/' + cmd], [True])"
+                }
+              }
+            },
+            "props": {},
+            "type": "ia.input.toggle-switch"
+          },
+          {
+            "meta": {
+              "name": "tgl_OnText"
+            },
+            "position": {
+              "height": 28,
+              "width": 40,
+              "x": 232,
+              "y": 74
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Yes",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "SeparatorLine"
+            },
+            "position": {
+              "height": 1,
+              "width": 380,
+              "x": 10,
+              "y": 128
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#9A9A9A",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TitleText"
+            },
+            "position": {
+              "height": 20,
+              "width": 200,
+              "x": 10,
+              "y": 134
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "Alarm Severity",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "nde_Cfg_Severity"
+            },
+            "position": {
+              "height": 28,
+              "width": 70,
+              "x": 10,
+              "y": 160
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.AlarmConfig},false)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.style.border": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.ErrSev},\"3px solid #E040E0\",\"1px solid #999999\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{1}/Cfg_Severity"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "decimalFormat": "0",
+              "style": {
+                "fontSize": "12px"
+              }
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "msi_SeverityDot"
+            },
+            "position": {
+              "height": 18,
+              "width": 18,
+              "x": 86,
+              "y": 165
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Severity}>750,\"#E22028\",if({view.custom.Severity}>500,\"#EC8629\",if({view.custom.Severity}>250,\"#F5E11B\",\"#916AAD\")))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "border": "1px solid #404040",
+                "borderRadius": "3px",
+                "boxSizing": "border-box",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "!",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "msi_SeverityIndicator"
+            },
+            "position": {
+              "height": 28,
+              "width": 140,
+              "x": 110,
+              "y": 160
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.Severity}>750,\"Urgent\",if({view.custom.Severity}>500,\"High\",if({view.custom.Severity}>250,\"Medium\",\"Low\")))"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "bold",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Severity_Slider"
+            },
+            "position": {
+              "height": 34,
+              "width": 312,
+              "x": 14,
+              "y": 192
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "try({view.custom.Sec.AlarmConfig},false)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "bidirectional": true,
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagPath}"
+                    },
+                    "tagPath": "{1}/Cfg_Severity"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "handleColor": "#F0F0F0",
+              "labels": {
+                "show": false
+              },
+              "max": 1000,
+              "min": 1,
+              "step": 1
+            },
+            "type": "ia.input.slider"
+          },
+          {
+            "meta": {
+              "name": "Polygon0"
+            },
+            "position": {
+              "height": 4,
+              "width": 75,
+              "x": 20,
+              "y": 226
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#916AAD",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Range0"
+            },
+            "position": {
+              "height": 14,
+              "width": 75,
+              "x": 20,
+              "y": 232
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "10px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "1-250",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Polygon1"
+            },
+            "position": {
+              "height": 4,
+              "width": 75,
+              "x": 95,
+              "y": 226
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#F5E11B",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Range1"
+            },
+            "position": {
+              "height": 14,
+              "width": 75,
+              "x": 95,
+              "y": 232
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "10px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "251-500",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Polygon2"
+            },
+            "position": {
+              "height": 4,
+              "width": 75,
+              "x": 170,
+              "y": 226
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#EC8629",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Range2"
+            },
+            "position": {
+              "height": 14,
+              "width": 75,
+              "x": 170,
+              "y": 232
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "10px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "501-750",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Polygon3"
+            },
+            "position": {
+              "height": 4,
+              "width": 75,
+              "x": 245,
+              "y": 226
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#E22028",
+                "color": "#000000",
+                "fontSize": "12px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "",
+              "textStyle": {
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Range3"
+            },
+            "position": {
+              "height": 14,
+              "width": 75,
+              "x": 245,
+              "y": 232
+            },
+            "props": {
+              "style": {
+                "color": "#555555",
+                "fontSize": "10px",
+                "fontWeight": "normal",
+                "overflow": "hidden",
+                "whiteSpace": "nowrap"
+              },
+              "text": "751-1000",
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Page_Maintenance"
+        },
+        "position": {
+          "height": 256,
+          "width": 408,
+          "x": 92,
+          "y": 62
+        },
+        "propConfig": {
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.tab}=\"Maintenance\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#E4E4E4",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "GO_VersionIdentifier"
+        },
+        "position": {
+          "height": 22,
+          "width": 500,
+          "x": 0,
+          "y": 318
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#F4F4F4",
+            "borderTop": "1px solid #404040",
+            "color": "#555555",
+            "fontSize": "10px",
+            "overflow": "hidden",
+            "paddingLeft": "8px",
+            "whiteSpace": "nowrap"
+          },
+          "text": "Process Library Alarm Faceplate     4.10-06 Release",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#E4E4E4"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

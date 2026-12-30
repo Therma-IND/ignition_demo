@@ -1,5 +1,7 @@
 {
-  "custom": {},
+  "custom": {
+    "Sec": {}
+  },
   "params": {
     "tagPath": "",
     "title": ""
@@ -64,7 +66,7 @@
         },
         "transforms": [
           {
-            "code": "\treturn \u0027/\u0027.join(value.split(\u0027/\u0027)[-2:])",
+            "code": "\treturn '/'.join(value.split('/')[-2:])",
             "type": "script"
           }
         ],
@@ -82,6 +84,20 @@
           "tagPath": "{1}/Out"
         },
         "type": "tag"
+      }
+    },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
       }
     },
     "custom.StsGate": {
@@ -151,7 +167,7 @@
           "props.text": {
             "binding": {
               "config": {
-                "expression": "if(len({view.params.title})\u003e0,{view.params.title}+\" - \",\"\")+{view.custom.InpCond}"
+                "expression": "if(len({view.params.title})>0,{view.params.title}+\" - \",\"\")+{view.custom.InpCond}"
               },
               "type": "expr"
             }
@@ -278,6 +294,14 @@
           "y": 92
         },
         "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.text": {
             "binding": {
               "config": {
@@ -374,7 +398,7 @@
           "name": "ImageSAMA_Zero",
           "tooltip": {
             "enabled": true,
-            "text": "Value \u003d 0"
+            "text": "Value = 0"
           }
         },
         "position": {
@@ -504,6 +528,14 @@
           "y": 161
         },
         "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigBehavior},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.text": {
             "binding": {
               "config": {
@@ -562,6 +594,14 @@
           "y": 200
         },
         "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigLimits},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.value": {
             "binding": {
               "config": {
@@ -910,6 +950,14 @@
           "y": 292
         },
         "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigLimits},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.value": {
             "binding": {
               "config": {
@@ -969,6 +1017,14 @@
           "y": 328
         },
         "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "try({view.custom.Sec.DeviceConfigLimits},false)"
+              },
+              "type": "expr"
+            }
+          },
           "props.value": {
             "binding": {
               "config": {

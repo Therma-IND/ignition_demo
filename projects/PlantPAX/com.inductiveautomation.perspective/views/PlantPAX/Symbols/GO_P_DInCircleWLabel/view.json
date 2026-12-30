@@ -130,7 +130,7 @@
     "custom.SevColor": {
       "binding": {
         "config": {
-          "expression": "switch({view.custom.Sev},1,\"#00B0F0\",2,\"#FFD400\",3,\"#FF7F00\",4,\"#E00000\",\"#404040\")"
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
         },
         "type": "expr"
       }
@@ -287,7 +287,7 @@
               "props.style.border": {
                 "binding": {
                   "config": {
-                    "expression": "\"3px solid \"+if(({view.custom.Unack}=1 && {view.custom.Blink}=1),\"#FFFFFF\",{view.custom.SevColor})"
+                    "expression": "\"3px solid \"+if(({view.custom.Unack}=1 && {view.custom.Blink}=1),if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor})"
                   },
                   "type": "expr"
                 }
@@ -415,7 +415,7 @@
               "props.style.backgroundColor": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.IndState}=10,\"#B0B0B0\",if(({view.custom.Unack}=1 && {view.custom.Blink}=1),\"#FFFFFF\",{view.custom.SevColor}))"
+                    "expression": "if({view.custom.IndState}=10,\"#B0B0B0\",if(({view.custom.Unack}=1 && {view.custom.Blink}=1),if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor}))"
                   },
                   "type": "expr"
                 }

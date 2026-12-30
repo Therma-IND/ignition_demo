@@ -8,11 +8,89 @@
       "passwordDate": "20261014.135121871-0700",
       "passwordHistory": [],
       "createdDate": "20261014.135121869-0700",
-      "lastModifiedDate": "20261014.135121869-0700",
+      "lastModifiedDate": "20261230.113423896-0800",
       "roles": [
-        "7d02d18a-1df2-4dd1-8bd4-311c838a0508"
+        "7d02d18a-1df2-4dd1-8bd4-311c838a0508",
+        "e373c920-353d-4491-8bc1-cb2ff691126f",
+        "61b6e78d-e968-496f-968f-f43771ac4817",
+        "19449827-194a-4626-b5af-51a3b955e49d"
       ],
       "extraProps": [],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "2f2fff30-b4cc-483f-a279-ae86e88d2f43",
+      "username": "eng",
+      "firstName": "engineer",
+      "lastName": "",
+      "schedule": "Always",
+      "description": "",
+      "password": "[1918AE9D]4c77b01925a9d129143bbab48a27d1272cc0d08dc863f666fc7061ab793fa4ca",
+      "passwordDate": "20261230.113526594-0800",
+      "passwordHistory": [],
+      "badge": "",
+      "createdDate": "20261230.113526594-0800",
+      "lastModifiedDate": "20261230.113550804-0800",
+      "roles": [
+        "61b6e78d-e968-496f-968f-f43771ac4817"
+      ],
+      "extraProps": [
+        {
+          "propertyKey": "user.pin",
+          "propertyValue": ""
+        }
+      ],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "149886ad-92de-48c6-a6b4-79d9d685a54d",
+      "username": "oper",
+      "firstName": "operator",
+      "lastName": "",
+      "schedule": "Always",
+      "description": "",
+      "password": "[A824F000]e5d25cbc722216114984adeaeb918a79067b392bc4be463855944fb3d7f6cc4d",
+      "passwordDate": "20261230.113544075-0800",
+      "passwordHistory": [],
+      "badge": "",
+      "createdDate": "20261230.113544075-0800",
+      "lastModifiedDate": "20261230.113602321-0800",
+      "roles": [
+        "19449827-194a-4626-b5af-51a3b955e49d"
+      ],
+      "extraProps": [
+        {
+          "propertyKey": "user.pin",
+          "propertyValue": ""
+        }
+      ],
+      "scheduleAdjustments": [],
+      "contactInfos": []
+    },
+    {
+      "uuid": "a28fcd8b-917d-4dd3-9322-d98176dd26d9",
+      "username": "main",
+      "firstName": "maintenance",
+      "lastName": "",
+      "schedule": "Always",
+      "description": "",
+      "password": "[E6195491]7fb9e670b402e7859d80f22b065fb01ff108e511267311d60d70c35c2059fada",
+      "passwordDate": "20261230.113621622-0800",
+      "passwordHistory": [],
+      "badge": "",
+      "createdDate": "20261230.113621622-0800",
+      "lastModifiedDate": "20261230.113627707-0800",
+      "roles": [
+        "e373c920-353d-4491-8bc1-cb2ff691126f"
+      ],
+      "extraProps": [
+        {
+          "propertyKey": "user.pin",
+          "propertyValue": ""
+        }
+      ],
       "scheduleAdjustments": [],
       "contactInfos": []
     }
@@ -23,6 +101,24 @@
       "rolename": "Administrator",
       "createdDate": "20261014.135121869-0700",
       "lastModifiedDate": "20261014.135121869-0700"
+    },
+    {
+      "uuid": "e373c920-353d-4491-8bc1-cb2ff691126f",
+      "rolename": "Maintenance",
+      "createdDate": "20261230.113401157-0800",
+      "lastModifiedDate": "20261230.113627669-0800"
+    },
+    {
+      "uuid": "61b6e78d-e968-496f-968f-f43771ac4817",
+      "rolename": "Engineer",
+      "createdDate": "20261230.113407728-0800",
+      "lastModifiedDate": "20261230.113550771-0800"
+    },
+    {
+      "uuid": "19449827-194a-4626-b5af-51a3b955e49d",
+      "rolename": "Operator",
+      "createdDate": "20261230.113413153-0800",
+      "lastModifiedDate": "20261230.113602298-0800"
     }
   ]
 }

@@ -21,12 +21,17 @@ C = {
     "inactive_bg": "#D0D0D0", "glyph": "#333333", "btn_border": "#999999",
     "btn_off": "#D8D8D8", "tab_off": "#C8C8C8", "btn_on": "#FFFFFF",
     "pv": "#0033CC", "accent": "#0070C0", "outline": "#404040",
-    "sev_low": "#00B0F0", "sev_med": "#FFD400", "sev_high": "#FF7F00", "sev_urgent": "#E00000",
+    "sev_low": "#916AAD", "sev_med": "#F5E11B", "sev_high": "#EC8629", "sev_urgent": "#E22028",
     "q_good": "#7FD17F", "q_test": "#80C0FF", "q_uncertain": "#FFF3B0", "q_disabled": "#B0B0B0",
     "q_bad": "#E040E0", "cfg_err": "#FF66FF", "maint": "#FFA500", "shelved": "#80C0FF",
     "suppressed": "#C8A8FF", "disabled": "#B0B0B0", "bar": "#4A86C5",
 }
-SEV_COLOR_EXPR = ('switch({view.custom.Sev},1,"#00B0F0",2,"#FFD400",3,"#FF7F00",4,"#E00000","#404040")')
+# Low = Rockwell magenta (user decision 2026-12-30). Notify=1 (returned to normal, unacked) = white.
+SEV_COLOR_EXPR = ('switch({view.custom.Sev},1,"#916AAD",2,"#F5E11B",3,"#EC8629",4,"#E22028",'
+                  'if({view.custom.Notify}=1,"#FFFFFF","#404040"))')
+# Blink partner for the alarm border/indicator: white, or silver while returned-to-normal (FTView white/silver).
+BLINK_COLOR_EXPR = ('if({view.custom.Unack}=1 && {view.custom.Blink}=1,'
+                    'if({view.custom.Sev}=0,"#C0C0C0","#FFFFFF"),{view.custom.SevColor})')
 SRCQ_COLORS = {1: "#7FD17F", 10: "#80C0FF", 16: "#FFF3B0", 18: "#80C0FF", 19: "#B0B0B0",
                32: "#E040E0", 34: "#E040E0", 35: "#E040E0"}
 
@@ -167,7 +172,12 @@ def embed(name, path, x, y, w, h, params=None, tagpath_from_view=True, vis=None)
 
 def nav_tabs(tabs):
     """REQUIRED faceplate navigation: the shared Common/Nav_Tabs view.
-    tabs: list of (tab, icon, tooltip); icon in Operator/Maintenance/Diagnostics/Alarms/Trends."""
+    tabs: list of (tab, icon, tooltip); icon in Operator/Maintenance/Diagnostics/Alarms/Trends.
+    Tab order per Rockwell: Home, Maintenance, Trends, Diagnostics, Alarms.
+    After creating, bind (spec p.25/28/38):
+      props.params.badCfgTabs  = expr: comma list of tabs holding an invalid setting (shows "!")
+      props.params.maintTabs   = expr: comma list of tabs holding a maintenance bypass (shows "M")
+      props.params.alarmNotify = expr: {view.custom.Notify} (Alarms tab icon outline = severity, blinks)"""
     c = {"meta": {"name": "Nav_Tabs"}, "position": {"x": 0, "y": 62, "width": 92, "height": 458},
          "props": {"path": "PlantPAX/Faceplates/Common/Nav_Tabs", "style": {"overflow": "hidden"},
                    "params": {"tabs": [{"tab": t, "icon": i, "tooltip": tt} for t, i, tt in tabs]}},
@@ -274,3 +284,125 @@ def new_resource(d):
            "attributes": {"lastModification": {"actor": "admin", "timestamp": "2026-01-01T00:00:00Z"}}}
     with open(os.path.join(d, "resource.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2)
+
+
+# ---- spec-driven builders (added after the PROCES-RM014 spec check) ----
+
+def gate_script(folder):
+    return ("\tgp = self.view.params.tagPath + '/%s'\n"
+            "\ttitle = self.view.custom.Tag + ' ' + self.view.custom.Desc\n"
+            "\tsystem.perspective.openPopup('P_Gate_' + gp, 'PlantPAX/Faceplates/P_Gate_Faceplate',\n"
+            "\t    params={'tagPath': gp, 'title': title}, title=gp.split(']')[-1],\n"
+            "\t    position={'width': 520, 'height': 480}, showCloseIcon=True, draggable=True, resizable=False, modal=False)" % folder)
+
+# Spec p.33 item 8: navigate to <tag>_More, faceplate chosen by its HMI_Type.
+MORE_SCRIPT = (
+    "\tmp = self.view.params.tagPath + '_More'\n"
+    "\tq = system.tag.readBlocking([mp + '/HMI_Type'])[0]\n"
+    "\tif not (q.quality.isGood() and q.value):\n"
+    "\t\tsystem.perspective.print('More-info object not found: ' + mp)\n"
+    "\t\treturn\n"
+    "\tt = str(q.value)\n"
+    "\tsystem.perspective.openPopup('More_' + mp, 'PlantPAX/Faceplates/%s_Faceplate' % t, params={'tagPath': mp},\n"
+    "\t    title=t + ' ' + mp.split('/')[-1], showCloseIcon=True, draggable=True, resizable=False, modal=False)")
+
+HIST_CODE = (
+    "\t# Query only while the tab is visible.\n"
+    "\tif value['tab'] != '%s':\n\t\treturn []\n"
+    "\ttp = value['tp']\n"
+    "\ttry:\n"
+    "\t\tend = system.date.now() if not value['end'] else system.date.fromMillis(long(value['end']))\n"
+    "\t\tstart = system.date.addMinutes(end, -int(value['win']))\n"
+    "\t\tds = system.tag.queryTagHistory(paths=[tp + '/Val'], startDate=start, endDate=end, returnSize=300,\n"
+    "\t\t    aggregationMode='LastValue', returnFormat='Wide', ignoreBadQuality=True)\n"
+    "\texcept:\n\t\treturn []\n"
+    "\trows = []\n"
+    "\tfor r in range(ds.getRowCount()):\n"
+    "\t\trows.append({'time': ds.getValueAt(r, 0).getTime(), 'PV': ds.getValueAt(r, 1),\n"
+    "\t\t    'HiHi': value['hh'], 'Hi': value['h'], 'Lo': value['l'], 'LoLo': value['ll']})\n"
+    "\treturn rows")
+
+def history_binding(live, minutes, active_tab):
+    struct = {"tp": "{view.params.tagPath}", "tick": "now(5000)", "tab": "{view.custom.tab}",
+              "end": "0" if live else "{view.custom.trendEnd}",
+              "win": str(minutes) if minutes else "{view.custom.trendMin}",
+              "hh": "{view.custom.HiHiLim}", "h": "{view.custom.HiLim}", "l": "{view.custom.LoLim}", "ll": "{view.custom.LoLoLim}"}
+    return {"binding": {"type": "expr-struct", "config": {"struct": struct, "waitOnAll": True},
+                        "transforms": [{"type": "script", "code": HIST_CODE % active_tab}]}}
+
+def trend_chart(name, x, y, w, h, data_ref, small):
+    c = _base("ia.chart.timeseries", name, x, y, w, h)
+    cols = [{"key": "PV", "color": C["pv"]}, {"key": "HiHi", "color": "#404040"}, {"key": "Hi", "color": "#9A9A9A"},
+            {"key": "Lo", "color": "#9A9A9A"}, {"key": "LoLo", "color": "#404040"}]
+    c["props"] = {
+        "enablePanZoom": False,
+        "series": [{"name": "PV", "data": []}],
+        "plots": [{"relativeWeight": 1, "markers": [],
+                   "axes": [{"name": "PV", "min": "", "max": "", "alignment": "left", "width": 40 if small else 60}],
+                   "trends": [{"type": "line", "series": "PV", "axis": "PV", "visible": True, "breakLine": True,
+                               "interpolation": "curveLinear", "columns": cols}]}],
+        "legend": {"visible": not small, "position": "bottom", "style": {"classes": ""}},
+        "timeRange": {"visible": not small, "dateFormat": "M-D-YYYY", "timeFormat": "h:mm:ss"},
+        "style": {"backgroundColor": "#FFFFFF", "border": "1px solid #999999"}}
+    pc(c)["props.series[0].data"] = expr(data_ref)
+    pc(c)["props.plots[0].axes[0].min"] = expr("{view.custom.EUMin}")
+    pc(c)["props.plots[0].axes[0].max"] = expr("{view.custom.EUMax}")
+    return c
+
+BUFFER_MIN = 60  # oldest data reachable from the faceplate trend
+
+def trend_nav_buttons(y):
+    now = "system.date.toMillis(system.date.now())"
+    end = "(self.view.custom.trendEnd or %s)" % now
+    acts = [
+        ("TrendOldest", "material/first_page", "Oldest data (%d min buffer)" % BUFFER_MIN,
+         "\tself.view.custom.trendEnd = %s - (%d - self.view.custom.trendMin) * 60000" % (now, BUFFER_MIN)),
+        ("TrendBack2", "material/fast_rewind", "Back 2 minutes", "\tself.view.custom.trendEnd = %s - 120000" % end),
+        ("TrendBack1", "material/chevron_left", "Back 1 minute", "\tself.view.custom.trendEnd = %s - 60000" % end),
+        ("TrendScroll", "material/play_arrow", "Scroll new data (live)", "\tself.view.custom.trendEnd = 0"),
+        ("TrendFwd1", "material/chevron_right", "Forward 1 minute",
+         "\te = %s + 60000\n\tself.view.custom.trendEnd = 0 if e >= %s else e" % (end, now)),
+        ("TrendFwd2", "material/fast_forward", "Forward 2 minutes",
+         "\te = %s + 120000\n\tself.view.custom.trendEnd = 0 if e >= %s else e" % (end, now)),
+        ("TrendNewest", "material/last_page", "Most current data", "\tself.view.custom.trendEnd = %s" % now)]
+    out = []
+    x0 = 568 // 2 - (7 * 44) // 2
+    for i, (n, ic, tip, sc) in enumerate(acts):
+        b = button(n, "", x0 + i * 44, y, 40, 36, sc, icon=ic, tooltip=tip)
+        out.append(b)
+    pc(out[3])["props.style.backgroundColor"] = expr('if({view.custom.trendEnd}=0,"#FFFFFF","#D8D8D8")')
+    return out
+
+
+# ---- role security (FTView Security\<code> -> project script plantpax.security) ----
+SEC_BINDING = {"binding": {"type": "expr", "config": {"expression": "{session.props.auth.user.roles}"},
+                           "transforms": [{"type": "script", "code": "\treturn plantpax.security.perms(value)"}]}}
+
+def secure(rel, mapping):
+    v = load(rel)
+    v["custom"]["Sec"] = {}
+    v["propConfig"]["custom.Sec"] = SEC_BINDING
+    done = set()
+    for n in walk(v["root"]):
+        name = n.get("meta", {}).get("name")
+        if name not in mapping:
+            continue
+        code = mapping[name]
+        cond = code if code.startswith("(") or code.startswith("if(") else "try({view.custom.Sec.%s},false)" % code
+        cur = n.get("propConfig", {}).get("props.enabled")
+        if cur and cur["binding"]["type"] == "expr":
+            e = cur["binding"]["config"]["expression"]
+            if "view.custom.Sec." not in e:
+                cur["binding"]["config"]["expression"] = "(%s) && %s" % (e, cond)
+        elif cur:  # tag/property binding -> move into a custom prop
+            key = "En_" + name
+            v["custom"][key] = False
+            v["propConfig"]["custom." + key] = cur
+            pc(n)["props.enabled"] = expr("{view.custom.%s} && %s" % (key, cond))
+        else:
+            pc(n)["props.enabled"] = expr(cond)
+        done.add(name)
+    missing = set(mapping) - done
+    save(rel, v)
+    print(rel, "secured", len(done), "missing" if missing else "", sorted(missing) if missing else "")
+

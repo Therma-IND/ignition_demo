@@ -1,166 +1,163 @@
 {
   "custom": {
-    "Label": 0,
-    "EU": 0,
+    "Blink": 0,
     "Dec": 0,
-    "PV": 0,
-    "SrcQ": 0,
-    "Notify": 0,
-    "Fault": 0,
+    "Desc": "",
+    "EU": 0,
     "Err": 0,
-    "Maint": 0,
+    "Fault": 0,
     "Inh": 0,
-    "Subst": 0,
+    "Label": 0,
+    "Maint": 0,
+    "Notify": 0,
+    "PV": 0,
     "Sev": 0,
-    "Unack": 0,
     "SevColor": 0,
-    "Blink": 0
+    "SrcQ": 0,
+    "Subst": 0,
+    "Tag": "",
+    "Unack": 0
   },
   "params": {
     "tagPath": ""
   },
   "propConfig": {
-    "custom.Label": {
+    "custom.Blink": {
       "binding": {
-        "type": "tag",
         "config": {
-          "mode": "indirect",
-          "tagPath": "{1}/Cfg_Label",
-          "references": {
-            "1": "{view.params.tagPath}"
-          },
-          "fallbackDelay": 2.5
-        }
-      }
-    },
-    "custom.EU": {
-      "binding": {
-        "type": "tag",
-        "config": {
-          "mode": "indirect",
-          "tagPath": "{1}/Cfg_EU",
-          "references": {
-            "1": "{view.params.tagPath}"
-          },
-          "fallbackDelay": 2.5
-        }
+          "expression": "if({view.custom.Unack}=1, floor(toMillis(now(500))/500)%2, 0)"
+        },
+        "type": "expr"
       }
     },
     "custom.Dec": {
       "binding": {
-        "type": "tag",
         "config": {
+          "fallbackDelay": 2.5,
           "mode": "indirect",
-          "tagPath": "{1}/Cfg_PVDecPlcs",
           "references": {
             "1": "{view.params.tagPath}"
           },
-          "fallbackDelay": 2.5
-        }
+          "tagPath": "{1}/Cfg_PVDecPlcs"
+        },
+        "type": "tag"
       }
     },
-    "custom.PV": {
+    "custom.Desc": {
       "binding": {
-        "type": "tag",
         "config": {
+          "fallbackDelay": 2.5,
           "mode": "indirect",
-          "tagPath": "{1}/Val",
           "references": {
             "1": "{view.params.tagPath}"
           },
-          "fallbackDelay": 2.5
-        }
+          "tagPath": "{1}/Cfg_Desc"
+        },
+        "type": "tag"
       }
     },
-    "custom.SrcQ": {
+    "custom.EU": {
       "binding": {
-        "type": "tag",
         "config": {
+          "fallbackDelay": 2.5,
           "mode": "indirect",
-          "tagPath": "{1}/SrcQ",
           "references": {
             "1": "{view.params.tagPath}"
           },
-          "fallbackDelay": 2.5
-        }
-      }
-    },
-    "custom.Notify": {
-      "binding": {
-        "type": "tag",
-        "config": {
-          "mode": "indirect",
-          "tagPath": "{1}/Val_NotifyAll",
-          "references": {
-            "1": "{view.params.tagPath}"
-          },
-          "fallbackDelay": 2.5
-        }
-      }
-    },
-    "custom.Fault": {
-      "binding": {
-        "type": "tag",
-        "config": {
-          "mode": "indirect",
-          "tagPath": "{1}/Val_Fault",
-          "references": {
-            "1": "{view.params.tagPath}"
-          },
-          "fallbackDelay": 2.5
-        }
+          "tagPath": "{1}/Cfg_EU"
+        },
+        "type": "tag"
       }
     },
     "custom.Err": {
       "binding": {
-        "type": "tag",
         "config": {
+          "fallbackDelay": 2.5,
           "mode": "indirect",
-          "tagPath": "{1}/Sts_Err",
           "references": {
             "1": "{view.params.tagPath}"
           },
-          "fallbackDelay": 2.5
-        }
+          "tagPath": "{1}/Sts_Err"
+        },
+        "type": "tag"
       }
     },
-    "custom.Maint": {
+    "custom.Fault": {
       "binding": {
-        "type": "tag",
         "config": {
+          "fallbackDelay": 2.5,
           "mode": "indirect",
-          "tagPath": "{1}/Sts_MaintByp",
           "references": {
             "1": "{view.params.tagPath}"
           },
-          "fallbackDelay": 2.5
-        }
+          "tagPath": "{1}/Val_Fault"
+        },
+        "type": "tag"
       }
     },
     "custom.Inh": {
       "binding": {
-        "type": "tag",
         "config": {
+          "fallbackDelay": 2.5,
           "mode": "indirect",
-          "tagPath": "{1}/Sts_AlmInh",
           "references": {
             "1": "{view.params.tagPath}"
           },
-          "fallbackDelay": 2.5
-        }
+          "tagPath": "{1}/Sts_AlmInh"
+        },
+        "type": "tag"
       }
     },
-    "custom.Subst": {
+    "custom.Label": {
       "binding": {
-        "type": "tag",
         "config": {
+          "fallbackDelay": 2.5,
           "mode": "indirect",
-          "tagPath": "{1}/Sts_SubstPV",
           "references": {
             "1": "{view.params.tagPath}"
           },
-          "fallbackDelay": 2.5
-        }
+          "tagPath": "{1}/Cfg_Label"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Maint": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_MaintByp"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Notify": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val_NotifyAll"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.PV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Val"
+        },
+        "type": "tag"
       }
     },
     "custom.Sev": {
@@ -171,26 +168,57 @@
         "type": "expr"
       }
     },
+    "custom.SevColor": {
+      "binding": {
+        "config": {
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.SrcQ": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/SrcQ"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Subst": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Sts_SubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Tag": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/Cfg_Tag"
+        },
+        "type": "tag"
+      }
+    },
     "custom.Unack": {
       "binding": {
         "config": {
           "expression": "{view.custom.Notify}%2"
-        },
-        "type": "expr"
-      }
-    },
-    "custom.SevColor": {
-      "binding": {
-        "config": {
-          "expression": "switch({view.custom.Sev},1,\"#00B0F0\",2,\"#FFD400\",3,\"#FF7F00\",4,\"#E00000\",\"#404040\")"
-        },
-        "type": "expr"
-      }
-    },
-    "custom.Blink": {
-      "binding": {
-        "config": {
-          "expression": "if({view.custom.Unack}=1, floor(toMillis(now(500))/500)%2, 0)"
         },
         "type": "expr"
       }
@@ -202,67 +230,23 @@
   },
   "props": {
     "defaultSize": {
-      "width": 150,
-      "height": 72
+      "height": 72,
+      "width": 150
     }
   },
   "root": {
-    "type": "ia.container.coord",
-    "version": 0,
-    "meta": {
-      "name": "root"
-    },
-    "props": {
-      "style": {
-        "backgroundColor": "transparent",
-        "overflow": "hidden"
-      }
-    },
     "children": [
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "Tag"
         },
         "position": {
-          "x": 0,
-          "y": 0,
+          "height": 20,
           "width": 96,
-          "height": 20
-        },
-        "props": {
-          "text": "",
-          "style": {
-            "fontSize": "12px",
-            "color": "#000000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "fontWeight": "bold",
-            "paddingLeft": "3px",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "left"
-          }
+          "x": 0,
+          "y": 0
         },
         "propConfig": {
-          "props.text": {
-            "binding": {
-              "config": {
-                "expression": "{view.custom.Label}"
-              },
-              "type": "expr"
-            }
-          },
-          "props.style.border": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.Sev}>0,\"3px solid \",\"1px solid \")+if({view.custom.Sev}>0,{view.custom.SevColor},\"#404040\")"
-              },
-              "type": "expr"
-            }
-          },
           "props.style.backgroundColor": {
             "binding": {
               "config": {
@@ -270,36 +254,51 @@
               },
               "type": "expr"
             }
+          },
+          "props.style.border": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.Notify}>0,\"3px solid \",\"1px solid \")+if({view.custom.Notify}>0,{view.custom.SevColor},\"#404040\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "{view.custom.Label}"
+              },
+              "type": "expr"
+            }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "boxSizing": "border-box",
+            "color": "#000000",
+            "fontSize": "12px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "paddingLeft": "3px",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       },
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "IconErr"
         },
         "position": {
-          "x": 98,
-          "y": 0,
+          "height": 20,
           "width": 13,
-          "height": 20
-        },
-        "props": {
-          "text": "E",
-          "style": {
-            "fontSize": "10px",
-            "color": "#000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "fontWeight": "bold",
-            "backgroundColor": "#FF66FF",
-            "border": "1px solid #404040",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "center"
-          }
+          "x": 98,
+          "y": 0
         },
         "propConfig": {
           "meta.visible": {
@@ -310,35 +309,35 @@
               "type": "expr"
             }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#FF66FF",
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000",
+            "fontSize": "10px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "E",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       },
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "IconMaint"
         },
         "position": {
-          "x": 111,
-          "y": 0,
+          "height": 20,
           "width": 13,
-          "height": 20
-        },
-        "props": {
-          "text": "M",
-          "style": {
-            "fontSize": "10px",
-            "color": "#000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "fontWeight": "bold",
-            "backgroundColor": "#FFA500",
-            "border": "1px solid #404040",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "center"
-          }
+          "x": 111,
+          "y": 0
         },
         "propConfig": {
           "meta.visible": {
@@ -349,35 +348,35 @@
               "type": "expr"
             }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#FFA500",
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000",
+            "fontSize": "10px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "M",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       },
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "IconInh"
         },
         "position": {
-          "x": 124,
-          "y": 0,
+          "height": 20,
           "width": 13,
-          "height": 20
-        },
-        "props": {
-          "text": "I",
-          "style": {
-            "fontSize": "10px",
-            "color": "#000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "fontWeight": "bold",
-            "backgroundColor": "#B0B0B0",
-            "border": "1px solid #404040",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "center"
-          }
+          "x": 124,
+          "y": 0
         },
         "propConfig": {
           "meta.visible": {
@@ -388,35 +387,35 @@
               "type": "expr"
             }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#B0B0B0",
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000",
+            "fontSize": "10px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "I",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       },
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "IconSubst"
         },
         "position": {
-          "x": 137,
-          "y": 0,
+          "height": 20,
           "width": 13,
-          "height": 20
-        },
-        "props": {
-          "text": "S",
-          "style": {
-            "fontSize": "10px",
-            "color": "#000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "fontWeight": "bold",
-            "backgroundColor": "#80C0FF",
-            "border": "1px solid #404040",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "center"
-          }
+          "x": 137,
+          "y": 0
         },
         "propConfig": {
           "meta.visible": {
@@ -427,45 +426,37 @@
               "type": "expr"
             }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#80C0FF",
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000",
+            "fontSize": "10px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "S",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       },
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "PV"
         },
         "position": {
-          "x": 0,
-          "y": 20,
+          "height": 34,
           "width": 100,
-          "height": 34
-        },
-        "props": {
-          "text": "",
-          "style": {
-            "fontSize": "22px",
-            "color": "#000000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "fontWeight": "bold",
-            "border": "1px solid #404040",
-            "paddingRight": "5px",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "right"
-          }
+          "x": 0,
+          "y": 20
         },
         "propConfig": {
-          "props.text": {
-            "binding": {
-              "config": {
-                "expression": "if({view.custom.SrcQ}>=32,\"?????\",numberFormat({view.custom.PV},substring(\"0.0000000\",0,if({view.custom.Dec}=0,1,2+{view.custom.Dec}))))"
-              },
-              "type": "expr"
-            }
-          },
           "props.style.backgroundColor": {
             "binding": {
               "config": {
@@ -473,37 +464,44 @@
               },
               "type": "expr"
             }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "if({view.custom.SrcQ}>=32,\"?????\",numberFormat({view.custom.PV},substring(\"0.0000000\",0,if({view.custom.Dec}=0,1,2+{view.custom.Dec}))))"
+              },
+              "type": "expr"
+            }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000000",
+            "fontSize": "22px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "paddingRight": "5px",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "right"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       },
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "EU"
         },
         "position": {
-          "x": 100,
-          "y": 20,
+          "height": 34,
           "width": 50,
-          "height": 34
-        },
-        "props": {
-          "text": "",
-          "style": {
-            "fontSize": "12px",
-            "color": "#000000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "backgroundColor": "#FFFFFF",
-            "border": "1px solid #404040",
-            "borderLeft": "none",
-            "paddingLeft": "4px",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "left"
-          }
+          "x": 100,
+          "y": 20
         },
         "propConfig": {
           "props.text": {
@@ -514,44 +512,38 @@
               "type": "expr"
             }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#FFFFFF",
+            "border": "1px solid #404040",
+            "borderLeft": "none",
+            "boxSizing": "border-box",
+            "color": "#000000",
+            "fontSize": "12px",
+            "overflow": "hidden",
+            "paddingLeft": "4px",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       },
       {
-        "type": "ia.display.label",
-        "version": 0,
         "meta": {
           "name": "Alarm"
         },
         "position": {
-          "x": 0,
-          "y": 54,
+          "height": 16,
           "width": 150,
-          "height": 16
-        },
-        "props": {
-          "text": "",
-          "style": {
-            "fontSize": "11px",
-            "color": "#000000",
-            "overflow": "hidden",
-            "whiteSpace": "nowrap",
-            "fontWeight": "bold",
-            "border": "1px solid #404040",
-            "boxSizing": "border-box"
-          },
-          "textStyle": {
-            "textAlign": "center"
-          }
+          "x": 0,
+          "y": 54
         },
         "propConfig": {
-          "props.text": {
-            "binding": {
-              "config": {
-                "expression": "switch({view.custom.Fault},20,\"LOW\",21,\"HIGH\",24,\"LOW LOW\",25,\"HIGH HIGH\",32,\"FAIL\",34,\"CONFIG ERROR\",\"\")"
-              },
-              "type": "expr"
-            }
-          },
           "meta.visible": {
             "binding": {
               "config": {
@@ -567,8 +559,33 @@
               },
               "type": "expr"
             }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "switch({view.custom.Fault},20,\"LOW\",21,\"HIGH\",24,\"LOW LOW\",25,\"HIGH HIGH\",32,\"FAIL\",34,\"CONFIG ERROR\",\"\")"
+              },
+              "type": "expr"
+            }
           }
-        }
+        },
+        "props": {
+          "style": {
+            "border": "1px solid #404040",
+            "boxSizing": "border-box",
+            "color": "#000000",
+            "fontSize": "11px",
+            "fontWeight": "bold",
+            "overflow": "hidden",
+            "whiteSpace": "nowrap"
+          },
+          "text": "",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label",
+        "version": 0
       }
     ],
     "events": {
@@ -581,6 +598,30 @@
           "type": "script"
         }
       }
-    }
+    },
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "enabled": true
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{view.custom.Tag}+\": \"+{view.custom.Desc}"
+          },
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "transparent",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord",
+    "version": 0
   }
 }

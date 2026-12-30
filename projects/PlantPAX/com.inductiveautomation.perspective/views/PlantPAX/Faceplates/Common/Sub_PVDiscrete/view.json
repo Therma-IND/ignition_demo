@@ -1,6 +1,9 @@
 {
   "custom": {
     "InpPV": 0,
+    "RdyInpPV": false,
+    "RdySubstPV": false,
+    "Sec": {},
     "Sim": 0,
     "SimPV": 0,
     "Subst": 0,
@@ -23,6 +26,46 @@
           "tagPath": "{1}/Inp_PV"
         },
         "type": "tag"
+      }
+    },
+    "custom.RdyInpPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MRdy_InpPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.RdySubstPV": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagPath}"
+          },
+          "tagPath": "{1}/MRdy_SubstPV"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
       }
     },
     "custom.Sim": {
@@ -205,6 +248,14 @@
               "basis": "96px"
             },
             "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "(({view.custom.Subst} && {view.custom.RdyInpPV}) || (!{view.custom.Subst} && {view.custom.RdySubstPV})) && try({view.custom.Sec.OverrideInputs},false)"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.selected": {
                 "binding": {
                   "config": {
@@ -280,7 +331,7 @@
               "props.enabled": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.Subst}"
+                    "expression": "({view.custom.Subst}) && try({view.custom.Sec.OverrideInputs},false)"
                   },
                   "type": "expr"
                 }

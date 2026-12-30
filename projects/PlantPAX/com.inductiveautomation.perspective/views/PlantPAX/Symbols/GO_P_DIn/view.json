@@ -7,7 +7,7 @@
     "custom.Blink": {
       "binding": {
         "config": {
-          "expression": "if({view.custom.Unack}\u003d1, floor(toMillis(now(500))/500)%2, 0)"
+          "expression": "if({view.custom.Unack}=1, floor(toMillis(now(500))/500)%2, 0)"
         },
         "type": "expr"
       }
@@ -28,7 +28,7 @@
     "custom.IndState": {
       "binding": {
         "config": {
-          "expression": "if(({view.custom.Notify}\u003d0 \u0026\u0026 {view.custom.Inh}),10,{view.custom.Notify})"
+          "expression": "if(({view.custom.Notify}=0 && {view.custom.Inh}),10,{view.custom.Notify})"
         },
         "type": "expr"
       }
@@ -109,7 +109,7 @@
     "custom.SevColor": {
       "binding": {
         "config": {
-          "expression": "switch({view.custom.Sev},1,\"#00B0F0\",2,\"#FFD400\",3,\"#FF7F00\",4,\"#E00000\",\"#404040\")"
+          "expression": "switch({view.custom.Sev},1,\"#916AAD\",2,\"#F5E11B\",3,\"#EC8629\",4,\"#E22028\",if({view.custom.Notify}=1,\"#FFFFFF\",\"#404040\"))"
         },
         "type": "expr"
       }
@@ -117,7 +117,7 @@
     "custom.Show": {
       "binding": {
         "config": {
-          "expression": "{view.custom.NormVis} || {view.custom.Notify}\u003e0 || {view.custom.TgtDis} || {view.custom.Inh} || {view.custom.Subst} || {view.custom.SrcQ}\u003e\u003d8"
+          "expression": "{view.custom.NormVis} || {view.custom.Notify}>0 || {view.custom.TgtDis} || {view.custom.Inh} || {view.custom.Subst} || {view.custom.SrcQ}>=8"
         },
         "type": "expr"
       }
@@ -138,7 +138,7 @@
     "custom.StateText": {
       "binding": {
         "config": {
-          "expression": "if({view.custom.SrcQ}\u003e\u003d32,\"?????\",if({view.custom.Sts},{view.custom.Txt1},{view.custom.Txt0}))"
+          "expression": "if({view.custom.SrcQ}>=32,\"?????\",if({view.custom.Sts},{view.custom.Txt1},{view.custom.Txt0}))"
         },
         "type": "expr"
       }
@@ -254,7 +254,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.Notify}\u003e0"
+                "expression": "{view.custom.Notify}>0"
               },
               "type": "expr"
             }
@@ -262,7 +262,7 @@
           "props.style.border": {
             "binding": {
               "config": {
-                "expression": "\"3px solid \"+if(({view.custom.Unack}\u003d1 \u0026\u0026 {view.custom.Blink}\u003d1),\"#FFFFFF\",{view.custom.SevColor})"
+                "expression": "\"3px solid \"+if(({view.custom.Unack}=1 && {view.custom.Blink}=1),if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor})"
               },
               "type": "expr"
             }
@@ -297,7 +297,7 @@
           "meta.visible": {
             "binding": {
               "config": {
-                "expression": "{view.custom.IndState}\u003e0"
+                "expression": "{view.custom.IndState}>0"
               },
               "type": "expr"
             }
@@ -305,7 +305,7 @@
           "props.style.backgroundColor": {
             "binding": {
               "config": {
-                "expression": "if({view.custom.IndState}\u003d10,\"#B0B0B0\",if(({view.custom.Unack}\u003d1 \u0026\u0026 {view.custom.Blink}\u003d1),\"#FFFFFF\",{view.custom.SevColor}))"
+                "expression": "if({view.custom.IndState}=10,\"#B0B0B0\",if(({view.custom.Unack}=1 && {view.custom.Blink}=1),if({view.custom.Sev}=0,\"#C0C0C0\",\"#FFFFFF\"),{view.custom.SevColor}))"
               },
               "type": "expr"
             }
@@ -313,7 +313,7 @@
           "props.text": {
             "binding": {
               "config": {
-                "expression": "if({view.custom.IndState}\u003d0,\"\",if({view.custom.IndState}\u003d10,\"I\",\"!\"))"
+                "expression": "if({view.custom.IndState}=0,\"\",if({view.custom.IndState}=10,\"I\",\"!\"))"
               },
               "type": "expr"
             }
@@ -463,7 +463,7 @@
       "dom": {
         "onClick": {
           "config": {
-            "script": "\ttp \u003d self.view.params.tagPath\n\tsystem.perspective.openPopup(\u0027P_DIn_\u0027 + tp, \u0027PlantPAX/Faceplates/P_DIn_Faceplate\u0027, params\u003d{\u0027tagPath\u0027: tp},\n\t    title\u003d\u0027P_DIn  \u0027 + tp.split(\u0027/\u0027)[-1], position\u003d{\u0027width\u0027: 660, \u0027height\u0027: 520}, showCloseIcon\u003dTrue,\n\t    draggable\u003dTrue, resizable\u003dFalse, modal\u003dFalse, viewPortBound\u003dTrue)"
+            "script": "\ttp = self.view.params.tagPath\n\tsystem.perspective.openPopup('P_DIn_' + tp, 'PlantPAX/Faceplates/P_DIn_Faceplate', params={'tagPath': tp},\n\t    title='P_DIn  ' + tp.split('/')[-1], position={'width': 660, 'height': 520}, showCloseIcon=True,\n\t    draggable=True, resizable=False, modal=False, viewPortBound=True)"
           },
           "scope": "G",
           "type": "script"

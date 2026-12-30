@@ -1,5 +1,9 @@
 {
-  "custom": {},
+  "custom": {
+    "RdyInpPV": false,
+    "RdySubstPV": false,
+    "Sec": {}
+  },
   "params": {
     "tagPath": ""
   },
@@ -69,6 +73,20 @@
         "type": "tag"
       }
     },
+    "custom.Sec": {
+      "binding": {
+        "config": {
+          "expression": "{session.props.auth.user.roles}"
+        },
+        "transforms": [
+          {
+            "code": "\treturn plantpax.security.perms(value)",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      }
+    },
     "custom.Subst": {
       "binding": {
         "config": {
@@ -120,7 +138,7 @@
               "props.text": {
                 "binding": {
                   "config": {
-                    "expression": "numberFormat({view.custom.InpPV},substring(\"0.0000000\",0,if({view.custom.Dec}\u003d0,1,2+{view.custom.Dec})))"
+                    "expression": "numberFormat({view.custom.InpPV},substring(\"0.0000000\",0,if({view.custom.Dec}=0,1,2+{view.custom.Dec})))"
                   },
                   "type": "expr"
                 }
@@ -183,6 +201,14 @@
               "basis": "96px"
             },
             "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "expression": "(({view.custom.Subst} && {view.custom.RdyInpPV}) || (!{view.custom.Subst} && {view.custom.RdySubstPV})) && try({view.custom.Sec.OverrideInputs},false)"
+                  },
+                  "type": "expr"
+                }
+              },
               "props.selected": {
                 "binding": {
                   "config": {
@@ -192,7 +218,7 @@
                 },
                 "onChange": {
                   "enabled": null,
-                  "script": "\t# Only act on operator clicks; the binding itself also changes this value.\n\tif origin !\u003d \u0027Browser\u0027:\n\t\treturn\n\tcmd \u003d \u0027MCmd_SubstPV\u0027 if currentValue.value else \u0027MCmd_InpPV\u0027\n\tsystem.tag.writeBlocking([self.view.params.tagPath + \u0027/\u0027 + cmd], [True])"
+                  "script": "\t# Only act on operator clicks; the binding itself also changes this value.\n\tif origin != 'Browser':\n\t\treturn\n\tcmd = 'MCmd_SubstPV' if currentValue.value else 'MCmd_InpPV'\n\tsystem.tag.writeBlocking([self.view.params.tagPath + '/' + cmd], [True])"
                 }
               }
             },
@@ -214,7 +240,7 @@
               "props.enabled": {
                 "binding": {
                   "config": {
-                    "expression": "{view.custom.Subst}"
+                    "expression": "({view.custom.Subst}) && try({view.custom.Sec.OverrideInputs},false)"
                   },
                   "type": "expr"
                 }
